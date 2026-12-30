@@ -1,0 +1,196 @@
+/* Adaptation du dashboard existant ; aucune règle ne touche les autres espaces. */
+.admin-dashboard .dashboard-main {
+  padding-top: 28px;
+}
+.admin-dashboard .dashboard-layout {
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.admin-account-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.admin-dashboard .dashboard-main .dashboard-title::after {
+  border-radius: 0;
+}
+.admin-notifications {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1.35rem;
+}
+.admin-notifications:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.admin-dashboard .dashboard-navbar {
+  gap: 18px;
+}
+.admin-dashboard .dashboard-sidebar__heading {
+  font-size: 0.9375rem;
+  gap: 9px;
+  padding-inline: 0;
+}
+.admin-dashboard .dashboard-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  max-width: none;
+  margin: 28px 0 34px;
+}
+.admin-dashboard .admin-stats .dashboard-stat {
+  min-width: 0;
+  min-height: 100px;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #d8deea;
+  border-radius: 0;
+  background: white;
+}
+.admin-stats .dashboard-stat > i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 50px;
+  margin: 0;
+  background: #edf3fe;
+  color: #0754dc;
+  font-size: 1.65rem;
+}
+.admin-stats .dashboard-stat > div {
+  min-width: 0;
+}
+.admin-stats .dashboard-stat span {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.admin-stats .dashboard-stat strong {
+  color: #0754dc;
+  font-size: 1.875rem;
+  font-weight: 600;
+}
+.admin-section {
+  min-width: 0;
+}
+.admin-section + .admin-section {
+  margin-top: 32px;
+}
+.admin-dashboard .dashboard-section-toolbar {
+  margin-bottom: 16px;
+}
+.admin-section .dashboard-table {
+  min-width: 820px;
+}
+.admin-section .dashboard-table th,
+.admin-section .dashboard-table td {
+  padding: 10px 14px;
+}
+.admin-section .dashboard-table th:first-child,
+.admin-section .dashboard-table td:first-child {
+  width: 45px;
+  text-align: center;
+}
+.admin-section .dashboard-table th:nth-child(2) {
+  width: 27%;
+}
+.admin-section .dashboard-table th:nth-child(3) {
+  width: 23%;
+}
+.admin-section .dashboard-table th:last-child {
+  width: 140px;
+}
+.admin-section .dashboard-table tbody th {
+  font-weight: 600;
+}
+.admin-section time {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.admin-section time i {
+  color: #47536a;
+  font-size: 1rem;
+}
+.admin-consult-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 30px;
+  min-width: 112px;
+  padding: 5px 12px;
+  border: 1px solid #1763d4;
+  border-radius: 0;
+  background: white;
+  color: #0754dc;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+.admin-consult-button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+@media (max-width: 1250px) {
+  .admin-dashboard .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .admin-dashboard .dashboard-main {
+    padding-top: 24px;
+  }
+  .admin-dashboard .dashboard-navbar {
+    gap: 10px;
+  }
+  .admin-account-actions {
+    gap: 8px;
+  }
+  .admin-dashboard .admin-stats .dashboard-stat {
+    gap: 9px;
+    padding: 12px;
+  }
+  .admin-stats .dashboard-stat > i {
+    width: 34px;
+    height: 40px;
+    font-size: 1.35rem;
+  }
+  .admin-stats .dashboard-stat span {
+    font-size: 0.8125rem;
+  }
+  .admin-stats .dashboard-stat strong {
+    font-size: 1.65rem;
+  }
+}
+@media (max-width: 380px) {
+  .admin-dashboard .dashboard-navbar {
+    gap: 4px;
+  }
+  .admin-account-actions {
+    gap: 4px;
+  }
+  .admin-dashboard .dashboard-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-notifications {
+    width: 28px;
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 900px) {
+  .admin-dashboard .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

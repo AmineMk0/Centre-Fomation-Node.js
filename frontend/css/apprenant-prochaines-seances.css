@@ -1,0 +1,28 @@
+/* Seules les différences de la vue À venir ; styles et modale partagés avec Mes inscriptions. */
+.learner-upcoming-page .learner-enrollment-stats {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.learner-upcoming-page #learner-next-session-date {
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.learner-upcoming-table {
+  min-width: 1040px;
+}
+.learner-upcoming-table th:first-child,
+.learner-upcoming-table td:first-child {
+  width: 26%;
+  text-align: left;
+}
+.learner-upcoming-table td:nth-child(3),
+.learner-upcoming-table td:nth-child(4),
+.learner-upcoming-table td:nth-child(5) {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .learner-upcoming-page .learner-enrollment-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

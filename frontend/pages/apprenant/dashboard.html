@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Espace apprenant CFP : retrouvez vos formations et votre prochaine séance. Données de démonstration."
+    />
+    <meta name="theme-color" content="#0868e9" />
+    <title>Tableau de bord apprenant — CFP</title>
+    <link
+      rel="icon"
+      href="../../assets/icons/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/apprenant-dashboard.css" />
+    <script src="../../js/apprenant-navigation.js" defer></script>
+    <script src="../../js/dashboard.js" defer></script>
+  </head>
+  <body class="dashboard-page dashboard-page--dark">
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+    <div data-learner-navigation="navbar">
+      <noscript
+        ><p class="dashboard-empty">
+          Activez JavaScript pour afficher la navigation Apprenant.
+          <a href="../../index.html">Retour à l’accueil</a>
+        </p></noscript
+      >
+    </div>
+    <div data-learner-navigation="toolbar"></div>
+    <div class="dashboard-layout">
+      <div data-learner-navigation="sidebar"></div>
+      <main class="dashboard-main" id="contenu">
+        <header class="dashboard-heading">
+          <div>
+            <h1 class="dashboard-title">
+              Bonjour, <span id="learner-first-name">Amine</span>
+              <span class="dashboard-wave" aria-hidden="true">👋</span>
+            </h1>
+            <p>Bienvenue dans votre espace apprenant.</p>
+          </div>
+          <p class="dashboard-demo">Données de démonstration</p>
+        </header>
+
+        <!-- Indicateurs limités aux données illustrées ci-dessous, sans suivi de présence simulé. -->
+        <section
+          class="dashboard-stats"
+          aria-label="Vos formations et séances — exemples"
+        >
+          <div class="dashboard-stat">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            <div>
+              <strong id="enrolled-course-count">2</strong
+              ><span>Formations inscrites</span>
+            </div>
+          </div>
+          <div class="dashboard-stat">
+            <i class="fa-regular fa-circle-play" aria-hidden="true"></i>
+            <div>
+              <strong id="upcoming-session-count">1</strong
+              ><span>Séance à venir</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="learner-overview">
+          <section
+            class="learner-courses"
+            id="mes-formations"
+            aria-labelledby="courses-title"
+          >
+            <h2 class="dashboard-section-title" id="courses-title">
+              Mes formations
+            </h2>
+            <ul class="learner-course-list" id="learner-course-list">
+              <li id="enrollment-web">
+                <a class="learner-course" href="../public/detail-formation.html"
+                  ><span class="learner-course__icon"
+                    ><i class="fa-solid fa-code" aria-hidden="true"></i></span
+                  ><span class="learner-course__title"
+                    >Développement Web (HTML, CSS, JS)</span
+                  ><i
+                    class="fa-solid fa-arrow-right learner-course__arrow"
+                    aria-hidden="true"
+                  ></i
+                ></a>
+              </li>
+              <li id="enrollment-python">
+                <a
+                  class="learner-course"
+                  role="link"
+                  aria-disabled="true"
+                  title="La fiche Python sera réalisée prochainement"
+                  ><span
+                    class="learner-course__icon learner-course__icon--python"
+                    ><i
+                      class="fa-brands fa-python"
+                      aria-hidden="true"
+                    ></i></span
+                  ><span class="learner-course__title"
+                    >Python pour la Data Science</span
+                  ><i
+                    class="fa-solid fa-arrow-right learner-course__arrow"
+                    aria-hidden="true"
+                  ></i
+                ></a>
+              </li>
+            </ul>
+            <!-- L’API pourra masquer la liste et afficher cet état lorsqu’elle sera vide. -->
+            <div class="dashboard-empty" id="learner-courses-empty" hidden>
+              <p>Vous n’êtes inscrit à aucune formation pour le moment.</p>
+              <a class="button button--outline" href="../public/formations.html"
+                >Découvrir les formations<i
+                  class="fa-solid fa-arrow-right"
+                  aria-hidden="true"
+                ></i
+              ></a>
+            </div>
+          </section>
+
+          <section
+            class="learner-next-session"
+            id="prochaine-seance"
+            aria-labelledby="next-session-title"
+          >
+            <h2 class="dashboard-section-title" id="next-session-title">
+              Prochaine séance
+            </h2>
+            <div id="next-session-content">
+              <dl class="learner-session-facts">
+                <div>
+                  <dt>
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i
+                    ><span class="sr-only">Date</span>
+                  </dt>
+                  <dd>
+                    <time id="next-session-date" datetime="2026-12-30"
+                      >Mer. 30 Déc. 2026</time
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <i class="fa-regular fa-clock" aria-hidden="true"></i
+                    ><span class="sr-only">Horaires</span>
+                  </dt>
+                  <dd id="next-session-time">
+                    <time datetime="2026-12-30T14:00">14:00</time> –
+                    <time datetime="2026-12-30T16:00">16:00</time>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <i class="fa-solid fa-laptop" aria-hidden="true"></i
+                    ><span class="sr-only">Mode</span>
+                  </dt>
+                  <dd id="next-session-mode">À distance</dd>
+                </div>
+              </dl>
+              <h3 class="learner-session-title" id="next-session-course">
+                Développement Web – Séance 13
+              </h3>
+              <button
+                class="button button--primary learner-session-button"
+                type="button"
+                disabled
+                aria-describedby="session-link-help"
+              >
+                <i class="fa-solid fa-play" aria-hidden="true"></i>Voir la
+                séance
+              </button>
+              <p class="sr-only" id="session-link-help">
+                La fiche de séance sera disponible dans une prochaine étape.
+              </p>
+            </div>
+            <p class="dashboard-empty" id="next-session-empty" hidden>
+              Aucune séance à venir pour le moment.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+/* Les filtres, actions et pagination réutilisent formateur-lists.css. */
+.sessions-filters--with-status {
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+}
+.sessions-table {
+  min-width: 1120px;
+}
+.sessions-table th:first-child,
+.sessions-table td:first-child {
+  width: 38px;
+  text-align: center;
+}
+.sessions-table th:nth-child(2) {
+  width: 24%;
+}
+.sessions-table th:last-child {
+  width: 116px;
+}
+.sessions-table th,
+.sessions-table td {
+  padding-inline: 10px;
+}
+.sessions-table td:nth-child(n + 4):nth-child(-n + 8) {
+  white-space: nowrap;
+}
+.sessions-table td:nth-child(8) {
+  text-align: center;
+}
+.session-list-title {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.session-list-content {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #58647a;
+  line-height: 1.4;
+}
+.session-list-date,
+.session-list-hours {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.session-list-date > i,
+.session-list-hours > i {
+  color: #47536a;
+  font-size: 1rem;
+}
+.session-mode-tag {
+  display: inline-block;
+  padding: 4px 8px;
+  background: #edf3fc;
+  color: #224c85;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.session-list-status {
+  background: #eef1f6;
+  color: #47536a;
+}
+@media (max-width: 1050px) {
+  .sessions-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sessions-filters .trainer-list-search {
+    grid-column: 1 / -1;
+  }
+  .sessions-filters--with-status .trainer-list-search {
+    grid-column: auto;
+  }
+}
+@media (max-width: 600px) {
+  .sessions-filters,
+  .sessions-filters--with-status {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sessions-filters .trainer-list-search {
+    grid-column: auto;
+  }
+}

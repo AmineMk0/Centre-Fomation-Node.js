@@ -1,0 +1,242 @@
+/* Champs et sections partagés avec l’éditeur de module, variantes rectangulaires. */
+.session-form {
+  margin-top: 18px;
+}
+.session-form .training-section + .training-section {
+  margin-top: 22px;
+}
+.session-form .training-section-heading {
+  margin-bottom: 12px;
+}
+.session-form .training-field input,
+.session-form .training-field select {
+  border-radius: 0;
+  min-height: 38px;
+  padding: 7px 10px;
+}
+.session-form .training-field input:read-only {
+  background: #eef1f6;
+}
+.session-module-filters {
+  margin-top: 0;
+}
+.session-module-field {
+  margin-top: 12px;
+}
+.session-content-intro {
+  font-size: 0.9375rem;
+  margin-bottom: 10px;
+}
+.session-content-table {
+  min-width: 520px;
+}
+.session-content-table th,
+.session-content-table td {
+  padding: 6px 12px;
+}
+.session-content-table th:last-child,
+.session-content-table td:last-child {
+  width: 180px;
+  text-align: center;
+  white-space: nowrap;
+}
+.session-content-table tbody + tbody {
+  border-top: 8px solid white;
+}
+.session-chapter-row {
+  background: #edf2fb;
+}
+.session-chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.session-chapter-label label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.session-chapter-toggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #355783;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.session-chapter-toggle[aria-expanded="false"] > i {
+  transform: rotate(-90deg);
+}
+.session-content-table input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+.session-element-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 62px;
+  cursor: pointer;
+}
+.session-chapter-row td:last-child {
+  font-weight: 600;
+}
+.session-content-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #d9e0ec;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.session-content-total output {
+  color: #0754dc;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+.session-empty {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  padding-block: 15px;
+}
+.session-time-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.session-extra-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1.2fr);
+  gap: 22px;
+  margin-top: 14px;
+}
+.session-mode-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.session-mode-field legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.session-mode-field legend > span {
+  color: #a52c35;
+}
+.session-mode-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  min-height: 38px;
+}
+.session-mode-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.session-mode-options input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+.session-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+.session-submit {
+  border-radius: 0;
+  min-height: 40px;
+  padding: 10px 25px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.session-submit:not(:disabled) {
+  cursor: pointer;
+}
+@media (max-width: 1150px) {
+  .session-time-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 20px;
+  }
+  .session-extra-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+  .session-mode-field {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 600px) {
+  .session-content-table {
+    min-width: 0;
+  }
+  .session-content-table th,
+  .session-content-table td {
+    padding-inline: 6px;
+  }
+  .session-content-table th:last-child {
+    width: 90px;
+    white-space: normal;
+  }
+  .session-content-table td:last-child {
+    width: 90px;
+  }
+  .session-chapter-label {
+    gap: 6px;
+  }
+  .session-chapter-label label {
+    gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .session-chapter-toggle {
+    width: 20px;
+  }
+  .session-element-label {
+    padding-left: 32px;
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+  .session-form {
+    margin-top: 22px;
+  }
+  .session-time-fields,
+  .session-extra-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .session-mode-field {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .session-content-total {
+    justify-content: flex-start;
+    font-size: 0.875rem;
+  }
+  .session-submit {
+    width: 100%;
+  }
+}

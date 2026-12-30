@@ -1,0 +1,311 @@
+/* Passage du QCM : navigation commune et identité graphique existantes. */
+.learner-qcm-page .dashboard-main {
+  padding-top: 24px;
+}
+.learner-qcm-page .dashboard-sidebar__link[aria-current="true"] {
+  background: #0754dc;
+  color: white;
+}
+.learner-qcm-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.learner-qcm-breadcrumb > i {
+  font-size: 0.65rem;
+}
+.learner-qcm-breadcrumb [aria-current] {
+  color: #0754dc;
+  font-weight: 500;
+}
+.learner-qcm-demo {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+.learner-qcm-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+  padding: 18px 0;
+  border-top: 1px solid #e2e7ef;
+  border-bottom: 1px solid #e2e7ef;
+}
+.learner-qcm-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.learner-qcm-facts dt i {
+  color: #0754dc;
+  font-size: 1.1rem;
+}
+.learner-qcm-facts dd {
+  margin: 7px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.learner-qcm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.learner-qcm-question-section {
+  min-width: 0;
+}
+.learner-qcm-question-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e2e7ef;
+}
+.learner-qcm-question-header h2 {
+  color: #0754dc;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.learner-qcm-question-header > span {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+#learner-qcm-question {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+#learner-qcm-prompt {
+  width: 100%;
+  padding: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.learner-qcm-answers {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+.learner-qcm-answer {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 12px;
+  border: 1px solid #e2e7ef;
+  color: var(--color-text);
+  background: white;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+.learner-qcm-answer[data-selected="true"] {
+  background: #edf3fe;
+  border-color: #1763d4;
+}
+.learner-qcm-answer input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: #0754dc;
+}
+.learner-qcm-answer span {
+  overflow-wrap: anywhere;
+}
+.learner-qcm-step-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+.learner-qcm-page .button {
+  min-height: 40px;
+  border-radius: 0;
+  padding: 9px 16px;
+  font-size: 0.9375rem;
+  box-shadow: none;
+}
+.learner-qcm-page .button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.learner-qcm-side {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.learner-qcm-progress-section,
+.learner-qcm-quick-section {
+  padding: 18px;
+  border: 1px solid #d8deea;
+}
+.learner-qcm-side-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.learner-qcm-side h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+#learner-qcm-progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 18px 0 12px;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: #e2e7ef;
+  accent-color: #0754dc;
+}
+#learner-qcm-progress::-webkit-progress-bar {
+  background: #e2e7ef;
+}
+#learner-qcm-progress::-webkit-progress-value {
+  background: #0754dc;
+}
+#learner-qcm-progress::-moz-progress-bar {
+  background: #0754dc;
+}
+#learner-qcm-progress-count {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.learner-qcm-navigation {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+.learner-qcm-navigation button {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  border: 1px solid #d8deea;
+  border-radius: 0;
+  background: #f6f8fc;
+  color: #47536a;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.learner-qcm-navigation [data-answered="true"] {
+  color: #21683f;
+  background: #e5f5ec;
+  border-color: #aed9bd;
+}
+.learner-qcm-navigation [aria-current="step"] {
+  color: #0754dc;
+  background: #edf3fe;
+  border: 2px solid #0754dc;
+  font-weight: 600;
+}
+.learner-qcm-legend {
+  display: grid;
+  gap: 10px;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.learner-qcm-legend li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.learner-qcm-key {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #d8deea;
+  background: #f6f8fc;
+}
+.learner-qcm-key--answered {
+  background: #e5f5ec;
+  border-color: #7caf8c;
+}
+.learner-qcm-key--current {
+  background: #edf3fe;
+  border: 2px solid #0754dc;
+}
+.learner-qcm-confirm-dialog {
+  width: min(540px, calc(100% - 32px));
+}
+.learner-qcm-confirm-dialog > p {
+  margin-top: 16px;
+  font-size: 0.9375rem;
+}
+#learner-qcm-confirm-error {
+  color: #a52c35;
+}
+.learner-qcm-result {
+  max-width: 760px;
+  padding-top: 18px;
+}
+.learner-qcm-result h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+#learner-qcm-result-name {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+}
+.learner-qcm-result dl {
+  margin: 24px 0;
+}
+.learner-qcm-result dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e7ef;
+  font-size: 0.9375rem;
+}
+.learner-qcm-result dd {
+  margin: 0;
+  font-weight: 500;
+  color: #0754dc;
+}
+@media (max-width: 1100px) {
+  .learner-qcm-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learner-qcm-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .learner-qcm-side #learner-qcm-finish,
+  #learner-qcm-submit-help {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .learner-qcm-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .learner-qcm-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learner-qcm-step-actions {
+    flex-wrap: wrap;
+  }
+  .learner-qcm-step-actions #learner-qcm-next {
+    margin-left: auto;
+  }
+  .learner-qcm-page .dashboard-title {
+    font-size: 1.5rem;
+  }
+}

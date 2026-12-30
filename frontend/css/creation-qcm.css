@@ -1,0 +1,194 @@
+/* Composants de formulaire partagés ; disposition propre à l’éditeur de QCM. */
+.qcm-form input,
+.qcm-form select,
+.qcm-form textarea,
+.qcm-form button {
+  border-radius: 0;
+  box-shadow: none;
+}
+.qcm-information-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 22px;
+}
+.qcm-form small,
+.qcm-help {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.qcm-help {
+  margin-top: 8px;
+}
+.qcm-questions-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.qcm-questions-heading output {
+  padding: 5px 10px;
+  background: #edf1f8;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.qcm-questions {
+  display: grid;
+  gap: 18px;
+}
+.qcm-question {
+  min-width: 0;
+  border-bottom: 1px solid #d8deea;
+}
+.qcm-question-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  background: #edf1f8;
+}
+.qcm-question-header h3 {
+  margin-right: auto;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.qcm-points-field {
+  display: grid;
+  grid-template-columns: auto 76px;
+  align-items: center;
+  gap: 5px 10px;
+}
+.qcm-points-error {
+  grid-column: 1 / -1;
+  max-width: 190px;
+}
+.qcm-points-field label {
+  margin: 0;
+}
+.qcm-points-field input {
+  width: 76px;
+  min-height: 34px;
+  padding: 5px 8px;
+}
+.qcm-question-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  padding: 14px 12px 18px;
+}
+.qcm-form textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 9px 12px;
+  border: 1px solid #aebbd0;
+  font: inherit;
+  font-size: 0.9375rem;
+  background: white;
+  color: var(--color-text);
+  resize: vertical;
+}
+.qcm-answer-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.qcm-answer-group legend {
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.qcm-answer-group legend span {
+  color: #a52c35;
+}
+.qcm-radio-help {
+  margin: 4px 0 10px;
+}
+.qcm-answers {
+  display: grid;
+  gap: 7px;
+}
+.qcm-answer-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 8px;
+}
+.qcm-answer-text {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid #aebbd0;
+  background: white;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+.qcm-correct {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #0754dc;
+}
+.qcm-add-answer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.qcm-form .training-error {
+  margin-top: 5px;
+  color: #a52c35;
+  font-size: 0.8125rem;
+}
+.qcm-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 22px;
+}
+.qcm-actions .button {
+  min-height: 40px;
+  padding: 9px 18px;
+  font-size: 0.9375rem;
+}
+@media (max-width: 1050px) {
+  .qcm-information-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .qcm-information-fields > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .qcm-information-fields,
+  .qcm-question-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .qcm-question-header {
+    gap: 8px;
+    padding: 8px;
+  }
+  .qcm-question-content {
+    padding: 12px 0 18px;
+  }
+  .qcm-points-field {
+    gap: 5px;
+  }
+  .qcm-points-field input {
+    width: 60px;
+  }
+  .qcm-actions {
+    flex-wrap: wrap;
+  }
+  .qcm-actions #qcm-submit {
+    margin-left: auto;
+  }
+}

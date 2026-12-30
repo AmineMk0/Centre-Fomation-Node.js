@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tableau de bord Formateur CFP : vos formations et vos prochaines séances. Données de démonstration."
+    />
+    <meta name="theme-color" content="#041536" />
+    <title>Tableau de bord Formateur — CFP</title>
+    <link
+      rel="icon"
+      href="../../assets/icons/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/formateur-dashboard.css" />
+    <script src="../../js/formateur-navigation.js" defer></script>
+    <script src="../../js/dashboard.js" defer></script>
+  </head>
+  <body class="dashboard-page dashboard-page--dark trainer-dashboard">
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+    <!-- Navbar commune aux espaces, avec menu du compte formateur. -->
+    <div data-trainer-navigation="navbar">
+      <noscript
+        ><p class="dashboard-empty">
+          Activez JavaScript pour afficher la navigation Formateur.
+          <a href="../../index.html">Retour à l’accueil</a>
+        </p></noscript
+      >
+    </div>
+
+    <div data-trainer-navigation="toolbar"></div>
+    <div class="dashboard-layout">
+      <!-- Navigation réutilisable pour les futures pages du formateur. -->
+      <div data-trainer-navigation="sidebar"></div>
+
+      <main class="dashboard-main" id="contenu">
+        <header class="dashboard-heading">
+          <div>
+            <h1 class="dashboard-title">Tableau de bord</h1>
+            <h2 class="dashboard-greeting">
+              Bonjour, <span id="trainer-greeting-name">Jawad Moutaki</span>
+            </h2>
+            <p>
+              Gérez vos formations, séances et apprenants depuis votre espace.
+            </p>
+          </div>
+          <p class="dashboard-demo">Données de démonstration</p>
+        </header>
+
+        <div class="trainer-overview">
+          <!-- Exemples appartenant au formateur de démonstration uniquement. -->
+          <section
+            class="trainer-courses"
+            id="mes-formations"
+            aria-labelledby="trainer-courses-title"
+          >
+            <div class="dashboard-section-toolbar">
+              <h2 id="trainer-courses-title">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Mes
+                formations
+              </h2>
+              <a
+                class="dashboard-text-link"
+                role="link"
+                aria-disabled="true"
+                data-future-href="ajouter-formation.html"
+                title="La page Ajouter une formation sera réalisée prochainement"
+                ><i class="fa-solid fa-plus" aria-hidden="true"></i>Créer une
+                formation</a
+              >
+            </div>
+            <div
+              class="dashboard-table-scroll"
+              id="trainer-courses-content"
+              role="region"
+              aria-labelledby="trainer-courses-title"
+              tabindex="0"
+            >
+              <table class="dashboard-table trainer-courses-table">
+                <caption class="sr-only">
+                  Formations de Jawad Moutaki — exemples fictifs
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Titre de la formation</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col" class="dashboard-table__actions-column">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="trainer-courses-list">
+                  <tr data-course-id="demo-web" data-owner-id="demo-jawad">
+                    <th scope="row">Développement Web (HTML, CSS, JS)</th>
+                    <td>
+                      <span class="dashboard-status" data-status="publiee"
+                        >Publiée</span
+                      >
+                    </td>
+                    <td>
+                      <div class="dashboard-table-actions">
+                        <a
+                          class="dashboard-icon-action"
+                          href="../public/detail-formation.html"
+                          title="Consulter la formation"
+                          aria-label="Consulter Développement Web"
+                          ><i
+                            class="fa-regular fa-eye"
+                            aria-hidden="true"
+                          ></i></a
+                        ><button
+                          class="dashboard-icon-action"
+                          type="button"
+                          data-action="edit-course"
+                          disabled
+                          title="Modifier la formation — prochainement"
+                          aria-label="Modifier Développement Web"
+                          aria-describedby="trainer-actions-help"
+                        >
+                          <i
+                            class="fa-solid fa-pen"
+                            aria-hidden="true"
+                          ></i></button
+                        ><button
+                          class="dashboard-icon-action"
+                          type="button"
+                          data-action="delete-course"
+                          disabled
+                          title="Supprimer la formation — prochainement"
+                          aria-label="Supprimer Développement Web"
+                          aria-describedby="trainer-actions-help"
+                        >
+                          <i
+                            class="fa-regular fa-trash-can"
+                            aria-hidden="true"
+                          ></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-course-id="demo-python" data-owner-id="demo-jawad">
+                    <th scope="row">Python pour la Data Science</th>
+                    <td>
+                      <span class="dashboard-status" data-status="publiee"
+                        >Publiée</span
+                      >
+                    </td>
+                    <td>
+                      <div class="dashboard-table-actions">
+                        <button
+                          class="dashboard-icon-action"
+                          type="button"
+                          data-action="view-course"
+                          disabled
+                          title="Consulter la formation — prochainement"
+                          aria-label="Consulter Python pour la Data Science"
+                          aria-describedby="trainer-actions-help"
+                        >
+                          <i
+                            class="fa-regular fa-eye"
+                            aria-hidden="true"
+                          ></i></button
+                        ><button
+                          class="dashboard-icon-action"
+                          type="button"
+                          data-action="edit-course"
+                          disabled
+                          title="Modifier la formation — prochainement"
+                          aria-label="Modifier Python pour la Data Science"
+                          aria-describedby="trainer-actions-help"
+                        >
+                          <i
+                            class="fa-solid fa-pen"
+                            aria-hidden="true"
+                          ></i></button
+                        ><button
+                          class="dashboard-icon-action"
+                          type="button"
+                          data-action="delete-course"
+                          disabled
+                          title="Supprimer la formation — prochainement"
+                          aria-label="Supprimer Python pour la Data Science"
+                          aria-describedby="trainer-actions-help"
+                        >
+                          <i
+                            class="fa-regular fa-trash-can"
+                            aria-hidden="true"
+                          ></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-course-id="demo-mongodb" data-owner-id="demo-jawad">
+                    <th scope="row">Bases de Données (MongoDB)</th>
+                    <td>
+                      <span class="dashboard-status" data-status="brouillon"
+                        >Brouillon</span
+                      >
+                    </td>
+                    <td>
+                      <div class="dashboard-table-actions">
+                        <button
+                          class="dashboard-icon-action"
+                          type="button"
+                          data-action="view-course"
+                          disabled
+                          title="Consulter la formation — prochainement"
+                          aria-label="Consulter Bases de Données"
+                          aria-describedby="trainer-actions-help"
+                        >
+                          <i
+                            class="fa-regular fa-eye"
+                            aria-hidden="true"
+                          ></i></button
+                        ><button
+                          class="dashboard-icon-action"
+                          type="button"
+                          data-action="edit-course"
+                          disabled
+                          title="Modifier la formation — prochainement"
+                          aria-label="Modifier Bases de Données"
+                          aria-describedby="trainer-actions-help"
+                        >
+                          <i
+                            class="fa-solid fa-pen"
+                            aria-hidden="true"
+                          ></i></button
+                        ><button
+                          class="dashboard-icon-action"
+                          type="button"
+                          data-action="delete-course"
+                          disabled
+                          title="Supprimer la formation — prochainement"
+                          aria-label="Supprimer Bases de Données"
+                          aria-describedby="trainer-actions-help"
+                        >
+                          <i
+                            class="fa-regular fa-trash-can"
+                            aria-hidden="true"
+                          ></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sr-only" id="trainer-actions-help">
+              Les actions de gestion seront reliées aux futures pages et à
+              l’API. Aucune création, modification ou suppression n’est
+              effectuée.
+            </p>
+            <div class="dashboard-empty" id="trainer-courses-empty" hidden>
+              <p>Vous n’avez pas encore de formation.</p>
+              <a
+                class="dashboard-text-link"
+                role="link"
+                aria-disabled="true"
+                data-future-href="ajouter-formation.html"
+                title="La page Ajouter une formation sera réalisée prochainement"
+                ><i class="fa-solid fa-plus" aria-hidden="true"></i>Créer votre
+                première formation</a
+              >
+            </div>
+          </section>
+
+          <section
+            class="trainer-sessions"
+            id="prochaines-seances"
+            aria-labelledby="trainer-sessions-title"
+          >
+            <div class="dashboard-section-toolbar">
+              <h2 id="trainer-sessions-title">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i
+                >Prochaines séances
+              </h2>
+              <a class="dashboard-text-link" href="seances.html"
+                >Voir le planning<i
+                  class="fa-solid fa-arrow-right"
+                  aria-hidden="true"
+                ></i
+              ></a>
+            </div>
+            <ul class="trainer-session-list" id="trainer-sessions-list">
+              <li data-session-id="demo-web-13" data-course-id="demo-web">
+                <h3>Développement Web – Séance 13</h3>
+                <dl class="trainer-session-details">
+                  <div>
+                    <dt class="sr-only">Date et horaires</dt>
+                    <dd class="trainer-session-datetime">
+                      <i class="fa-regular fa-calendar" aria-hidden="true"></i
+                      ><time datetime="2026-12-30">Mer. 30 Déc. 2026</time
+                      ><span class="trainer-session-hours"
+                        ><time datetime="2026-12-30T14:00">14:00</time> –
+                        <time datetime="2026-12-30T16:00">16:00</time></span
+                      >
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="sr-only">Mode de formation</dt>
+                    <dd class="trainer-session-mode">
+                      <i class="fa-solid fa-laptop" aria-hidden="true"></i>À
+                      distance
+                    </dd>
+                  </div>
+                </dl>
+              </li>
+              <li
+                data-session-id="demo-mongodb-5"
+                data-course-id="demo-mongodb"
+              >
+                <h3>Bases de Données – Séance 5</h3>
+                <dl class="trainer-session-details">
+                  <div>
+                    <dt class="sr-only">Date et horaires</dt>
+                    <dd class="trainer-session-datetime">
+                      <i class="fa-regular fa-calendar" aria-hidden="true"></i
+                      ><time datetime="2026-12-31">Jeu. 31 Déc. 2026</time
+                      ><span class="trainer-session-hours"
+                        ><time datetime="2026-12-31T10:00">10:00</time> –
+                        <time datetime="2026-12-31T12:00">12:00</time></span
+                      >
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="sr-only">Mode de formation</dt>
+                    <dd class="trainer-session-mode">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i
+                      >Présentiel
+                    </dd>
+                  </div>
+                </dl>
+              </li>
+            </ul>
+            <p class="dashboard-empty" id="trainer-sessions-empty" hidden>
+              Aucune séance n’est programmée pour le moment.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

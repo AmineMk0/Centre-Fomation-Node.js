@@ -1,0 +1,662 @@
+/* Présentation et fil d’Ariane. Les composants communs restent dans components.css. */
+.formation-detail-page {
+  background: var(--color-surface);
+}
+.formation-detail {
+  padding-bottom: 38px;
+}
+.detail-breadcrumb {
+  margin-block: 22px 28px;
+  font-size: 0.875rem;
+}
+.detail-breadcrumb ol,
+.detail-breadcrumb li,
+.detail-breadcrumb a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.detail-breadcrumb ol {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.detail-breadcrumb li > .fa-chevron-right {
+  font-size: 0.625rem;
+}
+.detail-breadcrumb a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.detail-breadcrumb [aria-current] {
+  font-weight: 600;
+}
+.detail-overview {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+.detail-overview__content {
+  padding-left: 12px;
+}
+.detail-overview .badge {
+  padding: 7px 14px;
+  font-size: 0.875rem;
+}
+.detail-overview h1 {
+  margin-top: 13px;
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+.detail-overview h1 span {
+  color: #0b60cb;
+}
+.detail-overview__description {
+  margin-top: 13px;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.4;
+  max-width: 550px;
+}
+.detail-overview__image {
+  width: 100%;
+  height: 315px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.formation-facts {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  margin: 23px 0 26px;
+}
+.formation-facts > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+}
+.formation-facts > div + div {
+  border-left: 1px solid #d8dce5;
+  padding-left: 20px;
+}
+.formation-facts > div > i {
+  font-size: 1.65rem;
+}
+.formation-facts > div > div {
+  display: flex;
+  flex-direction: column;
+}
+.formation-facts dt {
+  order: 1;
+  font-size: 0.9375rem;
+}
+.formation-facts dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.detail-enroll {
+  min-height: 48px;
+  padding-inline: 26px;
+  gap: 15px;
+  font-size: 1rem;
+  background: #0861d4;
+  border-color: #0861d4;
+}
+.detail-enroll > i:first-child {
+  font-size: 1.1rem;
+}
+/* Titres avec icône et trait bleu, sans encadré. */
+.detail-section {
+  margin-top: 32px;
+}
+.detail-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.detail-section-heading > i {
+  color: #0c60c9;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+.detail-section-heading h2 {
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.detail-section-heading__line {
+  height: 2px;
+  background: #1866c5;
+  min-width: 25px;
+  flex: 1;
+  margin-left: 4px;
+}
+.objective-list {
+  display: grid;
+  gap: 7px;
+  padding-left: 32px;
+}
+.objective-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-size: 1.0625rem;
+}
+.objective-list i {
+  color: #0861cd;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+/* Tableaux accessibles, défilants sur les petits écrans. */
+.program-total {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 16px;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+}
+.program-total i {
+  font-size: 1.2rem;
+  margin-right: 5px;
+}
+.program-total strong {
+  color: #0b59b9;
+  font-weight: 700;
+}
+.detail-table-scroll {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d9dde5;
+  border-radius: 7px;
+}
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.detail-table caption {
+  text-align: left;
+}
+.detail-table thead {
+  background: #edf0f5;
+}
+.detail-table th,
+.detail-table td {
+  padding: 8px 18px;
+}
+.detail-table thead th {
+  font-weight: 600;
+}
+.detail-table tbody tr + tr {
+  border-top: 1px solid #d9dde5;
+}
+.detail-table tbody th {
+  font-weight: 600;
+}
+.program-table {
+  min-width: 510px;
+}
+.program-table th:first-child,
+.program-table td:first-child {
+  width: 90px;
+  text-align: center;
+}
+.program-table tbody td:first-child {
+  border-right: 1px solid #e0e3e9;
+}
+.program-table th:last-child,
+.program-table td:last-child {
+  width: 225px;
+}
+.module-number {
+  color: #0c5fc6;
+  font-weight: 700;
+}
+.program-table td > i {
+  margin-right: 18px;
+}
+/* Séances et formateur : proportions 65/35 et séparation verticale. */
+.detail-sessions-trainer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 34px;
+}
+.detail-sessions-trainer .detail-section-heading {
+  gap: 14px;
+}
+.detail-sessions-trainer .detail-section-heading h2 {
+  font-size: clamp(1.2rem, 2.3vw, 1.6rem);
+}
+.detail-trainer {
+  border-left: 1px solid #dce0e8;
+  padding-left: 24px;
+}
+.detail-sessions,
+.detail-trainer {
+  min-width: 0;
+}
+.sessions-table {
+  min-width: 535px;
+  font-size: 0.8125rem;
+}
+.sessions-table th,
+.sessions-table td {
+  padding: 10px;
+}
+.sessions-table th:first-child {
+  padding-left: 15px;
+}
+.sessions-table td:not(:first-child) {
+  white-space: nowrap;
+}
+.sessions-table th:last-child,
+.sessions-table td:last-child {
+  text-align: center;
+}
+.sessions-table tbody td:last-child {
+  font-weight: 600;
+}
+.session-mode {
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  color: #0751b1;
+  background: #e7effc;
+}
+.session-mode--remote {
+  color: #2f3296;
+  background: #ecebfc;
+}
+.trainer-profile {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding-top: 6px;
+}
+.trainer-profile__photo {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.trainer-profile__information {
+  min-width: 0;
+  padding-top: 7px;
+}
+.trainer-profile h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.trainer-profile__specialty {
+  margin-top: 8px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.trainer-profile__credentials {
+  margin-top: 13px;
+  display: grid;
+  gap: 12px;
+}
+.trainer-profile__credentials li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.trainer-profile__credentials i {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+/* Tarif : un cadre fin, sans ombre ni dégradé supplémentaire. */
+.detail-offer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin-top: 38px;
+  padding: 20px 28px;
+  border: 1px solid #cdd2dc;
+  border-radius: 10px;
+}
+.detail-offer__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 23px;
+  padding-inline: 12px 25px;
+}
+.detail-offer__message > i {
+  font-size: 2.7rem;
+  color: #0c60c9;
+  margin-top: 6px;
+}
+.detail-offer h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.detail-offer__message p {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.detail-offer__price {
+  border-left: 1px solid #b6bfce;
+  padding-left: 28px;
+  text-align: center;
+}
+.detail-offer h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.detail-offer__price > p {
+  color: #0b5fc8;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  font-weight: 700;
+  margin: 8px 0 14px;
+  letter-spacing: -0.6px;
+}
+@media (min-width: 1250px) {
+  .detail-overview__image {
+    height: 335px;
+  }
+}
+@media (max-width: 1100px) {
+  .detail-overview {
+    gap: 26px;
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .detail-overview__content {
+    padding-left: 0;
+  }
+  .detail-overview__image {
+    height: 305px;
+  }
+  .formation-facts {
+    gap: 14px;
+  }
+  .formation-facts > div {
+    gap: 8px;
+  }
+  .formation-facts > div + div {
+    padding-left: 14px;
+  }
+  .formation-facts dd,
+  .formation-facts dt {
+    font-size: 0.875rem;
+  }
+  .formation-facts > div > i {
+    font-size: 1.45rem;
+  }
+  .detail-sessions-trainer {
+    gap: 20px;
+  }
+  .detail-trainer {
+    padding-left: 20px;
+  }
+  .trainer-profile {
+    gap: 12px;
+  }
+  .trainer-profile__photo {
+    width: 90px;
+    height: 90px;
+  }
+  .trainer-profile h3 {
+    font-size: 1.1rem;
+  }
+  .trainer-profile__credentials li {
+    font-size: 0.8125rem;
+  }
+  .sessions-table {
+    min-width: 515px;
+  }
+  .sessions-table th,
+  .sessions-table td {
+    padding: 10px 8px;
+  }
+}
+/* Tablettes : sections empilées lorsque les tableaux manqueraient de place. */
+@media (max-width: 900px) {
+  .detail-overview {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 22px;
+  }
+  .detail-overview h1 {
+    font-size: 2rem;
+  }
+  .detail-overview__image {
+    height: 300px;
+  }
+  .formation-facts {
+    flex-wrap: wrap;
+    gap: 12px 0;
+  }
+  .formation-facts > div {
+    padding-right: 12px;
+  }
+  .formation-facts > div + div {
+    padding-left: 12px;
+  }
+  .formation-facts > div:last-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .detail-section-heading {
+    gap: 12px;
+  }
+  .detail-section-heading h2 {
+    font-size: 1.4rem;
+  }
+  .detail-program .detail-section-heading {
+    flex-wrap: wrap;
+  }
+  .program-total {
+    flex-basis: 100%;
+    margin-left: 42px;
+  }
+  .detail-sessions-trainer {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .detail-trainer {
+    border-left: 0;
+    padding-left: 0;
+    padding-top: 24px;
+    border-top: 1px solid #dce0e8;
+  }
+  .trainer-profile__photo {
+    width: 112px;
+    height: 112px;
+  }
+  .trainer-profile {
+    gap: 20px;
+  }
+  .trainer-profile h3 {
+    font-size: 1.2rem;
+  }
+  .trainer-profile__credentials li {
+    font-size: 0.9375rem;
+  }
+  .detail-offer {
+    padding: 22px 16px;
+  }
+  .detail-offer__message {
+    padding-left: 0;
+    gap: 15px;
+  }
+  .detail-offer__message > i {
+    font-size: 2rem;
+  }
+  .detail-offer h2 {
+    font-size: 1.4rem;
+  }
+  .detail-offer__message p {
+    font-size: 0.9375rem;
+  }
+  .detail-offer__price {
+    padding-left: 16px;
+  }
+  .detail-offer .detail-enroll {
+    padding-inline: 18px;
+    font-size: 0.875rem;
+    gap: 10px;
+  }
+}
+/* Smartphones : une seule colonne et défilement horizontal limité aux tableaux. */
+@media (max-width: 600px) {
+  .formation-detail {
+    padding-bottom: 28px;
+  }
+  .detail-breadcrumb {
+    margin-block: 18px 24px;
+    font-size: 0.75rem;
+  }
+  .detail-breadcrumb ol,
+  .detail-breadcrumb li,
+  .detail-breadcrumb a {
+    gap: 8px;
+  }
+  .detail-overview {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .detail-overview h1 {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+  }
+  .detail-overview__description {
+    font-size: 1rem;
+  }
+  .detail-overview__image {
+    height: 235px;
+    border-radius: 14px;
+  }
+  .formation-facts {
+    gap: 15px 0;
+    margin-block: 20px;
+  }
+  .formation-facts > div {
+    gap: 8px;
+    padding-right: 12px;
+  }
+  .formation-facts > div + div {
+    padding-left: 12px;
+  }
+  .formation-facts > div:last-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .formation-facts dt,
+  .formation-facts dd {
+    font-size: 0.8125rem;
+  }
+  .formation-facts > div > i {
+    font-size: 1.3rem;
+  }
+  .detail-enroll {
+    min-height: 46px;
+    font-size: 0.9375rem;
+    padding-inline: 22px;
+  }
+  .detail-section {
+    margin-top: 28px;
+  }
+  .detail-section-heading {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .detail-section-heading h2,
+  .detail-sessions-trainer .detail-section-heading h2 {
+    font-size: 1.2rem;
+    letter-spacing: -0.3px;
+  }
+  .detail-section-heading > i {
+    font-size: 1.5rem;
+  }
+  .detail-section-heading__line {
+    min-width: 16px;
+  }
+  .objective-list {
+    padding-left: 4px;
+    gap: 12px;
+  }
+  .objective-list li {
+    font-size: 0.9375rem;
+    gap: 12px;
+  }
+  .objective-list i {
+    font-size: 1rem;
+  }
+  .program-total {
+    margin-left: 34px;
+    font-size: 0.875rem;
+  }
+  .detail-table {
+    font-size: 0.875rem;
+  }
+  .detail-table th,
+  .detail-table td {
+    padding-block: 10px;
+  }
+  .detail-sessions-trainer {
+    margin-top: 28px;
+  }
+  .sessions-table {
+    font-size: 0.8125rem;
+  }
+  .trainer-profile {
+    gap: 14px;
+  }
+  .trainer-profile__photo {
+    width: 92px;
+    height: 92px;
+  }
+  .trainer-profile h3 {
+    font-size: 1.15rem;
+  }
+  .trainer-profile__credentials li {
+    font-size: 0.8125rem;
+  }
+  .detail-offer {
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+    padding: 22px 18px;
+    gap: 22px;
+  }
+  .detail-offer__message {
+    padding-right: 0;
+    justify-content: center;
+  }
+  .detail-offer__price {
+    border-left: 0;
+    border-top: 1px solid #dce0e8;
+    padding: 20px 0 0;
+  }
+  .detail-offer__price > p {
+    font-size: 2.4rem;
+  }
+  .detail-offer .detail-enroll {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detail-breadcrumb a {
+    transition: color var(--transition);
+  }
+}

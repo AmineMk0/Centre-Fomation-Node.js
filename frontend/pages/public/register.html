@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Créez votre compte apprenant ou proposez votre profil de formateur au Centre de Formation Professionnelle CFP."
+    />
+    <meta name="theme-color" content="#0868e9" />
+    <title>Créer un compte — CFP</title>
+    <link
+      rel="icon"
+      href="../../assets/icons/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/login.css" />
+    <link rel="stylesheet" href="../../css/register.css" />
+    <script src="../../js/login.js" defer></script>
+    <script src="../../js/register.js" defer></script>
+  </head>
+  <body class="login-page register-page">
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+    <!-- Navigation publique partagée avec la page de connexion. -->
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Navigation principale">
+        <a class="brand" href="../../index.html" aria-label="CFP — Accueil">
+          <i
+            class="fa-solid fa-graduation-cap brand__icon"
+            aria-hidden="true"
+          ></i>
+          <span class="brand__text"
+            ><span class="brand__name">CFP</span
+            ><span class="brand__description"
+              >Centre de Formation<br />Professionnelle</span
+            ></span
+          >
+        </a>
+        <ul class="navbar__links">
+          <li><a href="../../index.html">Accueil</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="../../index.html#formateurs">Formateurs</a></li>
+          <li><a href="../../index.html#a-propos">À propos</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+        <div class="navbar__actions">
+          <a class="button button--outline" href="login.html">Se connecter</a>
+          <a
+            class="button button--primary"
+            href="register.html"
+            aria-current="page"
+            >S’inscrire</a
+          >
+        </div>
+        <details class="mobile-menu">
+          <summary>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+          </summary>
+          <div class="mobile-menu__panel">
+            <a href="../../index.html">Accueil</a>
+            <a href="formations.html">Formations</a>
+            <a href="../../index.html#formateurs">Formateurs</a>
+            <a href="../../index.html#a-propos">À propos</a>
+            <a href="../../index.html#contact">Contact</a>
+            <a class="button button--outline" href="login.html">Se connecter</a>
+            <a
+              class="button button--primary"
+              href="register.html"
+              aria-current="page"
+              >S’inscrire</a
+            >
+          </div>
+        </details>
+      </nav>
+    </header>
+    <main class="register-main" id="contenu">
+      <section
+        class="register"
+        id="register-section"
+        aria-labelledby="register-title"
+      >
+        <div class="register__heading">
+          <h1 id="register-title">Créer un <span>Compte</span></h1>
+          <p>Inscrivez-vous pour accéder à nos formations.</p>
+        </div>
+
+        <!-- Deux profils publics uniquement ; aucun statut ni permission modifiable. -->
+        <div class="profile-tabs" role="tablist" aria-label="Type de compte">
+          <button
+            id="tab-apprenant"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="registration-panel"
+            data-profile="apprenant"
+          >
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i
+            >Apprenant
+          </button>
+          <button
+            id="tab-formateur"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="registration-panel"
+            tabindex="-1"
+            data-profile="formateur"
+          >
+            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i
+            >Formateur
+          </button>
+        </div>
+
+        <div
+          id="registration-panel"
+          role="tabpanel"
+          aria-labelledby="tab-apprenant"
+        >
+          <!-- L’envoi reste bloqué : seule la validation locale est disponible. -->
+          <form
+            class="register-form"
+            id="register-form"
+            method="post"
+            novalidate
+            aria-describedby="registration-help"
+          >
+            <input
+              id="registration-role"
+              name="role"
+              type="hidden"
+              value="apprenant"
+            />
+            <div class="register-field">
+              <div class="login-field">
+                <label class="sr-only" for="register-name">Nom et prénom</label
+                ><i
+                  class="fa-regular fa-user login-field__icon"
+                  aria-hidden="true"
+                ></i
+                ><input
+                  id="register-name"
+                  name="fullName"
+                  type="text"
+                  placeholder="Nom et prénom"
+                  autocomplete="name"
+                  required
+                  aria-describedby="name-error"
+                />
+              </div>
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+            <div class="register-field">
+              <div class="login-field">
+                <label class="sr-only" for="register-email"
+                  >Adresse e-mail</label
+                ><i
+                  class="fa-regular fa-envelope login-field__icon"
+                  aria-hidden="true"
+                ></i
+                ><input
+                  id="register-email"
+                  name="email"
+                  type="email"
+                  placeholder="Adresse email"
+                  autocomplete="email"
+                  inputmode="email"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
+                  aria-describedby="email-error"
+                />
+              </div>
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+            <div class="register-field">
+              <div class="login-field login-field--password">
+                <label class="sr-only" for="register-password"
+                  >Mot de passe</label
+                ><i
+                  class="fa-solid fa-lock login-field__icon"
+                  aria-hidden="true"
+                ></i
+                ><input
+                  id="register-password"
+                  name="password"
+                  type="password"
+                  placeholder="Mot de passe"
+                  autocomplete="new-password"
+                  required
+                  aria-describedby="password-error"
+                /><button
+                  class="password-toggle"
+                  type="button"
+                  aria-label="Afficher le mot de passe"
+                  aria-controls="register-password"
+                  aria-pressed="false"
+                  hidden
+                >
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="field-error" id="password-error" hidden></p>
+            </div>
+            <div class="register-field">
+              <div class="login-field login-field--password">
+                <label class="sr-only" for="register-confirm"
+                  >Confirmer le mot de passe</label
+                ><i
+                  class="fa-solid fa-lock login-field__icon"
+                  aria-hidden="true"
+                ></i
+                ><input
+                  id="register-confirm"
+                  name="confirmPassword"
+                  type="password"
+                  placeholder="Confirmer le mot de passe"
+                  autocomplete="new-password"
+                  required
+                  aria-describedby="confirm-error"
+                /><button
+                  class="password-toggle"
+                  type="button"
+                  aria-label="Afficher le mot de passe de confirmation"
+                  aria-controls="register-confirm"
+                  aria-pressed="false"
+                  hidden
+                >
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="field-error" id="confirm-error" hidden></p>
+            </div>
+
+            <!-- Désactivé hors du profil formateur pour exclure ses données du formulaire. -->
+            <fieldset
+              class="trainer-fields"
+              id="trainer-fields"
+              hidden
+              disabled
+            >
+              <legend class="sr-only">
+                Compétences et parcours du formateur
+              </legend>
+              <p class="trainer-notice">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i
+                >L’inscription du formateur est soumise à la validation de
+                l’administrateur.
+              </p>
+              <section class="repeat-group" aria-labelledby="domains-title">
+                <h2 id="domains-title">
+                  Domaines et sous-domaines de compétence
+                </h2>
+                <div id="domains-list" class="repeat-list"></div>
+                <button class="repeat-add" type="button" data-add="domain">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i>Ajouter un
+                  domaine
+                </button>
+              </section>
+              <section
+                class="repeat-group"
+                aria-labelledby="qualifications-title"
+              >
+                <h2 id="qualifications-title">Qualifications</h2>
+                <div id="qualifications-list" class="repeat-list"></div>
+                <button
+                  class="repeat-add"
+                  type="button"
+                  data-add="qualification"
+                >
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i>Ajouter une
+                  qualification
+                </button>
+              </section>
+              <section class="repeat-group" aria-labelledby="experiences-title">
+                <h2 id="experiences-title">Expériences professionnelles</h2>
+                <div id="experiences-list" class="repeat-list"></div>
+                <button class="repeat-add" type="button" data-add="experience">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i>Ajouter une
+                  expérience
+                </button>
+              </section>
+              <p
+                class="sr-only"
+                id="repeat-feedback"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </fieldset>
+
+            <div class="register-consent">
+              <input
+                id="register-terms"
+                name="acceptTerms"
+                type="checkbox"
+                required
+                aria-describedby="terms-error"
+              /><label for="register-terms"
+                >J’accepte les
+                <a
+                  role="link"
+                  aria-disabled="true"
+                  title="Page non encore disponible"
+                  >conditions d’utilisation</a
+                >
+                et la
+                <a
+                  role="link"
+                  aria-disabled="true"
+                  title="Page non encore disponible"
+                  >politique de confidentialité.</a
+                ></label
+              >
+            </div>
+            <p class="field-error" id="terms-error" hidden></p>
+            <button
+              class="button button--primary register-submit"
+              id="register-submit"
+              type="submit"
+              disabled
+            >
+              Créer mon compte<i
+                class="fa-solid fa-arrow-right"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <p
+              class="register-feedback"
+              id="registration-feedback"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+            <p class="sr-only" id="registration-help">
+              Formulaire de démonstration : seule la saisie est vérifiée. Aucune
+              donnée n’est transmise et aucun compte n’est créé.
+            </p>
+          </form>
+        </div>
+        <p class="register__login">
+          Vous avez déjà un compte ?
+          <a class="login-link" href="login.html">Se connecter</a>
+        </p>
+      </section>
+    </main>
+
+    <!-- Modèles de champs multiples ; noms et identifiants attribués dans register.js. -->
+    <template id="domain-template"
+      ><div class="repeat-item domain-item">
+        <div class="trainer-field">
+          <label data-label="domain">Domaine</label
+          ><select data-field="domain" required>
+            <option value="">Choisissez un domaine</option>
+            <option value="informatique">Informatique</option>
+            <option value="data-ia">Data &amp; IA</option>
+            <option value="reseaux">Réseaux &amp; Sécurité</option>
+            <option value="management">Management</option>
+            <option value="marketing">Marketing Digital</option>
+          </select>
+          <p class="field-error" hidden></p>
+        </div>
+        <div class="trainer-field">
+          <label data-label="subdomains">Sous-domaines</label
+          ><select
+            data-field="subdomains"
+            multiple
+            size="3"
+            required
+            aria-describedby="subdomains-help"
+          >
+            <option value="">Choisissez d’abord un domaine</option>
+          </select>
+          <p class="field-error" hidden></p>
+        </div>
+        <p class="field-hint" id="subdomains-help">
+          Sélection multiple : Ctrl ou Cmd + clic sur ordinateur.
+        </p>
+        <button
+          class="repeat-remove"
+          type="button"
+          aria-label="Supprimer ce domaine"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button></div
+    ></template>
+    <template id="qualification-template"
+      ><div class="repeat-item">
+        <div class="trainer-field">
+          <label>Qualification</label
+          ><input
+            data-field="qualification"
+            type="text"
+            placeholder="Ex. : Master en Génie Informatique"
+            required
+          />
+          <p class="field-error" hidden></p>
+        </div>
+        <button
+          class="repeat-remove"
+          type="button"
+          aria-label="Supprimer cette qualification"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button></div
+    ></template>
+    <template id="experience-template"
+      ><div class="repeat-item">
+        <div class="trainer-field">
+          <label>Expérience professionnelle</label
+          ><textarea
+            data-field="experience"
+            rows="3"
+            placeholder="Décrivez votre expérience professionnelle"
+            required
+          ></textarea>
+          <p class="field-error" hidden></p>
+        </div>
+        <button
+          class="repeat-remove"
+          type="button"
+          aria-label="Supprimer cette expérience"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button></div
+    ></template>
+  </body>
+</html>

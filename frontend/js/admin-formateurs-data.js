@@ -1,0 +1,80 @@
+// Jeu de démonstration isolé. Photos d’illustration déjà présentes dans le projet.
+// Adaptateur provisoire : aucun schéma Mongoose n’est disponible dans le dépôt.
+const adminTrainerDomainExamples = [
+  {
+    id: "informatique",
+    name: "Informatique",
+    sousDomaines: [
+      { id: "web", name: "Développement web" },
+      { id: "data", name: "Data Science" },
+      { id: "databases", name: "Bases de données" },
+    ],
+  },
+  {
+    id: "management",
+    name: "Management",
+    sousDomaines: [{ id: "marketing", name: "Marketing digital" }],
+  },
+  {
+    id: "reseaux",
+    name: "Réseaux",
+    sousDomaines: [{ id: "securite", name: "Sécurité informatique" }],
+  },
+];
+const adminTrainerExamples = [
+  {
+    id: "demo-ahmed",
+    fullName: "Ahmed Alami",
+    email: "ahmed.alami@gmail.com",
+    phone: "+212 600 000 001",
+    photoUrl: "../../assets/images/trainer-yassine.jpg",
+    status: "en_attente",
+    qualifications: ["Master en génie informatique"],
+    experiences: ["Développeur web — 5 ans", "Animation d’ateliers JavaScript"],
+    domaines: [{ domaine: "informatique", sousDomaines: ["web"] }],
+  },
+  {
+    id: "demo-yassine",
+    fullName: "Yassine Benali",
+    email: "y.benali@gmail.com",
+    phone: "+212 600 000 002",
+    photoUrl: "../../assets/images/trainer-yassine.jpg",
+    status: "valide",
+    qualifications: ["Master en Data Science"],
+    experiences: ["Analyse de données — 6 ans"],
+    domaines: [{ domaine: "informatique", sousDomaines: ["data"] }],
+  },
+  {
+    id: "demo-sara",
+    fullName: "Sara Amrani",
+    email: "sara.amrani@gmail.com",
+    phone: "+212 600 000 003",
+    photoUrl: "../../assets/images/student-hero.png",
+    status: "refuse",
+    qualifications: ["Master en marketing"],
+    experiences: ["Conseil en stratégie digitale — 4 ans"],
+    domaines: [{ domaine: "management", sousDomaines: ["marketing"] }],
+  },
+  {
+    id: "demo-omar",
+    fullName: "Omar El Fassi",
+    email: "omar.elfassi@gmail.com",
+    phone: "+212 600 000 004",
+    photoUrl: "../../assets/images/student-male.png",
+    status: "en_attente",
+    qualifications: ["Diplôme d’ingénieur en informatique"],
+    experiences: ["Administration de bases de données — 7 ans"],
+    domaines: [{ domaine: "informatique", sousDomaines: ["databases"] }],
+  },
+  {
+    id: "demo-manal",
+    fullName: "Manal Nessah",
+    email: "manal.nessah@gmail.com",
+    phone: "+212 600 000 005",
+    photoUrl: "../../assets/images/student-hero.png",
+    status: "valide",
+    qualifications: ["Master en sécurité des systèmes d’information"],
+    experiences: ["Sécurité des réseaux — 5 ans"],
+    domaines: [{ domaine: "reseaux", sousDomaines: ["securite"] }],
+  },
+];

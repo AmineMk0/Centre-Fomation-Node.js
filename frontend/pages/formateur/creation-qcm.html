@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Espace Formateur CFP : préparez les questions et les réponses de votre QCM."
+    />
+    <meta name="theme-color" content="#041536" />
+    <title>Création des QCM — CFP</title>
+    <link
+      rel="icon"
+      href="../../assets/icons/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/formateur-forms.css" />
+    <link rel="stylesheet" href="../../css/creation-qcm.css" />
+    <script src="../../js/formateur-navigation.js" defer></script>
+    <script src="../../js/dashboard.js" defer></script>
+    <script src="../../js/creation-qcm.js" defer></script>
+  </head>
+  <body
+    class="dashboard-page dashboard-page--dark training-editor-page qcm-editor-page"
+  >
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+    <div data-trainer-navigation="navbar">
+      <noscript
+        ><p class="dashboard-empty">
+          Activez JavaScript pour afficher la navigation Formateur.
+          <a href="../../index.html">Retour à l’accueil</a>
+        </p></noscript
+      >
+    </div>
+    <div data-trainer-navigation="toolbar"></div>
+    <div class="dashboard-layout">
+      <div data-trainer-navigation="sidebar"></div>
+      <main class="dashboard-main" id="contenu">
+        <header class="dashboard-heading">
+          <div>
+            <h1 class="dashboard-title">Création des QCM</h1>
+            <p>Créez un nouveau questionnaire pour évaluer vos apprenants.</p>
+          </div>
+        </header>
+        <form
+          class="training-form qcm-form"
+          id="qcm-form"
+          method="post"
+          novalidate
+          aria-describedby="qcm-form-help"
+        >
+          <section
+            class="training-section"
+            aria-labelledby="qcm-information-title"
+          >
+            <div class="training-section-heading">
+              <h2 id="qcm-information-title">Informations du QCM</h2>
+            </div>
+            <div class="qcm-information-fields">
+              <div class="training-field">
+                <label for="qcm-module"
+                  >Module <span aria-hidden="true">*</span></label
+                ><select
+                  id="qcm-module"
+                  name="moduleId"
+                  required
+                  disabled
+                  aria-describedby="qcm-module-error"
+                >
+                  <option value="">Sélectionner un module</option>
+                </select>
+                <p class="training-error" id="qcm-module-error" hidden></p>
+              </div>
+              <div class="training-field">
+                <label for="qcm-session"
+                  >Séance <span aria-hidden="true">*</span></label
+                ><select
+                  id="qcm-session"
+                  name="sessionId"
+                  required
+                  disabled
+                  aria-describedby="qcm-session-error"
+                >
+                  <option value="">Sélectionner une séance</option>
+                </select>
+                <p class="training-error" id="qcm-session-error" hidden></p>
+              </div>
+              <div class="training-field">
+                <label for="qcm-title"
+                  >Titre du QCM <small>(facultatif)</small></label
+                ><input
+                  id="qcm-title"
+                  name="title"
+                  type="text"
+                  placeholder="Ex : Évaluation — Introduction à JavaScript"
+                />
+              </div>
+            </div>
+            <p class="qcm-help">Modules et séances de démonstration.</p>
+          </section>
+          <section
+            class="training-section"
+            aria-labelledby="qcm-questions-title"
+          >
+            <div class="training-section-heading qcm-questions-heading">
+              <h2 id="qcm-questions-title">Questions</h2>
+              <output id="qcm-total" aria-live="polite" aria-atomic="true"
+                >Total des points : 0 pts</output
+              >
+            </div>
+            <div id="qcm-questions" class="qcm-questions"></div>
+            <p class="training-error" id="qcm-questions-error" hidden></p>
+          </section>
+          <div class="qcm-actions">
+            <button
+              class="button button--outline"
+              id="qcm-add-question"
+              type="button"
+              disabled
+            >
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>Ajouter une
+              question</button
+            ><button
+              class="button button--primary"
+              id="qcm-submit"
+              type="submit"
+              disabled
+            >
+              Créer le QCM
+            </button>
+          </div>
+          <p
+            class="training-feedback"
+            id="qcm-feedback"
+            role="status"
+            hidden
+          ></p>
+          <p class="qcm-help" id="qcm-form-help">
+            Formulaire local : aucune donnée n’est transmise ni enregistrée.
+          </p>
+          <p
+            class="sr-only"
+            id="qcm-announcement"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <noscript
+            ><p class="training-feedback">
+              Activez JavaScript pour préparer les questions. L’envoi reste
+              désactivé.
+            </p></noscript
+          >
+        </form>
+      </main>
+    </div>
+    <template id="qcm-question-template">
+      <section class="qcm-question">
+        <div class="qcm-question-header">
+          <h3 class="qcm-question-number"></h3>
+          <div class="training-field qcm-points-field">
+            <label>Points <span aria-hidden="true">*</span></label
+            ><input
+              class="qcm-points"
+              type="number"
+              min="0"
+              step="any"
+              inputmode="decimal"
+              required
+              placeholder="0"
+            />
+            <p class="training-error qcm-points-error" hidden></p>
+          </div>
+          <button
+            class="dashboard-icon-action qcm-remove-question"
+            type="button"
+            title="Supprimer la question"
+          >
+            <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="qcm-question-content">
+          <div class="training-field">
+            <label class="qcm-prompt-label"
+              >Énoncé de la question <span aria-hidden="true">*</span></label
+            ><textarea class="qcm-prompt" rows="4" required></textarea>
+            <p class="training-error qcm-prompt-error" hidden></p>
+          </div>
+          <fieldset class="qcm-answer-group">
+            <legend>
+              Propositions de réponse <span aria-hidden="true">*</span>
+            </legend>
+            <p class="qcm-help qcm-radio-help">
+              Cochez le bouton radio de la bonne réponse.
+            </p>
+            <div class="qcm-answers"></div>
+            <p class="training-error qcm-correct-error" hidden></p>
+            <button class="dashboard-text-link qcm-add-answer" type="button">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>Ajouter une
+              réponse
+            </button>
+          </fieldset>
+        </div>
+      </section>
+    </template>
+    <template id="qcm-answer-template"
+      ><div class="qcm-answer">
+        <div class="qcm-answer-row">
+          <input class="qcm-correct" type="radio" required /><input
+            class="qcm-answer-text"
+            type="text"
+            required
+          /><button
+            class="dashboard-icon-action qcm-remove-answer"
+            type="button"
+            title="Supprimer la réponse"
+          >
+            <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="training-error qcm-answer-error" hidden></p></div
+    ></template>
+  </body>
+</html>

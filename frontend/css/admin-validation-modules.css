@@ -1,0 +1,206 @@
+/* La liste utilise les filtres, boutons et la pagination Administrateur existants. */
+.admin-modules-table {
+  min-width: 1140px;
+}
+.admin-modules-table th:first-child,
+.admin-modules-table td:first-child {
+  width: 38px;
+  text-align: center;
+}
+.admin-modules-table tbody th {
+  font-weight: 600;
+}
+.admin-modules-table td:nth-child(6) {
+  white-space: nowrap;
+}
+.admin-module-trainer-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 150px;
+}
+.admin-module-panel {
+  position: fixed;
+  inset: 80px 0 0 auto;
+  width: min(480px, calc(100% - 32px));
+  max-width: none;
+  height: calc(100dvh - 80px);
+  max-height: calc(100dvh - 80px);
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #d8deea;
+  border-radius: 0;
+  background: white;
+  color: var(--color-text);
+  overflow-y: auto;
+  box-shadow: none;
+  font-size: 0.9375rem;
+}
+.admin-module-panel::backdrop {
+  background: rgb(4 21 54 / 8%);
+}
+.admin-module-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e7ef;
+}
+.admin-module-panel-header h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.admin-module-panel-header button {
+  border-radius: 0;
+  flex-shrink: 0;
+}
+.admin-module-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+.admin-module-heading > i {
+  color: #0754dc;
+  font-size: 1.5rem;
+}
+.admin-module-heading h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.admin-module-panel .dashboard-status {
+  border-radius: 0;
+}
+.admin-module-trainer {
+  margin-bottom: 16px;
+}
+.admin-module-summary {
+  display: grid;
+  gap: 10px;
+}
+.admin-module-summary > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px;
+}
+.admin-module-summary dt {
+  color: var(--color-muted);
+}
+.admin-module-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.admin-module-content,
+#admin-module-decision-form,
+.admin-module-refusal-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #d8deea;
+}
+.admin-module-panel h3 {
+  font-weight: 600;
+}
+.admin-module-content > h3,
+.admin-module-refusal-section h3 {
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+.admin-module-chapter {
+  margin-top: 12px;
+  border: 1px solid #e2e7ef;
+}
+.admin-module-chapter summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: #edf3fe;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+.admin-module-chapter summary::-webkit-details-marker {
+  display: none;
+}
+.admin-module-chapter summary > i:first-child {
+  color: #0754dc;
+}
+.admin-module-chapter-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin-module-chapter-duration {
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.admin-module-chapter summary > i:last-child {
+  font-size: 0.75rem;
+}
+.admin-module-chapter[open] summary > i:last-child {
+  transform: rotate(180deg);
+}
+.admin-module-elements {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.admin-module-elements li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid #e2e7ef;
+}
+.admin-module-elements li > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin-module-elements li > span:last-child {
+  white-space: nowrap;
+  font-size: 0.875rem;
+}
+.admin-module-panel textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid #aebbd0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  resize: vertical;
+}
+.admin-module-panel textarea[aria-invalid="true"] {
+  border-color: #a52c35;
+}
+.admin-module-panel label small {
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+.admin-module-error {
+  margin-top: 6px;
+  color: #a52c35;
+  font-size: 0.8125rem;
+}
+.admin-module-refusal-section p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .admin-module-panel {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 16px;
+  }
+  .admin-module-summary > div {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+}

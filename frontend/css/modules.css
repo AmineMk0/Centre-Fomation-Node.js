@@ -1,0 +1,21 @@
+/* Colonnes propres à la liste des modules. */
+.modules-table {
+  min-width: 900px;
+}
+.modules-table th:first-child,
+.modules-table td:first-child {
+  width: 45px;
+  text-align: center;
+}
+.modules-table th:nth-child(2) {
+  width: 19%;
+}
+.modules-table tbody th {
+  font-weight: 600;
+}
+.modules-table td:nth-child(5) {
+  white-space: nowrap;
+}
+.modules-table th:last-child {
+  width: 130px;
+}

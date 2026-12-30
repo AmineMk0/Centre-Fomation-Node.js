@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Découvrez le catalogue du Centre de Formation Professionnelle : informatique, intelligence artificielle, réseaux, management et marketing digital."
+    />
+    <meta name="theme-color" content="#06294e" />
+    <title>Nos formations — CFP</title>
+    <link
+      rel="icon"
+      href="../../assets/icons/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/formations.css" />
+  </head>
+  <body class="formations-page">
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+    <!-- Navigation principale identique à celle de l’accueil. -->
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Navigation principale">
+        <a class="brand" href="../../index.html" aria-label="CFP — Accueil">
+          <i
+            class="fa-solid fa-graduation-cap brand__icon"
+            aria-hidden="true"
+          ></i>
+          <span class="brand__text"
+            ><span class="brand__name">CFP</span
+            ><span class="brand__description"
+              >Centre de Formation<br />Professionnelle</span
+            ></span
+          >
+        </a>
+        <ul class="navbar__links">
+          <li><a href="../../index.html">Accueil</a></li>
+          <li><a href="formations.html" aria-current="page">Formations</a></li>
+          <li><a href="../../index.html#formateurs">Formateurs</a></li>
+          <li><a href="../../index.html#a-propos">À propos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="navbar__actions">
+          <a class="button button--outline" href="login.html">Se connecter</a>
+          <a class="button button--primary" href="register.html">S’inscrire</a>
+        </div>
+        <details class="mobile-menu">
+          <summary>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+          </summary>
+          <div class="mobile-menu__panel">
+            <a href="../../index.html">Accueil</a>
+            <a href="formations.html" aria-current="page">Formations</a>
+            <a href="../../index.html#formateurs">Formateurs</a>
+            <a href="../../index.html#a-propos">À propos</a>
+            <a href="#contact">Contact</a>
+            <a class="button button--outline" href="login.html">Se connecter</a>
+            <a class="button button--primary" href="register.html"
+              >S’inscrire</a
+            >
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <!-- Bandeau du catalogue. -->
+      <section class="catalogue-hero" aria-labelledby="catalogue-title">
+        <div class="catalogue-hero__photo">
+          <img
+            src="../../assets/images/catalogue-laptop.jpg"
+            alt="Ordinateur portable et espace de travail pour suivre une formation à distance"
+            width="1100"
+            height="734"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="catalogue-hero__content container">
+          <nav class="breadcrumb" aria-label="Fil d’Ariane">
+            <ol>
+              <li>
+                <a href="../../index.html"
+                  ><i class="fa-solid fa-house" aria-hidden="true"></i>
+                  Accueil</a
+                >
+              </li>
+              <li>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i
+                ><span aria-current="page">Formations</span>
+              </li>
+            </ol>
+          </nav>
+          <h1 id="catalogue-title">Découvrez nos <span>Formations</span></h1>
+          <p>
+            Un large catalogue de formations certifiantes, encadrées par des<br
+              class="desktop-break"
+            />
+            formateurs experts, pour développer vos compétences.
+          </p>
+          <ul
+            class="catalogue-benefits"
+            aria-label="Les avantages de nos formations"
+          >
+            <li>
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+              Formations certifiantes
+            </li>
+            <li>
+              <i class="fa-solid fa-users" aria-hidden="true"></i> Formateurs
+              experts
+            </li>
+            <li>
+              <i class="fa-solid fa-desktop" aria-hidden="true"></i> Présentiel
+              &amp; à distance
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Recherche visuelle : le traitement des mots-clés sera intégré ultérieurement. -->
+      <form
+        class="catalogue-search"
+        role="search"
+        aria-label="Rechercher une formation"
+      >
+        <div class="catalogue-search__field">
+          <label class="sr-only" for="formation-search"
+            >Rechercher une formation par mots-clés</label
+          >
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            id="formation-search"
+            name="q"
+            type="search"
+            placeholder="Rechercher une formation (ex : JavaScript, Data, Gestion de projet...)"
+            aria-describedby="search-help"
+          />
+        </div>
+        <button class="button button--primary" type="submit" disabled>
+          Rechercher <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+        <p class="sr-only" id="search-help">
+          Maquette statique : la recherche sera disponible prochainement.
+        </p>
+      </form>
+
+      <div class="catalogue-layout container">
+        <!-- Filtres natifs, préparés pour la future intégration du catalogue. -->
+        <aside class="catalogue-filters" aria-labelledby="filters-title">
+          <h2 id="filters-title">
+            <i class="fa-solid fa-filter" aria-hidden="true"></i> Filtrer les
+            formations
+          </h2>
+          <form
+            class="filter-form"
+            id="formation-filters"
+            aria-describedby="filter-help"
+          >
+            <div class="filter-field">
+              <label for="filter-domain">Domaine</label>
+              <div class="select-field">
+                <i class="fa-solid fa-border-all" aria-hidden="true"></i
+                ><select id="filter-domain" name="domain">
+                  <option value="">Tous les domaines</option>
+                  <option value="informatique">Informatique</option>
+                  <option value="data-ia">Data &amp; IA</option>
+                  <option value="reseaux">Réseaux &amp; Sécurité</option>
+                  <option value="management">Management</option>
+                  <option value="marketing">Marketing Digital</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-field">
+              <label for="filter-subdomain">Sous-domaine</label>
+              <div class="select-field">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i
+                ><select id="filter-subdomain" name="subdomain">
+                  <option value="">Tous les sous-domaines</option>
+                  <option value="web">Développement web</option>
+                  <option value="ia">Intelligence artificielle</option>
+                  <option value="securite">Sécurité informatique</option>
+                  <option value="projets">Gestion de projets</option>
+                  <option value="communication">Communication digitale</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-field">
+              <label for="filter-trainer">Formateur</label>
+              <div class="select-field">
+                <i class="fa-regular fa-user" aria-hidden="true"></i
+                ><select id="filter-trainer" name="trainer">
+                  <option value="">Tous les formateurs</option>
+                  <option value="amina">Amina Bennani</option>
+                  <option value="youssef">Youssef El Amrani</option>
+                  <option value="sara">Sara Idrissi</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="filter-field price-filter">
+              <legend>Tarif (DH)</legend>
+              <div class="price-filter__inputs">
+                <i class="fa-solid fa-coins" aria-hidden="true"></i
+                ><label class="sr-only" for="filter-price-min"
+                  >Tarif minimum en dirhams</label
+                ><input
+                  id="filter-price-min"
+                  name="priceMin"
+                  type="number"
+                  min="0"
+                  step="100"
+                  placeholder="Min"
+                /><label class="sr-only" for="filter-price-max"
+                  >Tarif maximum en dirhams</label
+                ><input
+                  id="filter-price-max"
+                  name="priceMax"
+                  type="number"
+                  min="0"
+                  step="100"
+                  placeholder="Max"
+                />
+              </div>
+            </fieldset>
+            <div class="filter-field">
+              <label for="filter-date">Date de la séance</label>
+              <input id="filter-date" name="sessionDate" type="date" />
+            </div>
+            <fieldset class="filter-field mode-filter">
+              <legend>Mode de formation</legend>
+              <label for="filter-onsite"
+                ><input
+                  id="filter-onsite"
+                  name="mode"
+                  type="checkbox"
+                  value="presentiel"
+                />
+                Présentiel</label
+              >
+              <label for="filter-remote"
+                ><input
+                  id="filter-remote"
+                  name="mode"
+                  type="checkbox"
+                  value="distance"
+                />
+                À distance</label
+              >
+              <label for="filter-hybrid"
+                ><input
+                  id="filter-hybrid"
+                  name="mode"
+                  type="checkbox"
+                  value="hybride"
+                />
+                Hybride (les deux)</label
+              >
+            </fieldset>
+            <div class="filter-form__actions">
+              <button class="button button--primary" type="button" disabled>
+                <i class="fa-solid fa-filter" aria-hidden="true"></i> Appliquer
+                les filtres
+              </button>
+              <button class="button button--reset" type="reset">
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                Réinitialiser
+              </button>
+            </div>
+            <p class="sr-only" id="filter-help">
+              Filtres de démonstration. Leur sélection ne modifie pas les
+              formations affichées.
+            </p>
+          </form>
+        </aside>
+
+        <!-- Six exemples de formations. Les chiffres et tarifs sont fictifs. -->
+        <section class="catalogue-results" aria-labelledby="results-title">
+          <div class="catalogue-toolbar">
+            <div>
+              <h2 id="results-title">Formations disponibles</h2>
+              <p class="catalogue-results__count">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span id="results-count">24 formations trouvées</span>
+              </p>
+            </div>
+            <div class="catalogue-sort">
+              <label for="formation-sort">Trier par :</label
+              ><select
+                id="formation-sort"
+                name="sort"
+                aria-describedby="sort-help"
+              >
+                <option value="recent">Plus récentes</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="duration">Durée</option></select
+              ><span id="sort-help" class="sr-only"
+                >Le tri sera disponible prochainement.</span
+              >
+            </div>
+          </div>
+          <div class="catalogue-grid" id="formation-list">
+            <article class="course-card" id="formation-web">
+              <div class="course-card__visual">
+                <img
+                  src="../../assets/images/web-development.jpg"
+                  alt="Ordinateur portable affichant du code informatique"
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                /><span class="course-card__category"
+                  ><i class="fa-solid fa-code" aria-hidden="true"></i>
+                  Informatique</span
+                >
+              </div>
+              <div class="course-card__body">
+                <h3>Développement Web</h3>
+                <div class="course-card__meta">
+                  <span
+                    ><i class="fa-regular fa-clock" aria-hidden="true"></i> 40
+                    h</span
+                  ><span
+                    ><i class="fa-solid fa-laptop" aria-hidden="true"></i>
+                    Présentiel / À distance</span
+                  >
+                </div>
+                <p class="course-card__price">2 500 DH</p>
+                <a
+                  class="button button--outline button--small"
+                  href="detail-formation.html"
+                  aria-label="Voir la formation Développement Web"
+                  >Voir la formation
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                ></a>
+              </div>
+            </article>
+            <article class="course-card" id="formation-ia">
+              <div class="course-card__visual">
+                <img
+                  src="../../assets/images/artificial-intelligence.jpg"
+                  alt="Illustration technologique de l’intelligence artificielle"
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                /><span class="course-card__category"
+                  ><i class="fa-solid fa-microchip" aria-hidden="true"></i> Data
+                  &amp; IA</span
+                >
+              </div>
+              <div class="course-card__body">
+                <h3>Intelligence Artificielle</h3>
+                <div class="course-card__meta">
+                  <span
+                    ><i class="fa-regular fa-clock" aria-hidden="true"></i> 36
+                    h</span
+                  ><span
+                    ><i class="fa-solid fa-laptop" aria-hidden="true"></i> À
+                    distance</span
+                  >
+                </div>
+                <p class="course-card__price">3 200 DH</p>
+                <button
+                  class="button button--outline button--small"
+                  type="button"
+                  disabled
+                  aria-label="Voir la formation Intelligence Artificielle — prochainement"
+                >
+                  Voir la formation
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+            <article class="course-card" id="formation-reseaux">
+              <div class="course-card__visual">
+                <img
+                  src="../../assets/images/networks.jpg"
+                  alt="Infrastructure réseau et baies de serveurs"
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                /><span class="course-card__category"
+                  ><i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+                  Réseaux</span
+                >
+              </div>
+              <div class="course-card__body">
+                <h3>Réseaux &amp; Sécurité</h3>
+                <div class="course-card__meta">
+                  <span
+                    ><i class="fa-regular fa-clock" aria-hidden="true"></i> 30
+                    h</span
+                  ><span
+                    ><i class="fa-solid fa-laptop" aria-hidden="true"></i>
+                    Présentiel</span
+                  >
+                </div>
+                <p class="course-card__price">2 800 DH</p>
+                <button
+                  class="button button--outline button--small"
+                  type="button"
+                  disabled
+                  aria-label="Voir la formation Réseaux et Sécurité — prochainement"
+                >
+                  Voir la formation
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+            <article class="course-card" id="formation-management">
+              <div class="course-card__visual">
+                <img
+                  src="../../assets/images/project-management.jpg"
+                  alt="Tableau de bord et graphiques de suivi de projet"
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                /><span class="course-card__category"
+                  ><i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                  Management</span
+                >
+              </div>
+              <div class="course-card__body">
+                <h3>Gestion de Projets</h3>
+                <div class="course-card__meta">
+                  <span
+                    ><i class="fa-regular fa-clock" aria-hidden="true"></i> 24
+                    h</span
+                  ><span
+                    ><i class="fa-solid fa-laptop" aria-hidden="true"></i>
+                    Présentiel / À distance</span
+                  >
+                </div>
+                <p class="course-card__price">2 000 DH</p>
+                <button
+                  class="button button--outline button--small"
+                  type="button"
+                  disabled
+                  aria-label="Voir la formation Gestion de Projets — prochainement"
+                >
+                  Voir la formation
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+            <article class="course-card" id="formation-marketing">
+              <div class="course-card__visual">
+                <img
+                  src="../../assets/images/digital-marketing.jpg"
+                  alt="Stratégie de communication et marketing digital sur ordinateur"
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                /><span class="course-card__category"
+                  ><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+                  Marketing Digital</span
+                >
+              </div>
+              <div class="course-card__body">
+                <h3>Marketing Digital</h3>
+                <div class="course-card__meta">
+                  <span
+                    ><i class="fa-regular fa-clock" aria-hidden="true"></i> 30
+                    h</span
+                  ><span
+                    ><i class="fa-solid fa-laptop" aria-hidden="true"></i> À
+                    distance</span
+                  >
+                </div>
+                <p class="course-card__price">2 200 DH</p>
+                <button
+                  class="button button--outline button--small"
+                  type="button"
+                  disabled
+                  aria-label="Voir la formation Marketing Digital — prochainement"
+                >
+                  Voir la formation
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+            <article class="course-card" id="formation-javascript">
+              <div class="course-card__visual">
+                <img
+                  src="../../assets/images/javascript.jpg"
+                  alt="Code JavaScript et outils de développement sur un écran"
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                /><span class="course-card__category"
+                  ><i class="fa-solid fa-code" aria-hidden="true"></i>
+                  Informatique</span
+                >
+              </div>
+              <div class="course-card__body">
+                <h3>JavaScript Avancé</h3>
+                <div class="course-card__meta">
+                  <span
+                    ><i class="fa-regular fa-clock" aria-hidden="true"></i> 32
+                    h</span
+                  ><span
+                    ><i class="fa-solid fa-laptop" aria-hidden="true"></i>
+                    Présentiel / À distance</span
+                  >
+                </div>
+                <p class="course-card__price">2 400 DH</p>
+                <button
+                  class="button button--outline button--small"
+                  type="button"
+                  disabled
+                  aria-label="Voir la formation JavaScript Avancé — prochainement"
+                >
+                  Voir la formation
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+          <nav
+            class="catalogue-pagination"
+            aria-label="Pagination du catalogue — démonstration statique"
+          >
+            <ul>
+              <li>
+                <button
+                  class="pagination-button"
+                  type="button"
+                  disabled
+                  aria-label="Page précédente"
+                >
+                  <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+              </li>
+              <li>
+                <button
+                  class="pagination-button"
+                  type="button"
+                  aria-current="page"
+                  disabled
+                  aria-label="Page 1, page actuelle"
+                >
+                  1
+                </button>
+              </li>
+              <li>
+                <button
+                  class="pagination-button"
+                  type="button"
+                  disabled
+                  aria-label="Page 2"
+                >
+                  2
+                </button>
+              </li>
+              <li>
+                <button
+                  class="pagination-button"
+                  type="button"
+                  disabled
+                  aria-label="Page 3"
+                >
+                  3
+                </button>
+              </li>
+              <li>
+                <button
+                  class="pagination-button"
+                  type="button"
+                  disabled
+                  aria-label="Page 4"
+                >
+                  4
+                </button>
+              </li>
+              <li>
+                <button
+                  class="pagination-button"
+                  type="button"
+                  disabled
+                  aria-label="Page suivante"
+                >
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+    </main>
+    <!-- Pied de page commun aux pages publiques. -->
+    <footer class="site-footer" id="contact">
+      <div class="footer-grid container">
+        <div class="footer-brand">
+          <a
+            class="brand"
+            href="../../index.html"
+            aria-label="CFP — Retour à l’accueil"
+            ><i
+              class="fa-solid fa-graduation-cap brand__icon"
+              aria-hidden="true"
+            ></i
+            ><span class="brand__text"
+              ><span class="brand__name">CFP</span
+              ><span class="brand__description"
+                >Centre de Formation<br />Professionnelle</span
+              ></span
+            ></a
+          >
+          <p>
+            Un centre dédié à la formation et au développement des compétences
+            professionnelles.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h2>Liens utiles</h2>
+          <ul class="footer-links">
+            <li><a href="../../index.html">Accueil</a></li>
+            <li><a href="formations.html">Formations</a></li>
+            <li><a href="../../index.html#formateurs">Formateurs</a></li>
+            <li><a href="../../index.html#a-propos">À propos</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>Support</h2>
+          <ul class="footer-links">
+            <li><a href="#contact">Contact</a></li>
+            <li><a aria-disabled="true">FAQ</a></li>
+            <li><a aria-disabled="true">Conditions d’utilisation</a></li>
+            <li><a aria-disabled="true">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2>Nous suivre</h2>
+          <div class="social-links" aria-label="Réseaux sociaux">
+            <a aria-label="Facebook — prochainement" aria-disabled="true"
+              ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a
+            ><a aria-label="Instagram — prochainement" aria-disabled="true"
+              ><i class="fa-brands fa-instagram" aria-hidden="true"></i></a
+            ><a aria-label="LinkedIn — prochainement" aria-disabled="true"
+              ><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a
+            ><a aria-label="YouTube — prochainement" aria-disabled="true"
+              ><i class="fa-brands fa-youtube" aria-hidden="true"></i
+            ></a>
+          </div>
+          <p class="copyright">© 2026 CFP · Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

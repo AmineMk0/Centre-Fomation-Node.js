@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Espace Apprenant CFP : consultez vos prochaines séances de formation."
+    />
+    <meta name="theme-color" content="#0868e9" />
+    <title>Mes prochaines séances — CFP</title>
+    <link
+      rel="icon"
+      href="../../assets/icons/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
+    <link rel="stylesheet" href="../../css/variables.css" />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/components.css" />
+    <link rel="stylesheet" href="../../css/dashboard.css" />
+    <link rel="stylesheet" href="../../css/formateur-forms.css" />
+    <link rel="stylesheet" href="../../css/formateur-lists.css" />
+    <link rel="stylesheet" href="../../css/apprenant-inscriptions.css" />
+    <link rel="stylesheet" href="../../css/apprenant-prochaines-seances.css" />
+    <script src="../../js/apprenant-navigation.js" defer></script>
+    <script src="../../js/dashboard.js" defer></script>
+    <script src="../../js/apprenant-inscriptions-data.js" defer></script>
+    <script src="../../js/apprenant-seances-utils.js" defer></script>
+    <script src="../../js/apprenant-inscriptions.js" defer></script>
+  </head>
+  <body
+    class="dashboard-page dashboard-page--dark learner-enrollments-page learner-upcoming-page"
+    data-learner-enrollment-view="upcoming"
+  >
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+    <div data-learner-navigation="navbar">
+      <noscript
+        ><p class="dashboard-empty">
+          Activez JavaScript pour afficher la navigation Apprenant.
+          <a href="../../index.html">Retour à l’accueil</a>
+        </p></noscript
+      >
+    </div>
+    <div data-learner-navigation="toolbar"></div>
+    <div class="dashboard-layout">
+      <div data-learner-navigation="sidebar"></div>
+      <main class="dashboard-main" id="contenu">
+        <header class="dashboard-heading">
+          <div>
+            <h1 class="dashboard-title">Mes prochaines séances</h1>
+            <p>Consultez la liste de vos séances de formation à venir.</p>
+          </div>
+        </header>
+        <section
+          class="dashboard-stats learner-enrollment-stats"
+          aria-label="Vos prochaines séances"
+        >
+          <div class="dashboard-stat">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+            <div>
+              <strong id="learner-future-count">0</strong
+              ><span>Prochaines séances</span>
+            </div>
+          </div>
+          <div class="dashboard-stat">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <div>
+              <span>Prochaine séance</span
+              ><strong id="learner-next-session-date"
+                >Aucune séance prévue</strong
+              >
+            </div>
+          </div>
+        </section>
+        <form
+          id="learner-enrollment-filters"
+          class="learner-enrollment-filters"
+          role="search"
+          aria-label="Rechercher et filtrer vos prochaines séances"
+        >
+          <div class="training-field">
+            <label class="sr-only" for="learner-enrollment-search"
+              >Nom du module ou du formateur</label
+            >
+            <div class="learner-enrollment-search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+              ><input
+                id="learner-enrollment-search"
+                name="q"
+                type="search"
+                placeholder="Nom du module ou du formateur…"
+                autocomplete="off"
+                disabled
+              />
+            </div>
+          </div>
+          <div class="training-field">
+            <label class="sr-only" for="learner-enrollment-module">Module</label
+            ><select id="learner-enrollment-module" name="moduleId" disabled>
+              <option value="">Tous les modules</option>
+            </select>
+          </div>
+          <div class="training-field">
+            <label class="sr-only" for="learner-enrollment-mode"
+              >Mode de participation</label
+            ><select
+              id="learner-enrollment-mode"
+              name="participationMode"
+              disabled
+            >
+              <option value="">Tous les modes</option>
+              <option value="presentiel">Présentiel</option>
+              <option value="distance">À distance</option>
+            </select>
+          </div>
+
+          <button
+            class="button button--outline"
+            type="reset"
+            id="learner-enrollment-reset"
+            disabled
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i
+            >Réinitialiser
+          </button>
+        </form>
+        <p class="dashboard-demo">
+          Données de démonstration — états calculés depuis les horaires des
+          séances.
+        </p>
+        <section
+          class="trainer-list-results"
+          aria-labelledby="learner-enrollments-table-title"
+        >
+          <h2 id="learner-enrollments-table-title" class="sr-only">
+            Vos prochaines séances
+          </h2>
+          <div
+            class="dashboard-table-scroll"
+            id="learner-enrollments-scroll"
+            role="region"
+            aria-labelledby="learner-enrollments-table-title"
+            tabindex="0"
+          >
+            <table
+              class="dashboard-table trainer-list-table learner-enrollments-table learner-upcoming-table"
+            >
+              <caption class="sr-only">
+                Séances futures de l’apprenant, de la plus proche à la plus
+                éloignée
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Module</th>
+                  <th scope="col">Formateur</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Horaire</th>
+                  <th scope="col">Durée</th>
+                  <th scope="col">Mode de participation</th>
+                  <th scope="col" class="dashboard-table__actions-column">
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="learner-enrollments-list"></tbody>
+            </table>
+          </div>
+          <p class="dashboard-empty" id="learner-enrollments-empty" hidden>
+            Vous n’avez aucune séance à venir.
+          </p>
+          <p
+            class="dashboard-empty"
+            id="learner-enrollments-no-results"
+            role="status"
+            hidden
+          >
+            Aucune séance à venir ne correspond à votre recherche.
+          </p>
+          <div
+            class="trainer-list-pagination-row"
+            id="learner-enrollments-pagination-row"
+          >
+            <p
+              id="learner-enrollments-count"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              Affichage de 0 à 0 sur 0 séances
+            </p>
+            <nav aria-label="Pagination de vos prochaines séances">
+              <ul
+                class="trainer-list-pagination"
+                id="learner-enrollments-pagination"
+              ></ul>
+            </nav>
+          </div>
+        </section>
+        <noscript
+          ><p class="dashboard-empty">
+            Activez JavaScript pour afficher et consulter les inscriptions de
+            démonstration.
+          </p></noscript
+        >
+      </main>
+    </div>
+    <div data-learner-session-dialog></div>
+  </body>
+</html>

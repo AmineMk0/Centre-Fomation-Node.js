@@ -1,0 +1,29 @@
+/* Champs, en-têtes, actions et pagination réutilisés depuis formateur-lists.css. */
+.enrollments-table {
+  min-width: 1000px;
+}
+.enrollments-table th:first-child,
+.enrollments-table td:first-child {
+  width: 45px;
+  text-align: center;
+}
+.enrollments-table th:nth-child(2) {
+  width: 22%;
+}
+.enrollments-table th:nth-child(3) {
+  width: 23%;
+}
+.enrollments-table tbody th {
+  font-weight: 600;
+}
+.enrollments-table td:nth-child(3),
+.enrollments-table td:nth-child(5),
+.enrollments-table td:nth-child(6) {
+  white-space: nowrap;
+}
+.enrollments-table th:last-child {
+  width: 75px;
+}
+.enrollments-table time {
+  white-space: nowrap;
+}

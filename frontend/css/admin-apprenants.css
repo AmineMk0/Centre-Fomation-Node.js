@@ -1,0 +1,187 @@
+/* La navigation, les champs, les tableaux et la pagination utilisent les styles existants. */
+.admin-learners-filters {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  gap: 24px;
+}
+.admin-learners-table {
+  min-width: 940px;
+}
+.admin-learners-table th:first-child,
+.admin-learners-table td:first-child {
+  width: 45px;
+  text-align: center;
+}
+.admin-learners-table th:nth-child(2) {
+  width: 22%;
+}
+.admin-learners-table tbody th {
+  font-weight: 600;
+}
+.admin-learners-table td:nth-child(3),
+.admin-learners-table td:nth-child(4) {
+  white-space: nowrap;
+}
+.admin-learners-table th:nth-child(5),
+.admin-learners-table td:nth-child(5) {
+  text-align: center;
+}
+.admin-learners-table th:last-child {
+  width: 80px;
+}
+.admin-learner-session-count {
+  display: inline-block;
+  min-width: 32px;
+  padding: 3px 8px;
+  color: #0754c9;
+  background: #edf3fe;
+  font-weight: 500;
+}
+.admin-learners-table .dashboard-icon-action {
+  width: 34px;
+  height: 32px;
+  border: 1px solid #1763d4;
+  color: #0754dc;
+  cursor: pointer;
+}
+.admin-learner-dialog {
+  width: min(820px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #d8deea;
+  border-radius: 0;
+  background: white;
+  color: var(--color-text);
+  overflow-y: auto;
+  box-shadow: none;
+  font-size: 0.9375rem;
+}
+.admin-learner-dialog::backdrop {
+  background: rgb(4 21 54 / 30%);
+}
+.admin-learner-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d8deea;
+}
+.admin-learner-dialog-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.admin-learner-dialog-header h2 > i {
+  color: #0754dc;
+}
+.admin-learner-dialog-header button {
+  flex-shrink: 0;
+  border-radius: 0;
+}
+.admin-learner-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px;
+  padding: 22px 0;
+}
+.admin-learner-identity {
+  text-align: center;
+}
+.admin-learner-profile-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #edf3fe;
+  color: #0754dc;
+  font-size: 1.7rem;
+}
+.admin-learner-identity h3 {
+  margin-top: 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.admin-learner-personal {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+  padding-left: 22px;
+  border-left: 1px solid #d8deea;
+}
+.admin-learner-personal > div {
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr);
+  gap: 10px;
+}
+.admin-learner-personal dt {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.admin-learner-personal dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.admin-learner-enrollments-title {
+  padding-top: 18px;
+  margin-bottom: 14px;
+  border-top: 1px solid #d8deea;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.admin-learner-enrollments-table {
+  min-width: 720px;
+}
+.admin-learner-enrollments-table th,
+.admin-learner-enrollments-table td {
+  padding: 9px 10px;
+}
+.admin-learner-enrollments-table tbody th {
+  font-weight: 500;
+}
+.admin-learner-enrollments-table td:nth-last-child(-n + 2) {
+  white-space: nowrap;
+}
+.admin-learner-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+.admin-learner-dialog-actions .button {
+  min-height: 40px;
+  padding: 9px 22px;
+  border-radius: 0;
+  font-size: 0.9375rem;
+}
+@media (max-width: 1000px) {
+  .admin-learners-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .admin-learners-filters .button {
+    justify-self: start;
+  }
+}
+@media (max-width: 600px) {
+  .admin-learners-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .admin-learner-dialog {
+    padding: 16px;
+  }
+  .admin-learner-profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .admin-learner-personal {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .admin-learner-personal > div {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+}

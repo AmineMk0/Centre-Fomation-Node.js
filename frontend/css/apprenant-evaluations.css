@@ -1,0 +1,132 @@
+/* Navigation, statistiques, filtres, tableaux et dialog issus des composants communs. */
+.learner-evaluations-table {
+  min-width: 900px;
+}
+.learner-evaluations-table tbody th {
+  font-weight: 500;
+}
+.learner-evaluations-table td:nth-child(4) {
+  white-space: nowrap;
+}
+.learner-evaluations-table .button {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 0.875rem;
+  border-radius: 2px;
+}
+.evaluation-stars-display {
+  display: inline-flex;
+  gap: 4px;
+  color: #e3a000;
+  white-space: nowrap;
+}
+.evaluation-stars-display .fa-regular {
+  color: #8994a6;
+}
+.evaluation-not-rated {
+  display: inline-block;
+  padding: 4px 8px;
+  color: #47536a;
+  background: #edf0f5;
+  font-size: 0.875rem;
+}
+.learner-evaluation-dialog {
+  width: min(700px, calc(100% - 32px));
+}
+.learner-evaluation-dialog .learner-enrollment-summary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.evaluation-rating {
+  border: 0;
+  padding: 0;
+  margin: 24px 0;
+  min-width: 0;
+  text-align: center;
+}
+.evaluation-rating legend {
+  width: 100%;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.evaluation-stars {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.evaluation-star {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 44px;
+  cursor: pointer;
+  color: #8994a6;
+  font-size: 2rem;
+}
+.evaluation-star[data-selected="true"] {
+  color: #e3a000;
+}
+.evaluation-star input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.evaluation-star:focus-within {
+  outline: 2px solid #0754dc;
+  outline-offset: 3px;
+}
+.evaluation-star:has(input:disabled) {
+  cursor: default;
+  opacity: 0.7;
+}
+#evaluation-rating-label {
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+#evaluation-comment {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b9c5d9;
+  background: #fff;
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.5;
+  border-radius: 0;
+  resize: vertical;
+  min-height: 100px;
+  max-height: 35dvh;
+}
+#evaluation-readonly h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 18px 0 10px;
+}
+#evaluation-saved-comment {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#evaluations-feedback {
+  margin: 12px 0;
+  color: #176338;
+}
+#evaluations-feedback[data-warning="true"],
+#evaluation-error {
+  color: #9c3227;
+}
+#evaluation-error {
+  margin-top: 12px;
+}
+@media (max-width: 600px) {
+  .learner-evaluation-dialog .learner-enrollment-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .evaluation-stars {
+    gap: 8px;
+  }
+}

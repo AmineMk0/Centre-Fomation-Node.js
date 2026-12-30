@@ -1,0 +1,119 @@
+/* Détails intégrés à Mes séances, avec les tableaux communs Formateur. */
+#session-details-view {
+  min-width: 0;
+}
+#session-details-view .dashboard-title::after {
+  border-radius: 0;
+}
+.session-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.session-details-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 28px 0;
+}
+.session-details-summary dt {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.session-details-summary dd {
+  margin: 5px 0 0;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+.session-details-section {
+  margin-top: 28px;
+}
+.session-details-section h2 {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.session-details-section h3 {
+  margin: 22px 0 12px;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+#session-details-content h3 {
+  margin: 14px 0 7px;
+  font-size: 0.9375rem;
+}
+#session-details-content ul {
+  padding-left: 22px;
+  list-style: disc;
+  font-size: 0.9375rem;
+}
+.attendance-verification p {
+  margin: 10px 0;
+  font-size: 0.9375rem;
+}
+.attendance-verification .button {
+  margin: 5px 0;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 0;
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+.attendance-verification .button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.attendance-note,
+.attendance-verification .attendance-note {
+  margin: 10px 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.attendance-table {
+  min-width: 920px;
+}
+.attendance-history-table {
+  min-width: 790px;
+}
+.attendance-table th:first-child,
+.attendance-table td:first-child {
+  width: 40px;
+  text-align: center;
+}
+.attendance-table tbody th {
+  font-weight: 500;
+}
+.attendance-tag {
+  display: inline-block;
+  padding: 4px 7px;
+  background: #f5f2e7;
+  color: #6d582c;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.attendance-tag[data-status="confirmed"] {
+  background: #edf7f0;
+  color: #276441;
+}
+.attendance-tag[data-status="no-response"] {
+  background: #f9eef0;
+  color: #893e48;
+}
+@media (max-width: 1050px) {
+  .session-details-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .session-details-summary {
+    gap: 18px;
+  }
+}

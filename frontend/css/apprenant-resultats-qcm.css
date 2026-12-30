@@ -1,0 +1,102 @@
+/* Les styles de navigation, listes, statistiques et modale restent partagés. */
+.learner-results-page .learner-enrollment-filters {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+}
+.learner-results-table {
+  min-width: 900px;
+}
+.learner-results-table tbody th {
+  font-weight: 500;
+}
+.learner-results-table td:nth-child(4),
+.learner-results-table td:nth-child(5) {
+  white-space: nowrap;
+}
+.learner-results-table .dashboard-icon-action {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  width: 34px;
+  height: 30px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.learner-result-percent {
+  display: inline-block;
+  padding: 4px 10px;
+  color: #0754dc;
+  background: #edf3fe;
+  white-space: nowrap;
+}
+.learner-result-dialog {
+  width: min(1000px, calc(100% - 32px));
+}
+.learner-result-dialog .learner-enrollment-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#correction-title {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.result-correction-scroll {
+  max-height: 42dvh;
+  overflow: auto;
+}
+.result-correction-table {
+  min-width: 760px;
+  table-layout: fixed;
+}
+.result-correction-table th:first-child {
+  width: 40px;
+}
+.result-correction-table th:nth-child(2) {
+  width: 31%;
+}
+.result-correction-table th:last-child {
+  width: 85px;
+}
+.result-correction-table td {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.learner-answer {
+  display: block;
+  padding: 5px 8px;
+}
+.learner-answer[data-state="correct"] {
+  background: #e2f6e8;
+  color: #176338;
+}
+.learner-answer[data-state="incorrect"] {
+  background: #fdebed;
+  color: #a41e30;
+}
+.learner-answer[data-state="unanswered"] {
+  background: #edf0f4;
+  color: #525c6d;
+}
+.learner-result-total {
+  margin-top: 18px;
+  text-align: right;
+  font-weight: 500;
+}
+#results-warning {
+  margin: 12px 0;
+  color: #8c4b00;
+}
+@media (max-width: 900px) {
+  .learner-results-page .learner-enrollment-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .learner-results-page
+    .learner-enrollment-filters
+    .training-field:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .learner-results-page .learner-enrollment-filters,
+  .learner-result-dialog .learner-enrollment-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

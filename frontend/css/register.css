@@ -1,0 +1,289 @@
+/* Les champs et boutons de visibilité réutilisent login.css. */
+.register-main {
+  padding: 32px 18px 36px;
+}
+.register {
+  width: min(100%, 450px);
+  margin-inline: auto;
+}
+.register--trainer {
+  width: min(100%, 600px);
+}
+.register__heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.register__heading h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+.register__heading h1 span {
+  display: inline-block;
+  position: relative;
+  color: var(--color-primary);
+}
+.register__heading h1 span::after {
+  content: "";
+  position: absolute;
+  width: 74%;
+  height: 10px;
+  left: 13%;
+  bottom: -13px;
+  border-top: 2px solid var(--color-primary);
+  border-radius: 50%;
+}
+.register__heading p {
+  margin-top: 27px;
+  font-size: 1rem;
+  color: #5b6171;
+}
+.profile-tabs {
+  display: flex;
+  background: #f2f4f8;
+  border: 1px solid #e1e5ed;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  margin: 0 8px 25px;
+}
+.profile-tabs button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+.profile-tabs [aria-selected="true"] {
+  background: #0752d4;
+  color: white;
+}
+.profile-tabs i {
+  font-size: 1.25rem;
+}
+.register-field + .register-field {
+  margin-top: 14px;
+}
+.register-page .login-field__icon {
+  left: 0;
+  top: 1px;
+  bottom: 1px;
+  width: 52px;
+  display: grid;
+  place-items: center;
+  transform: none;
+  background: #f2f4f8;
+  border-radius: 9px 0 0 9px;
+  margin-left: 1px;
+}
+.register-page .login-field input {
+  height: 44px;
+  padding-left: 66px;
+  border-radius: 9px;
+}
+.register-page .password-toggle {
+  height: 40px;
+}
+.register-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 25px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #47536a;
+}
+.register-consent input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 1px 0 0;
+  accent-color: var(--color-primary);
+}
+.register-consent a {
+  color: #0754bf;
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: default;
+}
+.register-submit {
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  margin-top: 25px;
+  gap: 20px;
+  font-size: 1rem;
+}
+.register-submit:not(:disabled) {
+  cursor: pointer;
+}
+.register__login {
+  margin-top: 23px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #5b6171;
+}
+.register__login a {
+  display: inline-block;
+  margin-left: 10px;
+  text-decoration: underline;
+}
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: #a22130;
+  line-height: 1.4;
+}
+.register-form [aria-invalid="true"] {
+  border-color: #a22130;
+}
+.register-feedback {
+  margin-top: 14px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+/* Champs spécifiques au formateur, sans cadre extérieur. */
+.trainer-fields {
+  min-width: 0;
+  padding: 0;
+  margin: 24px 0 0;
+  border: 0;
+}
+.trainer-notice {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+.trainer-notice i {
+  color: var(--color-primary);
+}
+.repeat-group {
+  margin-top: 24px;
+}
+.repeat-group h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.repeat-list {
+  display: grid;
+  gap: 14px;
+}
+.repeat-item {
+  position: relative;
+  padding-right: 35px;
+}
+.domain-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.trainer-field {
+  min-width: 0;
+}
+.trainer-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.trainer-field input,
+.trainer-field select,
+.trainer-field textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d6d9e0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  background: white;
+  color: var(--color-text);
+}
+.trainer-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.trainer-field select[multiple] {
+  padding: 4px;
+}
+.trainer-field option {
+  padding: 4px 7px;
+}
+.repeat-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: #0754bf;
+  padding: 10px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.repeat-remove {
+  position: absolute;
+  top: 25px;
+  right: 0;
+  width: 30px;
+  height: 34px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #47536a;
+  cursor: pointer;
+}
+.repeat-remove:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.field-hint {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+.register-page [hidden] {
+  display: none;
+}
+@media (max-width: 600px) {
+  .register-main {
+    padding-top: 30px;
+  }
+  .register__heading h1 {
+    font-size: 2rem;
+  }
+  .register__heading p {
+    font-size: 0.9375rem;
+  }
+  .profile-tabs {
+    margin-inline: 0;
+  }
+  .profile-tabs button {
+    gap: 9px;
+    font-size: 0.875rem;
+  }
+  .register-page .login-field input {
+    font-size: 0.875rem;
+    padding-left: 57px;
+  }
+  .register-page .login-field__icon {
+    width: 44px;
+  }
+  .register-consent {
+    font-size: 0.75rem;
+  }
+  .domain-item {
+    grid-template-columns: 1fr;
+  }
+}

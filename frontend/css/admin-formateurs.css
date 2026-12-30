@@ -1,0 +1,238 @@
+/* Mise en page propre à Gestion des formateurs ; navigation, champs et pagination partagés. */
+.admin-trainers-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, 1.2fr)
+    minmax(0, 0.8fr) auto;
+  align-items: end;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 20px 16px;
+  border: 1px solid #d8deea;
+}
+.admin-trainers-filters input,
+.admin-trainers-filters select {
+  height: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 0;
+}
+.admin-trainers-search {
+  position: relative;
+}
+.admin-trainers-search i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #25354f;
+  pointer-events: none;
+}
+.admin-trainers-search input {
+  padding-left: 38px;
+}
+.admin-trainers-filters .button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 0;
+  font-size: 0.875rem;
+}
+.admin-trainers-demo {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.admin-trainers-table {
+  min-width: 1130px;
+}
+.admin-trainers-table th:first-child,
+.admin-trainers-table td:first-child {
+  width: 40px;
+  text-align: center;
+}
+.admin-trainers-table tbody th {
+  font-weight: 600;
+}
+.admin-trainers-table th:last-child {
+  width: 125px;
+}
+.admin-trainers-table td:nth-child(3) {
+  white-space: nowrap;
+}
+.admin-trainer-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 175px;
+}
+.admin-trainer-photo,
+.admin-trainer-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: #edf1f8;
+  color: #174d9c;
+  font-size: 0.8125rem;
+}
+.admin-trainer-photo--student {
+  object-position: 50% 12%;
+}
+.admin-trainer-domain-list {
+  display: grid;
+  gap: 8px;
+  min-width: 120px;
+}
+.admin-trainer-domain-group {
+  min-height: 28px;
+}
+.admin-trainer-association-label {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+.admin-trainer-domain-tag {
+  display: inline-block;
+  margin: 2px 5px 2px 0;
+  padding: 4px 7px;
+  background: #edf3fc;
+  color: #224c85;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.admin-trainers-page .admin-consult-button {
+  cursor: pointer;
+}
+.admin-trainer-dialog {
+  width: min(720px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #aebbd0;
+  border-radius: 0;
+  background: white;
+  color: var(--color-text);
+  overflow: auto;
+  box-shadow: none;
+  font-size: 0.9375rem;
+}
+.admin-trainer-dialog::backdrop {
+  background: rgb(4 21 54 / 35%);
+}
+.admin-trainer-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.admin-trainer-dialog-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.admin-trainer-dialog-header button {
+  border-radius: 0;
+}
+.admin-trainer-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.admin-trainer-identity .admin-trainer-photo,
+.admin-trainer-identity .admin-trainer-avatar {
+  width: 64px;
+  height: 64px;
+}
+.admin-trainer-identity h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.admin-trainer-personal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+.admin-trainer-personal dt {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.admin-trainer-personal dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+.admin-trainer-dialog h3 {
+  margin: 20px 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.admin-trainer-details-list {
+  padding-left: 20px;
+  list-style: disc;
+}
+.admin-trainer-details-list li {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.admin-trainer-dialog-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.admin-trainer-dialog-actions .button {
+  min-height: 40px;
+  border-radius: 0;
+  padding: 9px 14px;
+  font-size: 0.875rem;
+  color: white;
+}
+.admin-trainer-approve {
+  background: #24734d;
+  border: 1px solid #24734d;
+}
+.admin-trainer-reject {
+  background: #a63d49;
+  border: 1px solid #a63d49;
+}
+.admin-trainer-dialog-feedback {
+  margin-top: 14px;
+  color: var(--color-muted);
+}
+.admin-trainers-page .trainer-list-pagination .pagination-ellipsis {
+  border: 0;
+  width: 22px;
+}
+.admin-trainers-page .trainer-list-pagination-row nav {
+  max-width: 100%;
+}
+.admin-trainers-page .trainer-list-pagination {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+@media (max-width: 1200px) {
+  .admin-trainers-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-trainers-filters .button {
+    justify-self: start;
+  }
+}
+@media (max-width: 600px) {
+  .admin-trainers-filters {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 12px;
+  }
+  .admin-trainer-dialog {
+    padding: 16px;
+  }
+  .admin-trainer-personal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

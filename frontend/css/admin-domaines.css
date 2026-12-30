@@ -1,0 +1,217 @@
+/* Fenêtres centrées et catalogue ; navigation, tableaux et pagination réutilisés. */
+.admin-domain-add {
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 0;
+  font-size: 0.875rem;
+}
+.admin-domains-search-form {
+  margin-top: 28px;
+  padding: 18px 16px;
+  border: 1px solid #d8deea;
+}
+.admin-domains-search-form .training-field {
+  max-width: 480px;
+}
+.admin-domains-search-form input {
+  border-radius: 0;
+  height: 40px;
+  min-height: 40px;
+}
+.admin-domains-table {
+  min-width: 720px;
+}
+.admin-domains-table th:first-child,
+.admin-domains-table td:first-child {
+  width: 45px;
+  text-align: center;
+}
+.admin-domains-table th:nth-child(2) {
+  width: 31%;
+}
+.admin-domains-table th:last-child {
+  width: 160px;
+}
+.admin-domains-table tbody th {
+  font-weight: 600;
+}
+.admin-domains-table .dashboard-icon-action {
+  border: 1px solid #1763d4;
+  width: 32px;
+  height: 32px;
+  color: #0754dc;
+}
+.admin-domains-table .admin-domain-remove {
+  color: #a63d49;
+  border-color: #a63d49;
+}
+.admin-domain-dialog {
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #d8deea;
+  border-radius: 0;
+  background: white;
+  color: var(--color-text);
+  overflow-y: auto;
+  box-shadow: none;
+  font-size: 0.9375rem;
+}
+.admin-domain-dialog::backdrop {
+  background: rgb(4 21 54 / 32%);
+}
+.admin-domain-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #d8deea;
+}
+.admin-domain-dialog-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.admin-domain-dialog-header h2 > i {
+  color: #0754dc;
+  font-size: 1.5rem;
+}
+.admin-domain-dialog button {
+  border-radius: 0;
+}
+#admin-domain-form {
+  margin-top: 20px;
+}
+.admin-domain-dialog .training-field input {
+  border-radius: 0;
+}
+.admin-domain-subdomains {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.admin-domain-subdomains legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.admin-domain-subdomain {
+  margin-top: 10px;
+}
+.admin-domain-subdomain-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  gap: 10px;
+  align-items: center;
+}
+.admin-domain-subdomain input {
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #aebbd0;
+  border-radius: 0;
+  background: white;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+.admin-domain-subdomain .dashboard-icon-action {
+  border: 0;
+  color: #a63d49;
+  background: transparent;
+}
+.admin-domain-subdomain .dashboard-icon-action:disabled {
+  color: #8b92a0;
+}
+.admin-domain-text-link {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0754dc;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.admin-domain-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #d8deea;
+}
+.admin-domain-dialog-actions .button {
+  min-height: 40px;
+  padding: 9px 20px;
+  font-size: 0.9375rem;
+}
+.admin-domain-danger-button {
+  background: #a63d49;
+  color: white;
+  border: 1px solid #a63d49;
+}
+.admin-domain-danger-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.admin-domain-error {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: #a52c35;
+}
+.admin-domain-dialog [aria-invalid="true"] {
+  border-color: #a52c35;
+}
+.admin-domain-details-summary {
+  display: grid;
+  gap: 16px;
+  margin: 22px 0;
+}
+.admin-domain-details-summary dt {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.admin-domain-details-summary dd {
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+.admin-domain-details-list {
+  padding-left: 20px;
+  list-style: disc;
+}
+.admin-domain-details-list li {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.admin-domain-delete-dialog {
+  width: min(460px, calc(100% - 32px));
+}
+#admin-domain-delete-name {
+  margin-top: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .admin-domain-dialog {
+    padding: 16px;
+  }
+  .admin-domain-dialog-actions {
+    gap: 10px;
+  }
+  .admin-domain-dialog-actions .button {
+    padding-inline: 14px;
+  }
+}
