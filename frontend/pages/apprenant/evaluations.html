@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-prive>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,9 +15,9 @@
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -29,116 +29,118 @@
     <link rel="stylesheet" href="../../css/formateur-lists.css" />
     <link rel="stylesheet" href="../../css/apprenant-inscriptions.css" />
     <link rel="stylesheet" href="../../css/apprenant-evaluations.css" />
-    <script src="../../js/apprenant-navigation.js" defer></script>
-    <script src="../../js/dashboard.js" defer></script>
-    <script src="../../js/apprenant-inscriptions-data.js" defer></script>
-    <script src="../../js/apprenant-seances-utils.js" defer></script>
-    <script src="../../js/apprenant-evaluations-data.js" defer></script>
-    <script src="../../js/apprenant-evaluations-store.js" defer></script>
+
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/navigation.js" defer></script>
+    <script src="../../js/interfaces.js" defer></script>
+    <script src="../../js/module-affichage.js" defer></script>
+    <script src="../../js/seance-commun.js" defer></script>
+    <script src="../../js/inscription-affichage.js" defer></script>
     <script src="../../js/apprenant-evaluations.js" defer></script>
+    <script src="../../js/presence-apprenant.js" defer></script>
   </head>
   <body
-    class="dashboard-page dashboard-page--dark learner-enrollments-page learner-evaluations-page"
+    class="page-espace sidebar-sombre page-inscriptions page-evaluations"
+    data-espace="apprenant"
   >
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-    <div data-learner-navigation="navbar">
-      <noscript
-        >Activez JavaScript pour consulter vos évaluations.
-        <a href="../../index.html">Accueil</a></noscript
-      >
-    </div>
-    <div data-learner-navigation="toolbar"></div>
-    <div class="dashboard-layout">
-      <div data-learner-navigation="sidebar"></div>
-      <main class="dashboard-main" id="contenu">
-        <header class="dashboard-heading">
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+    <div data-navigation="navbar"></div>
+
+    <div data-navigation="toolbar"></div>
+    <div class="disposition-espace">
+      <div data-navigation="sidebar"></div>
+      <main class="contenu" id="contenu">
+        <header class="entete-page">
           <div>
-            <h1 class="dashboard-title">Mes évaluations</h1>
+            <h1 class="titre-page">Mes évaluations</h1>
             <p>
               Évaluez les séances auxquelles vous avez participé et consultez
               vos évaluations.
             </p>
           </div>
         </header>
+        <p id="message-module" class="message-module" role="status"></p>
         <section
-          class="dashboard-stats learner-enrollment-stats"
+          class="statistiques statistiques-apprenant"
           aria-label="Statistiques de vos évaluations"
         >
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-regular fa-star" aria-hidden="true"></i>
             <div>
               <strong id="evaluations-average">—</strong
-              ><span>Moyenne des notes attribuées</span>
+              ><span id="evaluations-average-label"
+                >Moyenne des notes attribuées</span
+              >
             </div>
           </div>
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
             <div>
-              <strong id="evaluations-done">0</strong
+              <strong id="evaluations-done">—</strong
               ><span>Séances évaluées</span>
             </div>
           </div>
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-regular fa-calendar" aria-hidden="true"></i>
             <div>
-              <strong id="evaluations-pending">0</strong
+              <strong id="evaluations-pending">—</strong
               ><span>Séances restant à évaluer</span>
             </div>
           </div>
         </section>
         <form
           id="evaluations-filters"
-          class="learner-enrollment-filters"
+          class="filtres"
           role="search"
           aria-label="Filtrer vos évaluations"
+          novalidate
         >
-          <div class="training-field">
+          <div class="champ">
             <label class="sr-only" for="evaluations-search"
               >Nom du module ou du formateur</label
             >
-            <div class="learner-enrollment-search">
+            <div class="recherche">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
               ><input
                 type="search"
-                name="q"
+                name="recherche"
                 id="evaluations-search"
                 placeholder="Rechercher un module ou un formateur…"
                 autocomplete="off"
+                value=""
               />
             </div>
           </div>
-          <div class="training-field">
+          <div class="champ">
             <label class="sr-only" for="evaluations-module">Module</label
-            ><select id="evaluations-module" name="moduleId">
+            ><select id="evaluations-module" name="module">
               <option value="">Tous les modules</option>
             </select>
           </div>
-          <div class="training-field">
+          <div class="champ">
             <label class="sr-only" for="evaluations-state">État</label
-            ><select id="evaluations-state" name="state">
-              <option value="">Toutes</option>
-              <option value="evaluated">Évaluées</option>
-              <option value="pending">À évaluer</option>
+            ><select id="evaluations-state" name="etat">
+              <option value="" selected>Toutes</option>
+              <option value="evaluee">Évaluées</option>
+              <option value="a_evaluer">À évaluer</option>
             </select>
           </div>
-          <button class="button button--outline" type="reset">
+          <button class="bouton bouton-contour" type="reset">
             <i class="fa-solid fa-rotate-left" aria-hidden="true"></i
             >Réinitialiser
           </button>
         </form>
-        <p class="dashboard-demo" id="evaluations-demo">
-          Démonstration : participations simulées et évaluations conservées
-          temporairement dans cet onglet.
-        </p>
-        <p id="evaluations-feedback" role="status" hidden></p>
+
         <section aria-label="Séances terminées auxquelles vous avez participé">
           <div
-            class="dashboard-table-scroll"
+            class="tableau-defilement"
             role="region"
             aria-label="Tableau de vos évaluations"
             tabindex="0"
           >
-            <table class="dashboard-table learner-evaluations-table">
+            <table class="tableau learner-evaluations-table">
               <thead>
                 <tr>
                   <th scope="col">#</th>
@@ -146,96 +148,94 @@
                   <th scope="col">Formateur</th>
                   <th scope="col">Date de la séance</th>
                   <th scope="col">Votre note</th>
+                  <th scope="col">Statut</th>
                   <th scope="col">Action</th>
                 </tr>
               </thead>
               <tbody id="evaluations-rows"></tbody>
             </table>
           </div>
-          <p class="dashboard-empty" id="evaluations-empty" hidden>
-            Aucune séance terminée à laquelle vous avez participé n'est
-            disponible.
+
+          <p id="evaluations-empty" hidden>
+            Aucune séance évaluable ne correspond à votre recherche.
           </p>
-          <div class="trainer-list-pagination-row">
+          <div class="pied-tableau">
             <p id="evaluations-count" role="status"></p>
-            <nav aria-label="Pagination des évaluations">
-              <ul
-                id="evaluations-pagination"
-                class="trainer-list-pagination"
-              ></ul>
-            </nav>
           </div>
         </section>
       </main>
     </div>
     <dialog
-      class="learner-enrollment-dialog learner-evaluation-dialog"
+      class="modal evaluation-dialog"
       id="evaluation-dialog"
       aria-labelledby="evaluation-dialog-title"
     >
-      <header class="learner-enrollment-dialog-header">
+      <header class="entete-modal">
         <h2 id="evaluation-dialog-title">
           <i class="fa-regular fa-star" aria-hidden="true"></i
-          ><span id="evaluation-dialog-heading">Évaluer la séance</span>
+          ><span id="evaluation-dialog-heading"
+            >Votre évaluation de la séance</span
+          >
         </h2>
         <button
           type="button"
-          class="dashboard-icon-action"
-          data-close-evaluation
+          class="bouton-icone"
           aria-label="Fermer la fenêtre"
+          data-fermer=""
         >
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </header>
-      <dl id="evaluation-summary" class="learner-enrollment-summary"></dl>
-      <form id="evaluation-form">
+      <dl id="evaluation-summary" class="resume-modal"></dl>
+      <p id="evaluation-message" role="alert"></p>
+      <form id="evaluation-form" hidden novalidate>
         <fieldset class="evaluation-rating">
           <legend>Comment évaluez-vous cette séance ?</legend>
           <div id="evaluation-stars" class="evaluation-stars">
-            <label class="evaluation-star"
+            <label class="evaluation-star" data-selected="false"
               ><input
                 type="radio"
-                name="rating"
+                name="note"
                 value="1"
                 required
                 aria-label="1 étoile" /><i
                 class="fa-regular fa-star"
                 aria-hidden="true"
               ></i></label
-            ><label class="evaluation-star"
+            ><label class="evaluation-star" data-selected="false"
               ><input
                 type="radio"
-                name="rating"
+                name="note"
                 value="2"
                 required
                 aria-label="2 étoiles" /><i
                 class="fa-regular fa-star"
                 aria-hidden="true"
               ></i></label
-            ><label class="evaluation-star"
+            ><label class="evaluation-star" data-selected="false"
               ><input
                 type="radio"
-                name="rating"
+                name="note"
                 value="3"
                 required
                 aria-label="3 étoiles" /><i
                 class="fa-regular fa-star"
                 aria-hidden="true"
               ></i></label
-            ><label class="evaluation-star"
+            ><label class="evaluation-star" data-selected="false"
               ><input
                 type="radio"
-                name="rating"
+                name="note"
                 value="4"
                 required
                 aria-label="4 étoiles" /><i
                 class="fa-regular fa-star"
                 aria-hidden="true"
               ></i></label
-            ><label class="evaluation-star"
+            ><label class="evaluation-star" data-selected="false"
               ><input
                 type="radio"
-                name="rating"
+                name="note"
                 value="5"
                 required
                 aria-label="5 étoiles" /><i
@@ -248,45 +248,36 @@
             Sélectionnez une note de 1 à 5 étoiles.
           </p>
         </fieldset>
-        <div class="training-field">
+        <div class="champ">
           <label for="evaluation-comment">Commentaire (facultatif).</label
           ><textarea
             id="evaluation-comment"
-            name="comment"
+            name="commentaire"
             rows="4"
             placeholder="Partagez votre expérience sur cette séance..."
           ></textarea>
         </div>
-        <p id="evaluation-error" role="alert" hidden></p>
-        <div class="learner-enrollment-dialog-actions">
-          <button
-            type="button"
-            class="button button--outline"
-            data-close-evaluation
-          >
+
+        <div class="actions-modal">
+          <button type="button" class="bouton bouton-contour" data-fermer="">
             Annuler</button
           ><button
             type="submit"
             id="evaluation-submit"
-            class="button button--primary"
-            disabled
+            class="bouton bouton-principal"
           >
             <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>Envoyer
             mon évaluation
           </button>
         </div>
       </form>
-      <section id="evaluation-readonly" aria-label="Votre évaluation" hidden>
+      <section id="evaluation-readonly" aria-label="Votre évaluation">
         <h3>Votre note</h3>
         <div id="evaluation-saved-stars"></div>
         <h3>Votre commentaire</h3>
         <p id="evaluation-saved-comment"></p>
-        <div class="learner-enrollment-dialog-actions">
-          <button
-            type="button"
-            class="button button--primary"
-            data-close-evaluation
-          >
+        <div class="actions-modal">
+          <button type="button" class="bouton bouton-principal" data-fermer="">
             Fermer
           </button>
         </div>

@@ -1,10 +1,79 @@
-/* Champs et sections communs aux formulaires de l’espace Formateur. */
-.module-editor-page .dashboard-main,
-.training-editor-page .dashboard-main {
+/* Styles formateur-forms : composants et adaptations de la page. */
+.message-module {
+  margin-top: 14px;
+  color: #08743d;
+  overflow-wrap: anywhere;
+}
+.message-module:empty {
+  display: none;
+}
+.message-module[data-erreur="true"] {
+  color: #a52c35;
+}
+.description-module {
+  margin-top: 15px;
+}
+.description-module textarea {
+  width: 100%;
+  padding: 9px 13px;
+  border: 1px solid #aebbd0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background: white;
+  resize: vertical;
+}
+.modal-module {
+  width: min(760px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #aebbd0;
+  border-radius: 0;
+  background: white;
+  color: var(--color-text);
+  overflow: auto;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+.modal-module::backdrop {
+  background: rgba(4, 21, 54, 0.35);
+}
+.entete-modal-module {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.entete-modal-module h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.modal-module p {
+  margin-top: 14px;
+}
+.modal-module h3 {
+  margin: 20px 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.modal-module ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.modal-module li {
+  margin: 6px 0;
+}
+.modal-module > .bouton {
+  margin-top: 20px;
+}
+.module-editor-page .contenu,
+.training-editor-page .contenu {
   padding-top: 24px;
 }
-.module-form,
-.training-form {
+.formulaire-module,
+.formulaire {
   margin-top: 26px;
 }
 .module-section + .module-section,
@@ -34,86 +103,78 @@
   height: 28px;
   border-radius: 50%;
   color: white;
-  background: #0754dc;
+  background: var(--color-action);
   font-size: 0.9375rem;
   font-weight: 600;
 }
 .module-section-line,
 .training-section-line {
-  flex: 1;
+  flex: 1 1 0%;
   min-width: 16px;
   height: 2px;
   background: #1763d4;
 }
-.module-field,
-.training-field {
+.champ {
   min-width: 0;
 }
-.module-field label,
-.training-field label {
+.champ label {
   display: block;
   margin-bottom: 6px;
   font-size: 0.875rem;
   font-weight: 600;
 }
-.module-field label > span,
-.training-field label > span {
+.champ label > span {
   color: #a52c35;
 }
-.module-field input,
-.module-field select,
-.training-field input,
-.training-field select {
+.champ input,
+.champ select {
   width: 100%;
   min-height: 42px;
   padding: 9px 13px;
   border: 1px solid #aebbd0;
   border-radius: 8px;
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.9375rem;
   color: var(--color-text);
   background: white;
 }
-.module-field input::placeholder,
-.training-field input::placeholder {
+.champ input::placeholder {
   color: #687184;
   opacity: 1;
 }
-.module-field select:disabled,
-.training-field select:disabled {
+.champ select:disabled {
   color: #687184;
   opacity: 1;
   background: #fbfcfe;
 }
-.module-field-row,
-.training-field-row {
+.ligne-champs {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 22px;
   margin-top: 15px;
 }
-.module-error,
-.training-error {
-  flex-basis: 100%;
-}
-.module-feedback,
-.training-feedback {
-  margin-top: 14px;
-  font-size: 0.9375rem;
-  color: var(--color-muted);
-}
-.module-form [aria-invalid="true"],
-.training-form [aria-invalid="true"] {
+.formulaire-module [aria-invalid="true"],
+.formulaire [aria-invalid="true"] {
   border-color: #a52c35;
 }
-
 @media (max-width: 600px) {
-  .module-editor-page .dashboard-main,
-  .training-editor-page .dashboard-main {
+  .module-editor-page .contenu,
+  .training-editor-page .contenu {
     padding-top: 24px;
   }
-  .module-form,
-  .training-form {
+  .formulaire-module,
+  .formulaire {
     margin-top: 24px;
   }
   .module-section-heading,
@@ -129,8 +190,7 @@
     width: 26px;
     height: 26px;
   }
-  .module-field-row,
-  .training-field-row {
+  .ligne-champs {
     grid-template-columns: minmax(0, 1fr);
     gap: 15px;
   }

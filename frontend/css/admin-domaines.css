@@ -1,52 +1,62 @@
-/* Fenêtres centrées et catalogue ; navigation, tableaux et pagination réutilisés. */
-.admin-domain-add {
+/* Styles admin-domaines : composants et adaptations de la page. */
+.message-domaines {
+  margin-top: 16px;
+}
+.message-domaines[data-erreur="true"],
+.erreur-domaine {
+  color: #a52c35;
+}
+.erreur-domaine {
+  margin-top: 12px;
+}
+.domaine-admin-add {
   min-height: 40px;
   padding: 9px 16px;
   border-radius: 0;
   font-size: 0.875rem;
 }
-.admin-domains-search-form {
+.domaines-admin-search-form {
   margin-top: 28px;
   padding: 18px 16px;
   border: 1px solid #d8deea;
 }
-.admin-domains-search-form .training-field {
+.domaines-admin-search-form .champ {
   max-width: 480px;
 }
-.admin-domains-search-form input {
+.domaines-admin-search-form input {
   border-radius: 0;
   height: 40px;
   min-height: 40px;
 }
-.admin-domains-table {
+.domaines-admin-table {
   min-width: 720px;
 }
-.admin-domains-table th:first-child,
-.admin-domains-table td:first-child {
+.domaines-admin-table th:first-child,
+.domaines-admin-table td:first-child {
   width: 45px;
   text-align: center;
 }
-.admin-domains-table th:nth-child(2) {
+.domaines-admin-table th:nth-child(2) {
   width: 31%;
 }
-.admin-domains-table th:last-child {
+.domaines-admin-table th:last-child {
   width: 160px;
 }
-.admin-domains-table tbody th {
+.domaines-admin-table tbody th {
   font-weight: 600;
 }
-.admin-domains-table .dashboard-icon-action {
+.domaines-admin-table .bouton-icone {
   border: 1px solid #1763d4;
   width: 32px;
   height: 32px;
-  color: #0754dc;
+  color: var(--color-action);
 }
-.admin-domains-table .admin-domain-remove {
+.domaines-admin-table .domaine-admin-remove {
   color: #a63d49;
   border-color: #a63d49;
 }
-.admin-domain-dialog {
-  width: min(540px, calc(100% - 32px));
+.modal-domaine {
+  width: min(540px, 100% - 32px);
   max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 22px;
@@ -58,10 +68,10 @@
   box-shadow: none;
   font-size: 0.9375rem;
 }
-.admin-domain-dialog::backdrop {
-  background: rgb(4 21 54 / 32%);
+.modal-domaine::backdrop {
+  background: rgba(4, 21, 54, 0.32);
 }
-.admin-domain-dialog-header {
+.entete-modal-domaine {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -70,48 +80,48 @@
   margin-bottom: 18px;
   border-bottom: 1px solid #d8deea;
 }
-.admin-domain-dialog-header h2 {
+.entete-modal-domaine h2 {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 1.25rem;
   font-weight: 600;
 }
-.admin-domain-dialog-header h2 > i {
-  color: #0754dc;
+.entete-modal-domaine h2 > i {
+  color: var(--color-action);
   font-size: 1.5rem;
 }
-.admin-domain-dialog button {
+.modal-domaine button {
   border-radius: 0;
 }
 #admin-domain-form {
   margin-top: 20px;
 }
-.admin-domain-dialog .training-field input {
+.modal-domaine .champ input {
   border-radius: 0;
 }
-.admin-domain-subdomains {
+.domaine-admin-subdomains {
   margin: 22px 0 0;
   padding: 0;
   border: 0;
   min-width: 0;
 }
-.admin-domain-subdomains legend {
+.domaine-admin-subdomains legend {
   margin-bottom: 12px;
   padding: 0;
   font-size: 0.9375rem;
   font-weight: 600;
 }
-.admin-domain-subdomain {
+.domaine-admin-subdomain {
   margin-top: 10px;
 }
-.admin-domain-subdomain-line {
+.domaine-admin-subdomain-line {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 32px;
   gap: 10px;
   align-items: center;
 }
-.admin-domain-subdomain input {
+.domaine-admin-subdomain input {
   min-width: 0;
   width: 100%;
   min-height: 40px;
@@ -120,31 +130,53 @@
   border-radius: 0;
   background: white;
   color: var(--color-text);
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.9375rem;
 }
-.admin-domain-subdomain .dashboard-icon-action {
+.domaine-admin-subdomain .bouton-icone {
   border: 0;
   color: #a63d49;
-  background: transparent;
+  background: none;
 }
-.admin-domain-subdomain .dashboard-icon-action:disabled {
+.domaine-admin-subdomain .bouton-icone:disabled {
   color: #8b92a0;
 }
-.admin-domain-text-link {
+.domaine-admin-text-link {
   display: inline-flex;
   gap: 10px;
   align-items: center;
   margin-top: 16px;
   padding: 0;
   border: 0;
-  background: transparent;
-  color: #0754dc;
-  font: inherit;
+  background: none;
+  color: var(--color-action);
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.9375rem;
   cursor: pointer;
 }
-.admin-domain-dialog-actions {
+.actions-modal-domaine {
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
@@ -153,51 +185,46 @@
   padding-top: 20px;
   border-top: 1px solid #d8deea;
 }
-.admin-domain-dialog-actions .button {
+.actions-modal-domaine .bouton {
   min-height: 40px;
   padding: 9px 20px;
   font-size: 0.9375rem;
 }
-.admin-domain-danger-button {
+.domaine-admin-danger-button {
   background: #a63d49;
   color: white;
   border: 1px solid #a63d49;
 }
-.admin-domain-danger-button:disabled {
+.domaine-admin-danger-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
-.admin-domain-error {
-  margin-top: 6px;
-  font-size: 0.8125rem;
-  color: #a52c35;
-}
-.admin-domain-dialog [aria-invalid="true"] {
+.modal-domaine [aria-invalid="true"] {
   border-color: #a52c35;
 }
-.admin-domain-details-summary {
+.domaine-admin-details-summary {
   display: grid;
   gap: 16px;
   margin: 22px 0;
 }
-.admin-domain-details-summary dt {
+.domaine-admin-details-summary dt {
   color: var(--color-muted);
   font-size: 0.8125rem;
 }
-.admin-domain-details-summary dd {
+.domaine-admin-details-summary dd {
   margin: 5px 0 0;
   overflow-wrap: anywhere;
 }
-.admin-domain-details-list {
+.domaine-admin-details-list {
   padding-left: 20px;
   list-style: disc;
 }
-.admin-domain-details-list li {
+.domaine-admin-details-list li {
   margin: 8px 0;
   overflow-wrap: anywhere;
 }
-.admin-domain-delete-dialog {
-  width: min(460px, calc(100% - 32px));
+.domaine-admin-delete-dialog {
+  width: min(460px, 100% - 32px);
 }
 #admin-domain-delete-name {
   margin-top: 14px;
@@ -205,13 +232,13 @@
   overflow-wrap: anywhere;
 }
 @media (max-width: 600px) {
-  .admin-domain-dialog {
+  .modal-domaine {
     padding: 16px;
   }
-  .admin-domain-dialog-actions {
+  .actions-modal-domaine {
     gap: 10px;
   }
-  .admin-domain-dialog-actions .button {
+  .actions-modal-domaine .bouton {
     padding-inline: 14px;
   }
 }

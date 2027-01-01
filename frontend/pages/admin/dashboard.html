@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-prive>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Tableau de bord administrateur du CFP : formateurs et modules en attente de validation. Données de démonstration."
+      content="Tableau de bord administrateur du CFP : formateurs et modules en attente de validation."
     />
     <meta name="theme-color" content="#041536" />
     <title>Tableau de bord Administrateur — CFP</title>
@@ -15,9 +15,9 @@
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -26,79 +26,91 @@
     <link rel="stylesheet" href="../../css/components.css" />
     <link rel="stylesheet" href="../../css/dashboard.css" />
     <link rel="stylesheet" href="../../css/admin-dashboard.css" />
-    <script src="../../js/admin-navigation.js" defer></script>
-    <script src="../../js/dashboard.js" defer></script>
-    <script src="../../js/admin-dashboard.js" defer></script>
+
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/navigation.js" defer></script>
+    <script src="../../js/interfaces.js" defer></script>
+    <script src="../../js/module-affichage.js" defer></script>
+    <script src="../../js/seance-commun.js" defer></script>
+    <script src="../../js/tableau-bord.js" defer></script>
   </head>
-  <body class="dashboard-page dashboard-page--dark admin-dashboard">
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-    <div data-admin-navigation="navbar">
-      <noscript
-        ><p class="dashboard-empty">
-          Activez JavaScript pour afficher la navigation Administrateur.
-          <a href="../../index.html">Retour à l’accueil</a>
-        </p></noscript
-      >
-    </div>
-    <div data-admin-navigation="toolbar"></div>
-    <div class="dashboard-layout">
-      <div data-admin-navigation="sidebar"></div>
-      <main class="dashboard-main" id="contenu">
-        <header class="dashboard-heading">
+  <body
+    class="tableau-bord page-espace sidebar-sombre admin-dashboard"
+    data-espace="admin"
+  >
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+    <div data-navigation="navbar"></div>
+    <div data-navigation="toolbar"></div>
+    <div class="disposition-espace">
+      <div data-navigation="sidebar"></div>
+      <main class="contenu" id="contenu">
+        <p id="message-module" class="message-module" role="status"></p>
+        <header class="entete-page">
           <div>
-            <h1 class="dashboard-title">Tableau de bord</h1>
+            <h1 class="titre-page">Tableau de bord</h1>
             <p>Bienvenue dans votre espace administrateur.</p>
           </div>
-          <p class="dashboard-demo">Données de démonstration</p>
         </header>
         <section
-          class="dashboard-stats admin-stats"
-          aria-label="Statistiques générales du centre — exemples"
+          class="statistiques admin-stats"
+          aria-label="Statistiques générales du centre"
         >
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-solid fa-users" aria-hidden="true"></i>
             <div>
-              <span>Formateurs à valider</span
-              ><strong id="pending-trainers-count">5</strong>
+              <span>Formateurs</span
+              ><strong id="total-trainers" data-compteur="nombreFormateurs"
+                >—</strong
+              ><small
+                ><b data-compteur="formateursEnAttente">—</b> à valider</small
+              >
             </div>
           </div>
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-solid fa-book-open" aria-hidden="true"></i>
             <div>
-              <span>Modules à valider</span
-              ><strong id="pending-modules-count">8</strong>
+              <span>Modules</span
+              ><strong id="total-modules" data-compteur="nombreModules"
+                >—</strong
+              ><small
+                ><b data-compteur="modulesEnAttente">—</b> à valider</small
+              >
             </div>
           </div>
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
             <div>
-              <span>Nombre d’inscriptions</span
-              ><strong id="total-enrollments">124</strong>
+              <span>Apprenants</span
+              ><strong id="total-learners" data-compteur="nombreApprenants"
+                >—</strong
+              >
             </div>
           </div>
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
             <div>
-              <span>Domaines</span><strong id="total-domains">6</strong>
+              <span>Domaines</span
+              ><strong id="total-domains" data-compteur="nombreDomaines"
+                >—</strong
+              >
             </div>
           </div>
         </section>
+        <p class="tableau-resume"><a href="apprenants.html"><b data-compteur="nombreInscriptions">—</b> inscriptions aux séances</a></p>
         <section
           class="admin-section"
           id="formateurs-en-attente"
           aria-labelledby="pending-title"
         >
-          <div class="dashboard-section-toolbar">
+          <div class="espace-section-toolbar">
             <h2 id="pending-title">
               <i class="fa-solid fa-users" aria-hidden="true"></i>Formateurs à
               valider
             </h2>
-            <a
-              class="dashboard-text-link"
-              role="link"
-              aria-disabled="true"
-              data-admin-page="formateurs.html"
-              title="La page Gestion des formateurs sera réalisée prochainement"
+            <a class="lien-texte" role="link" href="formateurs.html"
               >Voir tout<i
                 class="fa-solid fa-arrow-right"
                 aria-hidden="true"
@@ -106,30 +118,30 @@
             ></a>
           </div>
           <div
-            class="dashboard-table-scroll"
+            class="tableau-defilement"
             id="pending-trainers-scroll"
             role="region"
             aria-labelledby="pending-title"
             tabindex="0"
           >
-            <table class="dashboard-table pending-trainers-table">
-              <caption class="sr-only">Derniers formateurs en attente de validation — exemples fictifs</caption>
+            <table class="tableau pending-trainers-table">
+              <caption class="sr-only">
+                Derniers formateurs en attente de validation
+              </caption>
               <thead>
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">Formateur</th>
                   <th scope="col">Spécialité</th>
                   <th scope="col">Date d’inscription</th>
-                  <th scope="col" class="dashboard-table__actions-column">
-                    Action
-                  </th>
+                  <th scope="col" class="colonne-actions">Action</th>
                 </tr>
               </thead>
               <tbody id="pending-trainers-list"></tbody>
             </table>
           </div>
-          <p class="dashboard-empty" id="pending-trainers-empty" hidden>
-            Aucun formateur en attente de validation.
+          <p id="pending-trainers-empty" class="message-vide" hidden>
+            Aucun formateur en attente
           </p>
         </section>
         <section
@@ -137,17 +149,12 @@
           id="modules-en-attente"
           aria-labelledby="pending-modules-title"
         >
-          <div class="dashboard-section-toolbar">
+          <div class="espace-section-toolbar">
             <h2 id="pending-modules-title">
               <i class="fa-solid fa-book-open" aria-hidden="true"></i>Modules à
               valider
             </h2>
-            <a
-              class="dashboard-text-link"
-              role="link"
-              aria-disabled="true"
-              data-admin-page="validation-modules.html"
-              title="La page Validation des modules sera réalisée prochainement"
+            <a class="lien-texte" role="link" href="validation-modules.html"
               >Voir tout<i
                 class="fa-solid fa-arrow-right"
                 aria-hidden="true"
@@ -155,16 +162,15 @@
             ></a>
           </div>
           <div
-            class="dashboard-table-scroll"
+            class="tableau-defilement"
             id="pending-modules-scroll"
             role="region"
             aria-labelledby="pending-modules-title"
             tabindex="0"
           >
-            <table class="dashboard-table pending-modules-table">
+            <table class="tableau pending-modules-table">
               <caption class="sr-only">
-                Derniers modules soumis en attente de validation — exemples
-                fictifs
+                Derniers modules soumis en attente de validation
               </caption>
               <thead>
                 <tr>
@@ -172,28 +178,16 @@
                   <th scope="col">Module</th>
                   <th scope="col">Formateur</th>
                   <th scope="col">Date de soumission</th>
-                  <th scope="col" class="dashboard-table__actions-column">
-                    Action
-                  </th>
+                  <th scope="col" class="colonne-actions">Action</th>
                 </tr>
               </thead>
               <tbody id="pending-modules-list"></tbody>
             </table>
           </div>
-          <p class="dashboard-empty" id="pending-modules-empty" hidden>
-            Aucun module en attente de validation.
+          <p id="pending-modules-empty" class="message-vide" hidden>
+            Aucun module en attente
           </p>
         </section>
-        <p class="sr-only" id="admin-actions-help">
-          La consultation sera disponible dans les futures pages de détails. La
-          validation et le refus seront effectués depuis ces détails, avec
-          contrôle des autorisations par le backend.
-        </p>
-        <noscript
-          ><p class="dashboard-empty">
-            Activez JavaScript pour afficher les exemples des tableaux.
-          </p></noscript
-        >
       </main>
     </div>
   </body>

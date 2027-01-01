@@ -1,4 +1,4 @@
-/* Présentation et fil d’Ariane. Les composants communs restent dans components.css. */
+/* Styles detail-formation : composants et adaptations de la page. */
 .formation-detail-page {
   background: var(--color-surface);
 }
@@ -36,7 +36,7 @@
   align-items: center;
   gap: 40px;
 }
-.detail-overview__content {
+.detail-overview-content {
   padding-left: 12px;
 }
 .detail-overview .badge {
@@ -53,13 +53,13 @@
 .detail-overview h1 span {
   color: #0b60cb;
 }
-.detail-overview__description {
+.detail-overview-description {
   margin-top: 13px;
   font-size: clamp(1rem, 1.7vw, 1.25rem);
   line-height: 1.4;
   max-width: 550px;
 }
-.detail-overview__image {
+.detail-overview-image {
   width: 100%;
   height: 315px;
   object-fit: cover;
@@ -110,7 +110,6 @@
 .detail-enroll > i:first-child {
   font-size: 1.1rem;
 }
-/* Titres avec icône et trait bleu, sans encadré. */
 .detail-section {
   margin-top: 32px;
 }
@@ -131,11 +130,11 @@
   font-weight: 700;
   letter-spacing: -0.5px;
 }
-.detail-section-heading__line {
+.detail-section-heading-line {
   height: 2px;
   background: #1866c5;
   min-width: 25px;
-  flex: 1;
+  flex: 1 1 0%;
   margin-left: 4px;
 }
 .objective-list {
@@ -154,7 +153,6 @@
   font-size: 1.2rem;
   flex-shrink: 0;
 }
-/* Tableaux accessibles, défilants sur les petits écrans. */
 .program-total {
   display: flex;
   align-items: center;
@@ -226,7 +224,6 @@
 .program-table td > i {
   margin-right: 18px;
 }
-/* Séances et formateur : proportions 65/35 et séparation verticale. */
 .detail-sessions-trainer {
   display: grid;
   grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
@@ -274,7 +271,7 @@
   color: #0751b1;
   background: #e7effc;
 }
-.session-mode--remote {
+.session-mode-remote {
   color: #2f3296;
   background: #ecebfc;
 }
@@ -284,14 +281,14 @@
   align-items: flex-start;
   padding-top: 6px;
 }
-.trainer-profile__photo {
+.trainer-profile-photo {
   width: 112px;
   height: 112px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
 }
-.trainer-profile__information {
+.trainer-profile-information {
   min-width: 0;
   padding-top: 7px;
 }
@@ -300,31 +297,30 @@
   font-weight: 700;
   letter-spacing: -0.3px;
 }
-.trainer-profile__specialty {
+.trainer-profile-specialty {
   margin-top: 8px;
   padding: 5px 10px;
   font-size: 0.75rem;
   line-height: 1.25;
   font-weight: 500;
 }
-.trainer-profile__credentials {
+.trainer-profile-credentials {
   margin-top: 13px;
   display: grid;
   gap: 12px;
 }
-.trainer-profile__credentials li {
+.trainer-profile-credentials li {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   font-size: 0.875rem;
   line-height: 1.35;
 }
-.trainer-profile__credentials i {
+.trainer-profile-credentials i {
   font-size: 1.2rem;
   flex-shrink: 0;
   margin-top: 1px;
 }
-/* Tarif : un cadre fin, sans ombre ni dégradé supplémentaire. */
 .detail-offer {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -334,13 +330,13 @@
   border: 1px solid #cdd2dc;
   border-radius: 10px;
 }
-.detail-offer__message {
+.detail-offer-message {
   display: flex;
   align-items: flex-start;
   gap: 23px;
   padding-inline: 12px 25px;
 }
-.detail-offer__message > i {
+.detail-offer-message > i {
   font-size: 2.7rem;
   color: #0c60c9;
   margin-top: 6px;
@@ -350,12 +346,12 @@
   font-weight: 700;
   letter-spacing: -0.5px;
 }
-.detail-offer__message p {
+.detail-offer-message p {
   margin-top: 10px;
   font-size: 1.0625rem;
   line-height: 1.4;
 }
-.detail-offer__price {
+.detail-offer-price {
   border-left: 1px solid #b6bfce;
   padding-left: 28px;
   text-align: center;
@@ -364,7 +360,7 @@
   font-size: 1.0625rem;
   font-weight: 600;
 }
-.detail-offer__price > p {
+.detail-offer-price > p {
   color: #0b5fc8;
   font-size: 2.6rem;
   line-height: 1.1;
@@ -373,7 +369,7 @@
   letter-spacing: -0.6px;
 }
 @media (min-width: 1250px) {
-  .detail-overview__image {
+  .detail-overview-image {
     height: 335px;
   }
 }
@@ -382,10 +378,10 @@
     gap: 26px;
     grid-template-columns: 1.25fr 1fr;
   }
-  .detail-overview__content {
+  .detail-overview-content {
     padding-left: 0;
   }
-  .detail-overview__image {
+  .detail-overview-image {
     height: 305px;
   }
   .formation-facts {
@@ -413,14 +409,14 @@
   .trainer-profile {
     gap: 12px;
   }
-  .trainer-profile__photo {
+  .trainer-profile-photo {
     width: 90px;
     height: 90px;
   }
   .trainer-profile h3 {
     font-size: 1.1rem;
   }
-  .trainer-profile__credentials li {
+  .trainer-profile-credentials li {
     font-size: 0.8125rem;
   }
   .sessions-table {
@@ -431,7 +427,6 @@
     padding: 10px 8px;
   }
 }
-/* Tablettes : sections empilées lorsque les tableaux manqueraient de place. */
 @media (max-width: 900px) {
   .detail-overview {
     grid-template-columns: 1.2fr 1fr;
@@ -440,7 +435,7 @@
   .detail-overview h1 {
     font-size: 2rem;
   }
-  .detail-overview__image {
+  .detail-overview-image {
     height: 300px;
   }
   .formation-facts {
@@ -480,7 +475,7 @@
     padding-top: 24px;
     border-top: 1px solid #dce0e8;
   }
-  .trainer-profile__photo {
+  .trainer-profile-photo {
     width: 112px;
     height: 112px;
   }
@@ -490,26 +485,26 @@
   .trainer-profile h3 {
     font-size: 1.2rem;
   }
-  .trainer-profile__credentials li {
+  .trainer-profile-credentials li {
     font-size: 0.9375rem;
   }
   .detail-offer {
     padding: 22px 16px;
   }
-  .detail-offer__message {
+  .detail-offer-message {
     padding-left: 0;
     gap: 15px;
   }
-  .detail-offer__message > i {
+  .detail-offer-message > i {
     font-size: 2rem;
   }
   .detail-offer h2 {
     font-size: 1.4rem;
   }
-  .detail-offer__message p {
+  .detail-offer-message p {
     font-size: 0.9375rem;
   }
-  .detail-offer__price {
+  .detail-offer-price {
     padding-left: 16px;
   }
   .detail-offer .detail-enroll {
@@ -518,7 +513,6 @@
     gap: 10px;
   }
 }
-/* Smartphones : une seule colonne et défilement horizontal limité aux tableaux. */
 @media (max-width: 600px) {
   .formation-detail {
     padding-bottom: 28px;
@@ -539,10 +533,10 @@
   .detail-overview h1 {
     font-size: clamp(1.85rem, 7.5vw, 2.5rem);
   }
-  .detail-overview__description {
+  .detail-overview-description {
     font-size: 1rem;
   }
-  .detail-overview__image {
+  .detail-overview-image {
     height: 235px;
     border-radius: 14px;
   }
@@ -588,7 +582,7 @@
   .detail-section-heading > i {
     font-size: 1.5rem;
   }
-  .detail-section-heading__line {
+  .detail-section-heading-line {
     min-width: 16px;
   }
   .objective-list {
@@ -622,14 +616,14 @@
   .trainer-profile {
     gap: 14px;
   }
-  .trainer-profile__photo {
+  .trainer-profile-photo {
     width: 92px;
     height: 92px;
   }
   .trainer-profile h3 {
     font-size: 1.15rem;
   }
-  .trainer-profile__credentials li {
+  .trainer-profile-credentials li {
     font-size: 0.8125rem;
   }
   .detail-offer {
@@ -638,16 +632,16 @@
     padding: 22px 18px;
     gap: 22px;
   }
-  .detail-offer__message {
+  .detail-offer-message {
     padding-right: 0;
     justify-content: center;
   }
-  .detail-offer__price {
+  .detail-offer-price {
     border-left: 0;
     border-top: 1px solid #dce0e8;
     padding: 20px 0 0;
   }
-  .detail-offer__price > p {
+  .detail-offer-price > p {
     font-size: 2.4rem;
   }
   .detail-offer .detail-enroll {
@@ -659,4 +653,106 @@
   .detail-breadcrumb a {
     transition: color var(--transition);
   }
+}
+.elements-publics {
+  padding-left: 18px;
+  list-style: disc;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.elements-publics li {
+  margin: 5px 0;
+}
+.avatar-public {
+  display: grid;
+  place-items: center;
+  background: #e8f0ff;
+  color: #125bc4;
+  font-size: 2rem;
+}
+.modal-publique {
+  width: min(720px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid #c9d3e3;
+  border-radius: 4px;
+  color: var(--color-text);
+  overflow: auto;
+}
+.modal-publique::backdrop {
+  background: rgba(4, 21, 54, 0.35);
+}
+.entete-seance-publique {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.entete-seance-publique h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.modal-publique p,
+.modal-publique h3 {
+  margin: 18px 0 8px;
+}
+.modal-publique h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.modal-publique ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.modal-publique li {
+  margin: 6px 0;
+}
+.modal-publique > .bouton {
+  margin-top: 18px;
+}
+.detail-overview-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.formation-detail .badge {
+  white-space: normal;
+}
+.detail-breadcrumb li:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trainer-profile-information {
+  overflow-wrap: anywhere;
+}
+.modal-publique {
+  overflow-wrap: anywhere;
+}
+.modal-publique [hidden] {
+  display: none !important;
+}
+.modal-publique #authentification-seance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.modal-publique #choix-participation label {
+  display: block;
+  margin: 16px 0 8px;
+}
+.modal-publique select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px;
+  border: 1px solid #c7cfdd;
+  background: white;
+  font: inherit;
+}
+.modal-publique #message-seance[data-erreur="true"] {
+  color: #a52c35;
+}
+.formation-detail [hidden] {
+  display: none !important;
 }

@@ -1,4 +1,4 @@
-/* Colonnes propres à la liste des modules. */
+/* Styles modules : composants et adaptations de la page. */
 .modules-table {
   min-width: 900px;
 }
@@ -13,8 +13,21 @@
 .modules-table tbody th {
   font-weight: 600;
 }
-.modules-table td:nth-child(5) {
+.modules-table td:nth-child(6) {
   white-space: nowrap;
+}
+.trainer-modules-page .filtres-liste {
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .trainer-modules-page .filtres-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .trainer-modules-page .filtres-liste {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .modules-table th:last-child {
   width: 130px;

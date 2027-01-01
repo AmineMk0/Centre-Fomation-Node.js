@@ -1,4 +1,6 @@
+/* Styles variables : composants et adaptations de la page. */
 :root {
+  --color-action: #0754dc;
   --color-primary: #0868e9;
   --color-primary-dark: #073bb5;
   --color-secondary: #06294e;

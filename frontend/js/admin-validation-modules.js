@@ -1,524 +1,249 @@
-// Présentation uniquement. Les exemples et la logique restent séparés ; aucun appel API.
-const adminModuleStatusLabels = {
+const filtresModules = document.getElementById("admin-modules-filters");
+const listeModules = document.getElementById("admin-modules-list");
+const panneauModule = document.getElementById("admin-module-panel");
+const formulaireDecision = document.getElementById(
+  "admin-module-decision-form",
+);
+const champMotif = document.getElementById("admin-module-refusal");
+const filtreDomaine = document.getElementById("admin-modules-domain");
+const filtreSousDomaine = document.getElementById("admin-modules-subdomain");
+const libellesStatuts = {
   en_attente: "En attente",
   valide: "Validé",
   refuse: "Refusé",
 };
-const adminModulesPageSize = 5;
-let adminModuleRecords = [];
-let adminModuleTrainers = new Map();
-let adminModuleDomains = [];
-let adminModulesPage = 1;
-let adminModulesDemoMode = false;
-let selectedAdminModuleId = null;
-let adminModuleOpener = null;
-const adminModuleDrafts = new Map();
-const moduleSearch = document.getElementById("admin-modules-search");
-const moduleDomain = document.getElementById("admin-modules-domain");
-const moduleSubdomain = document.getElementById("admin-modules-subdomain");
-const moduleStatus = document.getElementById("admin-modules-status");
-const moduleBody = document.getElementById("admin-modules-list");
-const modulePagination = document.getElementById("admin-modules-pagination");
-const modulePanel = document.getElementById("admin-module-panel");
-const moduleRefusal = document.getElementById("admin-module-refusal");
-const moduleRefusalError = document.getElementById(
-  "admin-module-refusal-error",
-);
+let domainesModules = [],
+  moduleConsulte = null,
+  decisionEnCours = false,
+  numeroRequete = 0;
 
-function normalizeAdminModuleSearch(value) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("fr");
+function afficherStatut(zone, statut) {
+  zone.textContent = libellesStatuts[statut];
+  zone.dataset.status = statut;
 }
-function adminDurationMinutes(node, children) {
-  // Les totaux fournis par le backend sont prioritaires ; aucun double comptage.
-  if (
-    typeof node.durationMinutes === "number" &&
-    Number.isFinite(node.durationMinutes) &&
-    node.durationMinutes >= 0
-  )
-    return node.durationMinutes;
-  if (!Array.isArray(children)) return null;
-  const durations = children.map((child) =>
-    adminDurationMinutes(child, child.elements),
-  );
-  if (durations.some((value) => value === null)) return null;
-  const total = durations.reduce((sum, value) => sum + value, 0);
-  return Number.isFinite(total) ? total : null;
+function nomFormateur(formateur) {
+  return formateur
+    ? `${formateur.prenom} ${formateur.nom}`
+    : "Formateur indisponible";
 }
-function adminModuleTotalMinutes(module) {
-  return adminDurationMinutes(module, module.chapters);
-}
-function formatAdminModuleDuration(minutes) {
-  if (minutes === null || !Number.isFinite(minutes)) return "Non disponible";
-  const hours = Math.floor(minutes / 60);
-  const remainder = Number((minutes % 60).toFixed(6));
-  return (
-    [
-      hours ? `${hours} h` : "",
-      remainder
-        ? `${new Intl.NumberFormat("fr", { maximumFractionDigits: 6 }).format(remainder)} min`
-        : "",
-    ]
-      .filter(Boolean)
-      .join(" ") || "0 min"
-  );
-}
-function adminModuleTrainerName(module) {
-  return (
-    adminModuleTrainers.get(module.trainerId)?.fullName || "Non disponible"
-  );
-}
-function filteredAdminModules() {
-  const query = normalizeAdminModuleSearch(moduleSearch.value.trim());
-  return adminModuleRecords.filter(
-    (module) =>
-      normalizeAdminModuleSearch(
-        `${module.name} ${adminModuleTrainerName(module)}`,
-      ).includes(query) &&
-      (!moduleDomain.value || module.domain.id === moduleDomain.value) &&
-      (!moduleSubdomain.value ||
-        module.subdomain.id === moduleSubdomain.value) &&
-      (!moduleStatus.value || module.status === moduleStatus.value),
-  );
-}
-function populateAdminModuleSubdomains() {
-  moduleSubdomain.replaceChildren(new Option("Tous les sous-domaines", ""));
-  const domain = adminModuleDomains.find(
-    (entry) => entry.id === moduleDomain.value,
-  );
-  moduleSubdomain.disabled = !domain;
-  (domain?.sousDomaines || []).forEach((subdomain) =>
-    moduleSubdomain.add(new Option(subdomain.name, subdomain.id)),
-  );
-}
-function createAdminModuleIcon(classes) {
-  const icon = document.createElement("i");
-  icon.className = classes;
-  icon.setAttribute("aria-hidden", "true");
-  return icon;
-}
-function createAdminModuleTrainer(module) {
-  const trainer = adminModuleTrainers.get(module.trainerId);
-  const line = document.createElement("div");
-  line.className = "admin-module-trainer-line";
-  let url;
-  try {
-    url = trainer?.photoUrl
-      ? new URL(trainer.photoUrl, document.baseURI)
-      : null;
-  } catch {
-    url = null;
-  }
-  if (url && ["file:", "http:", "https:"].includes(url.protocol)) {
-    const photo = document.createElement("img");
-    photo.className = "admin-trainer-photo";
-    photo.src = url.href;
-    photo.alt = "";
-    photo.width = photo.height = 38;
-    if (adminModulesDemoMode) photo.title = "Photo d’illustration";
-    photo.addEventListener("error", () => photo.remove(), { once: true });
-    line.append(photo);
-  }
-  line.append(document.createTextNode(adminModuleTrainerName(module)));
-  return line;
-}
-function createAdminModuleStatus(status) {
-  const badge = document.createElement("span");
-  badge.className = "dashboard-status";
-  badge.dataset.status = status;
-  badge.textContent = adminModuleStatusLabels[status] || "Non défini";
-  return badge;
-}
-function createAdminModuleRow(module, index) {
-  const row = document.createElement("tr");
-  row.dataset.moduleId = module.id;
-  row.insertCell().textContent = String(index);
-  const title = document.createElement("th");
-  title.scope = "row";
-  title.textContent = module.name;
-  row.append(title);
-  row.insertCell().append(createAdminModuleTrainer(module));
-  for (const text of [module.domain.name, module.subdomain.name]) {
-    const badge = document.createElement("span");
-    badge.className = "admin-trainer-domain-tag";
-    badge.textContent = text || "Non disponible";
-    row.insertCell().append(badge);
-  }
-  row.insertCell().textContent = formatAdminModuleDuration(
-    adminModuleTotalMinutes(module),
-  );
-  row.insertCell().append(createAdminModuleStatus(module.status));
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "admin-consult-button";
-  button.dataset.moduleId = module.id;
-  button.setAttribute("aria-label", `Consulter le module ${module.name}`);
-  button.setAttribute("aria-haspopup", "dialog");
-  button.setAttribute("aria-controls", "admin-module-panel");
-  button.title = "Consulter le module";
-  button.append(
-    createAdminModuleIcon("fa-regular fa-eye"),
-    document.createTextNode("Consulter"),
-  );
-  row.insertCell().append(button);
-  return row;
-}
-function renderAdminModulePagination(pages) {
-  modulePagination.replaceChildren();
-  const append = (page, label, icon, disabled = false) => {
-    const item = document.createElement("li"),
-      button = document.createElement("button");
-    button.type = "button";
-    button.dataset.page = String(page);
-    button.setAttribute("aria-label", label);
-    button.disabled = disabled;
-    if (icon) button.append(createAdminModuleIcon(icon));
-    else {
-      button.textContent = String(page);
-      if (page === adminModulesPage)
-        button.setAttribute("aria-current", "page");
-    }
-    item.append(button);
-    modulePagination.append(item);
-  };
-  append(
-    adminModulesPage - 1,
-    "Page précédente",
-    "fa-solid fa-chevron-left",
-    adminModulesPage === 1,
-  );
-  const wanted = new Set([
-    1,
-    pages,
-    adminModulesPage - 1,
-    adminModulesPage,
-    adminModulesPage + 1,
-  ]);
-  if (adminModulesPage === 1) wanted.add(3);
-  let last = 0;
-  [...wanted]
-    .filter((page) => page >= 1 && page <= pages)
-    .sort((a, b) => a - b)
-    .forEach((page) => {
-      if (last && page - last > 1) {
-        const item = document.createElement("li"),
-          dots = document.createElement("span");
-        dots.className = "pagination-ellipsis";
-        dots.textContent = "…";
-        dots.setAttribute("aria-hidden", "true");
-        item.append(dots);
-        modulePagination.append(item);
-      }
-      append(page, `Page ${page}`);
-      last = page;
+function afficherModules(modules) {
+  listeModules.replaceChildren();
+  modules.forEach((module, index) => {
+    const ligne = document
+      .getElementById("ligne-module-admin")
+      .content.firstElementChild.cloneNode(true);
+    const cellules = ligne.querySelectorAll("td, th");
+    cellules[0].textContent = index + 1;
+    cellules[1].textContent = module.titre;
+    ligne.querySelector(".module-admin-trainer-line").textContent =
+      nomFormateur(module.formateur);
+    cellules[3].firstElementChild.textContent =
+      module.domaine?.nom || "Domaine indisponible";
+    cellules[4].firstElementChild.textContent = module.sousDomaine;
+    cellules[5].textContent = formaterDuree(module.dureeTotale);
+    afficherStatut(ligne.querySelector(".statut"), module.statut);
+    const bouton = ligne.querySelector("button");
+    bouton.setAttribute("aria-label", `Consulter ${module.titre}`);
+    bouton.addEventListener("click", (evenement) => {
+      evenement.stopPropagation();
+      consulterModule(module._id, bouton);
     });
-  append(
-    adminModulesPage + 1,
-    "Page suivante",
-    "fa-solid fa-chevron-right",
-    adminModulesPage === pages,
-  );
-}
-function renderAdminModules() {
-  const filtered = filteredAdminModules();
-  const pages = Math.max(1, Math.ceil(filtered.length / adminModulesPageSize));
-  adminModulesPage = Math.max(1, Math.min(adminModulesPage, pages));
-  const start = (adminModulesPage - 1) * adminModulesPageSize,
-    visible = filtered.slice(start, start + adminModulesPageSize);
-  moduleBody.replaceChildren(
-    ...visible.map((module, index) =>
-      createAdminModuleRow(module, start + index + 1),
-    ),
-  );
-  document.getElementById("admin-modules-table-scroll").hidden =
-    !filtered.length;
-  document.getElementById("admin-modules-empty").hidden = Boolean(
-    filtered.length,
-  );
+    listeModules.append(ligne);
+  });
+  document.getElementById("admin-modules-empty").hidden = modules.length > 0;
   document.getElementById("admin-modules-count").textContent =
-    `Affichage de ${filtered.length ? start + 1 : 0} à ${filtered.length ? start + visible.length : 0} sur ${filtered.length} ${filtered.length === 1 ? "module" : "modules"}`;
-  renderAdminModulePagination(pages);
+    `${modules.length} module${modules.length > 1 ? "s" : ""} trouvé${modules.length > 1 ? "s" : ""}`;
 }
-function setAdminModuleRefusalError(message) {
-  moduleRefusalError.textContent = message;
-  moduleRefusalError.hidden = !message;
-  if (message) moduleRefusal.setAttribute("aria-invalid", "true");
-  else moduleRefusal.removeAttribute("aria-invalid");
-}
-function fillAdminModulePanel(module) {
-  document.getElementById("admin-module-name").textContent = module.name;
-  const status = document.getElementById("admin-module-status");
-  status.dataset.status = module.status;
-  status.textContent = adminModuleStatusLabels[module.status] || "Non défini";
-  document
-    .getElementById("admin-module-trainer")
-    .replaceChildren(createAdminModuleTrainer(module));
-  const summary = document.getElementById("admin-module-summary");
-  summary.replaceChildren();
-  for (const [label, text] of [
-    ["Domaine", module.domain.name],
-    ["Sous-domaine", module.subdomain.name],
-    [
-      "Durée totale",
-      formatAdminModuleDuration(adminModuleTotalMinutes(module)),
-    ],
-  ]) {
-    const group = document.createElement("div"),
-      term = document.createElement("dt"),
-      detail = document.createElement("dd");
-    term.textContent = label;
-    detail.textContent = text || "Non disponible";
-    group.append(term, detail);
-    summary.append(group);
-  }
-  const content = document.getElementById("admin-module-chapters");
-  content.replaceChildren();
-  module.chapters.forEach((chapter, index) => {
-    const accordion = document.createElement("details");
-    accordion.className = "admin-module-chapter";
-    accordion.open = true;
-    const heading = document.createElement("summary"),
-      title = document.createElement("span"),
-      duration = document.createElement("span");
-    title.className = "admin-module-chapter-title";
-    title.textContent = `Chapitre ${index + 1} : ${chapter.title}`;
-    duration.className = "admin-module-chapter-duration";
-    duration.textContent = formatAdminModuleDuration(
-      adminDurationMinutes(chapter, chapter.elements),
+async function chargerModules() {
+  const numero = ++numeroRequete;
+  try {
+    const modules = await appelerApi(
+      `/modules/admin?${new URLSearchParams(new FormData(filtresModules))}`,
     );
-    heading.append(
-      createAdminModuleIcon("fa-regular fa-folder"),
-      title,
-      duration,
-      createAdminModuleIcon("fa-solid fa-chevron-down"),
-    );
-    accordion.append(heading);
-    const list = document.createElement("ul");
-    list.className = "admin-module-elements";
-    chapter.elements.forEach((element) => {
-      const item = document.createElement("li"),
-        name = document.createElement("span"),
-        time = document.createElement("span");
-      name.textContent = element.title;
-      time.textContent = formatAdminModuleDuration(
-        adminDurationMinutes(element),
-      );
-      item.append(createAdminModuleIcon("fa-regular fa-file"), name, time);
-      list.append(item);
-    });
-    if (!chapter.elements.length) {
-      const empty = document.createElement("li");
-      empty.textContent = "Aucun élément pédagogique.";
-      list.append(empty);
+    if (numero === numeroRequete) afficherModules(modules);
+    return modules;
+  } catch (erreur) {
+    if (numero === numeroRequete) {
+      listeModules.replaceChildren();
+      document.getElementById("admin-modules-empty").hidden = true;
+      document.getElementById("admin-modules-count").textContent = "";
+      afficherMessage(erreur.message, true);
     }
-    accordion.append(list);
-    content.append(accordion);
-  });
-  if (!module.chapters.length)
-    content.textContent = "Aucun chapitre renseigné.";
-  const pending = module.status === "en_attente";
-  document.getElementById("admin-module-decision-form").hidden = !pending;
-  moduleRefusal.value = adminModuleDrafts.get(module.id) || "";
-  setAdminModuleRefusalError("");
-  document.getElementById("admin-module-approve").disabled =
-    !adminModulesDemoMode;
-  document.getElementById("admin-module-reject").disabled =
-    !adminModulesDemoMode;
-  moduleRefusal.disabled = !adminModulesDemoMode;
-  document.getElementById("admin-module-decision-note").textContent =
-    adminModulesDemoMode
-      ? "Démonstration : décision locale uniquement, sans enregistrement en base."
-      : "Les décisions nécessitent une connexion autorisée au backend.";
-  document.getElementById("admin-module-panel-note").textContent =
-    adminModulesDemoMode
-      ? "Démonstration locale, sans enregistrement."
-      : "Consultation de la structure pédagogique.";
-  document.getElementById("admin-module-refusal-section").hidden =
-    !module.refusalReason;
-  document.getElementById("admin-module-refusal-text").textContent =
-    module.refusalReason;
-}
-function showAdminModuleDetails(id, opener) {
-  const module = adminModuleRecords.find((record) => record.id === id);
-  if (!module) return;
-  selectedAdminModuleId = id;
-  adminModuleOpener = opener || null;
-  fillAdminModulePanel(module);
-  document.getElementById("admin-module-decision-feedback").hidden = true;
-  modulePanel.showModal();
-  modulePanel.scrollTop = 0;
-}
-function decideAdminModule(status) {
-  const module = adminModuleRecords.find(
-    (record) => record.id === selectedAdminModuleId,
-  );
-  if (!adminModulesDemoMode || !module || module.status !== "en_attente")
-    return;
-  const reason = moduleRefusal.value.trim();
-  if (status === "refuse" && !reason) {
-    setAdminModuleRefusalError("Le motif du refus est obligatoire.");
-    moduleRefusal.focus();
-    return;
+    return [];
   }
-  setAdminModuleRefusalError("");
+}
+function afficherElements(liste, elements) {
+  elements.forEach((element) => {
+    const ligne = document
+      .getElementById("element-module-admin")
+      .content.firstElementChild.cloneNode(true);
+    const textes = ligne.querySelectorAll("span");
+    textes[0].textContent = element.titre;
+    textes[1].textContent = formaterDuree(element.duree);
+    liste.append(ligne);
+  });
+}
+function afficherChapitres(chapitres) {
+  const liste = document.getElementById("admin-module-chapters");
+  liste.replaceChildren();
+  chapitres.forEach((chapitre, index) => {
+    const bloc = document
+      .getElementById("chapitre-module-admin")
+      .content.firstElementChild.cloneNode(true);
+    bloc.querySelector(".module-admin-chapter-title").textContent =
+      `Chapitre ${index + 1} : ${chapitre.titre}`;
+    bloc.querySelector(".module-admin-chapter-duration").textContent =
+      formaterDuree(chapitre.dureeTotale);
+    afficherElements(bloc.querySelector("ul"), chapitre.elements);
+    liste.append(bloc);
+  });
+}
+function ouvrirPanneau(bouton) {
+  ouvrirModal(bouton);
+}
+function fermerPanneau() {
+  panneauModule.close();
+}
+async function consulterModule(identifiant, bouton) {
+  try {
+    const module = await appelerApi(`/modules/admin/${identifiant}`);
+    moduleConsulte = module;
+    document.getElementById("admin-module-name").textContent = module.titre;
+    document.getElementById("admin-module-description").textContent =
+      module.description || "Aucune description.";
+    document.getElementById("admin-module-trainer").textContent =
+      `Formateur : ${nomFormateur(module.formateur)}`;
+    document.getElementById("admin-module-domain").textContent =
+      module.domaine?.nom || "Domaine indisponible";
+    document.getElementById("admin-module-subdomain").textContent =
+      module.sousDomaine;
+    document.getElementById("admin-module-duration").textContent =
+      formaterDuree(module.dureeTotale);
+    afficherStatut(
+      document.getElementById("admin-module-status"),
+      module.statut,
+    );
+    afficherChapitres(module.chapitres);
+    formulaireDecision.hidden = module.statut !== "en_attente";
+    champMotif.value = "";
+    champMotif.required = false;
+    champMotif.setCustomValidity("");
+    document.getElementById("admin-module-decision-fields").hidden = true;
+    document.getElementById("admin-module-message").textContent = "";
+    document.getElementById("admin-module-refusal-section").hidden =
+      module.statut !== "refuse";
+    document.getElementById("admin-module-refusal-text").textContent =
+      module.motifRefus || "";
+    ouvrirPanneau(bouton);
+  } catch (erreur) {
+    afficherMessage(erreur.message, true);
+  }
+}
+function afficherMotifRefus() {
+  document.getElementById("admin-module-decision-fields").hidden = false;
+  champMotif.required = true;
+  champMotif.focus();
+}
+async function envoyerDecision(statut, motifRefus = "") {
+  if (decisionEnCours || !moduleConsulte) return;
+  decisionEnCours = true;
+  formulaireDecision
+    .querySelectorAll("button, textarea")
+    .forEach((champ) => (champ.disabled = true));
+  try {
+    const resultat = await appelerApi(`/modules/${moduleConsulte._id}/statut`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ statut, motifRefus }),
+    });
+    afficherMessage(resultat.message);
+    fermerPanneau();
+    await chargerModules();
+  } catch (erreur) {
+    const zone = document.getElementById("admin-module-message");
+    zone.textContent = erreur.message;
+    zone.dataset.erreur = "true";
+  } finally {
+    decisionEnCours = false;
+    formulaireDecision
+      .querySelectorAll("button, textarea")
+      .forEach((champ) => (champ.disabled = false));
+  }
+}
+function validerModule() {
   if (
-    !window.confirm(
-      `${status === "valide" ? "Valider" : "Refuser"} le module « ${module.name} » dans cette démonstration uniquement ? Aucune donnée ne sera enregistrée.`,
-    )
+    decisionEnCours ||
+    !confirm("Confirmez-vous la validation de ce module ?")
   )
     return;
-  module.status = status;
-  module.refusalReason = status === "refuse" ? reason : "";
-  adminModuleDrafts.delete(module.id);
-  fillAdminModulePanel(module);
-  renderAdminModules();
-  const message = `Démonstration : module « ${module.name} » ${status === "valide" ? "validé" : "refusé"} uniquement dans cet écran. Aucune donnée enregistrée ; le rechargement rétablit les exemples.`;
-  for (const id of [
-    "admin-module-decision-feedback",
-    "admin-modules-feedback",
-  ]) {
-    const feedback = document.getElementById(id);
-    feedback.textContent = message;
-    feedback.hidden = false;
-  }
-  document.getElementById("admin-module-close").focus();
+  envoyerDecision("valide");
 }
-// Adaptateur provisoire en minutes, avec références de formateur et hiérarchie existante.
-function setAdminModulesData(records, options = {}) {
-  if (modulePanel.open) modulePanel.close();
-  adminModulesDemoMode = options.demo === true;
-  if (Array.isArray(options.trainers))
-    adminModuleTrainers = new Map(
-      options.trainers.map((trainer) => [trainer.id, trainer]),
-    );
-  if (Array.isArray(options.domaines)) adminModuleDomains = options.domaines;
-  const text = (value) => (typeof value === "string" ? value : "");
-  const duration = (node) =>
-    typeof node?.durationMinutes === "number"
-      ? { durationMinutes: node.durationMinutes }
-      : {};
-  adminModuleRecords = (Array.isArray(records) ? records : []).map(
-    (record) => ({
-      id: text(record.id),
-      name: text(record.name),
-      trainerId: text(record.trainerId),
-      status: text(record.status),
-      refusalReason: text(record.refusalReason),
-      domain: { id: text(record.domain?.id), name: text(record.domain?.name) },
-      subdomain: {
-        id: text(record.subdomain?.id),
-        name: text(record.subdomain?.name),
-      },
-      ...duration(record),
-      chapters: (record.chapters || []).map((chapter) => ({
-        title: text(chapter.title),
-        ...duration(chapter),
-        elements: (chapter.elements || []).map((element) => ({
-          title: text(element.title),
-          ...duration(element),
-        })),
-      })),
-    }),
+function refuserModule(evenement) {
+  evenement.preventDefault();
+  if (decisionEnCours) return;
+  if (document.getElementById("admin-module-decision-fields").hidden) {
+    afficherMotifRefus();
+    return;
+  }
+  champMotif.setCustomValidity(
+    champMotif.value.trim() ? "" : "Renseignez le motif du refus.",
   );
-  adminModuleDrafts.clear();
-  adminModulesPage = 1;
-  const previous = moduleDomain.value;
-  moduleDomain.replaceChildren(new Option("Tous les domaines", ""));
-  adminModuleDomains.forEach((domain) =>
-    moduleDomain.add(new Option(domain.name, domain.id)),
+  if (champMotif.reportValidity())
+    envoyerDecision("refuse", champMotif.value.trim());
+}
+function afficherSousDomaines() {
+  const noms = new Set(
+    domainesModules
+      .filter(
+        (domaine) =>
+          !filtreDomaine.value || domaine._id === filtreDomaine.value,
+      )
+      .flatMap((domaine) => domaine.sousDomaines),
   );
-  if (adminModuleDomains.some((domain) => domain.id === previous))
-    moduleDomain.value = previous;
-  populateAdminModuleSubdomains();
-  document.getElementById("admin-modules-demo").hidden = !adminModulesDemoMode;
-  document.getElementById("admin-modules-feedback").hidden = true;
-  renderAdminModules();
+  filtreSousDomaine.replaceChildren(new Option("Tous les sous-domaines", ""));
+  for (const nom of noms) filtreSousDomaine.add(new Option(nom, nom));
 }
-function filterAdminModules() {
-  adminModulesPage = 1;
-  renderAdminModules();
+async function rechercherModules(evenement) {
+  evenement?.preventDefault();
+  afficherMessage("");
+  await chargerModules();
 }
-document
-  .getElementById("admin-modules-filters")
-  .addEventListener("submit", (event) => {
-    event.preventDefault();
-    filterAdminModules();
-  });
-moduleSearch.addEventListener("input", filterAdminModules);
-moduleDomain.addEventListener("change", () => {
-  populateAdminModuleSubdomains();
-  filterAdminModules();
-});
-moduleSubdomain.addEventListener("change", filterAdminModules);
-moduleStatus.addEventListener("change", filterAdminModules);
-moduleBody.addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-module-id]");
-  if (button) showAdminModuleDetails(button.dataset.moduleId, button);
-});
-modulePagination.addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-page]");
-  if (!button || button.disabled) return;
-  adminModulesPage = Number(button.dataset.page);
-  renderAdminModules();
-  modulePagination.querySelector('[aria-current="page"]').focus();
-});
-moduleRefusal.addEventListener("input", () => {
-  adminModuleDrafts.set(selectedAdminModuleId, moduleRefusal.value);
-  if (moduleRefusal.value.trim()) setAdminModuleRefusalError("");
-});
-document
-  .getElementById("admin-module-decision-form")
-  .addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (event.submitter?.id === "admin-module-approve")
-      decideAdminModule("valide");
-    else if (event.submitter?.id === "admin-module-reject")
-      decideAdminModule("refuse");
-  });
-document
-  .getElementById("admin-module-close")
-  .addEventListener("click", () => modulePanel.close());
-modulePanel.addEventListener("close", () => {
-  if (adminModuleOpener?.isConnected) adminModuleOpener.focus();
-  else {
-    const replacement = [
-      ...moduleBody.querySelectorAll("button[data-module-id]"),
-    ].find((button) => button.dataset.moduleId === selectedAdminModuleId);
-    if (replacement) replacement.focus();
-    else moduleSearch.focus();
+async function preparerPage() {
+  const modules = await chargerModules();
+  // Ces noms servent aux options du filtre ; la recherche est faite par MongoDB.
+  const formateurs = new Map();
+  for (const module of modules)
+    if (module.formateur)
+      formateurs.set(module.formateur._id, nomFormateur(module.formateur));
+  const champ = document.getElementById("admin-modules-trainer");
+  for (const [identifiant, nom] of formateurs)
+    champ.add(new Option(nom, identifiant));
+  try {
+    domainesModules = await appelerApi("/domaines");
+    for (const domaine of domainesModules)
+      filtreDomaine.add(new Option(domaine.nom, domaine._id));
+    afficherSousDomaines();
+  } catch (erreur) {
+    afficherMessage(erreur.message, true);
   }
-  selectedAdminModuleId = null;
-  adminModuleOpener = null;
+}
+formulaireDecision.addEventListener("submit", refuserModule);
+document
+  .getElementById("admin-module-approve")
+  .addEventListener("click", validerModule);
+champMotif.addEventListener("input", () => champMotif.setCustomValidity(""));
+filtresModules.addEventListener("submit", rechercherModules);
+document
+  .getElementById("admin-modules-search")
+  .addEventListener("input", rechercherModules);
+filtreDomaine.addEventListener("change", () => {
+  afficherSousDomaines();
+  rechercherModules();
 });
-modulePanel.addEventListener("keydown", (event) => {
-  if (event.key !== "Tab") return;
-  const focusables = [
-    ...modulePanel.querySelectorAll(
-      "button:not(:disabled), textarea:not(:disabled), summary",
-    ),
-  ].filter((field) => field.getClientRects().length);
-  const first = focusables[0],
-    last = focusables.at(-1);
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-});
-setAdminModulesData(adminModuleExamples, {
-  trainers: adminModuleTrainerExamples,
-  domaines: adminModuleDomainExamples,
-  demo: true,
-});
-[
-  moduleSearch,
-  moduleDomain,
-  moduleStatus,
-  document.getElementById("admin-modules-filter-button"),
-].forEach((field) => {
-  field.disabled = false;
-});
+for (const champ of [
+  filtreSousDomaine,
+  document.getElementById("admin-modules-status"),
+  document.getElementById("admin-modules-trainer"),
+])
+  champ.addEventListener("change", rechercherModules);
+preparerPage();

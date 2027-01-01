@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+uploads/formateurs/*
+!uploads/formateurs/.gitkeep

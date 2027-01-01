@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-prive>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,9 +15,9 @@
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -28,197 +28,173 @@
     <link rel="stylesheet" href="../../css/formateur-forms.css" />
     <link rel="stylesheet" href="../../css/formateur-lists.css" />
     <link rel="stylesheet" href="../../css/apprenant-inscriptions.css" />
-    <script src="../../js/apprenant-navigation.js" defer></script>
-    <script src="../../js/dashboard.js" defer></script>
-    <script src="../../js/apprenant-inscriptions-data.js" defer></script>
-    <script src="../../js/apprenant-seances-utils.js" defer></script>
-    <script src="../../js/apprenant-inscriptions.js" defer></script>
-  </head>
-  <body class="dashboard-page dashboard-page--dark learner-enrollments-page">
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+    <link rel="stylesheet" href="../../css/inscriptions-commun.css" />
 
-    <div data-learner-navigation="navbar">
-      <noscript
-        ><p class="dashboard-empty">
-          Activez JavaScript pour afficher la navigation Apprenant.
-          <a href="../../index.html">Retour à l’accueil</a>
-        </p></noscript
-      >
-    </div>
-    <div data-learner-navigation="toolbar"></div>
-    <div class="dashboard-layout">
-      <div data-learner-navigation="sidebar"></div>
-      <main class="dashboard-main" id="contenu">
-        <header class="dashboard-heading">
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/navigation.js" defer></script>
+    <script src="../../js/interfaces.js" defer></script>
+    <script src="../../js/module-affichage.js" defer></script>
+    <script src="../../js/seance-commun.js" defer></script>
+    <script src="../../js/inscription-affichage.js" defer></script>
+    <script src="../../js/qcm-affichage.js" defer></script>
+    <script src="../../js/apprenant-inscriptions.js" defer></script>
+    <script src="../../js/presence-apprenant.js" defer></script>
+  </head>
+  <body
+    class="page-espace sidebar-sombre page-inscriptions"
+    data-espace="apprenant"
+    data-inscriptions-vue="inscriptions"
+  >
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+    <div data-navigation="navbar"></div>
+
+    <div data-navigation="toolbar"></div>
+    <div class="disposition-espace">
+      <div data-navigation="sidebar"></div>
+      <main class="contenu" id="contenu">
+        <header class="entete-page">
           <div>
-            <h1 class="dashboard-title">Mes inscriptions</h1>
+            <h1 class="titre-page">Mes inscriptions</h1>
             <p>
               Consultez la liste de vos inscriptions aux séances de formation.
             </p>
           </div>
         </header>
-        <section
-          class="dashboard-stats learner-enrollment-stats"
-          aria-label="Vos séances inscrites"
-        >
-          <div class="dashboard-stat">
-            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+        <p>
+          <a class="lien-texte" href="../public/formations.html"
+            >Consulter les séances disponibles dans le catalogue</a
+          >
+        </p>
+        <p id="message-module" class="message-module" role="status"></p>
+        <section class="statistiques statistiques-apprenant">
+          <div class="statistique">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
             <div>
-              <strong id="learner-enrolled-count">0</strong
+              <strong id="learner-enrolled-count">—</strong
               ><span>Séances inscrites</span>
             </div>
           </div>
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-regular fa-calendar" aria-hidden="true"></i>
             <div>
-              <strong id="learner-upcoming-count">0</strong
+              <strong id="learner-upcoming-count">—</strong
               ><span>Séances à venir</span>
             </div>
           </div>
-          <div class="dashboard-stat">
-            <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+          <div class="statistique">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
             <div>
-              <strong id="learner-completed-count">0</strong
+              <strong id="learner-completed-count">—</strong
               ><span>Séances terminées</span>
             </div>
           </div>
         </section>
         <form
+          class="filtres"
           id="learner-enrollment-filters"
-          class="learner-enrollment-filters"
           role="search"
-          aria-label="Rechercher et filtrer vos inscriptions"
+          novalidate
         >
-          <div class="training-field">
+          <div class="champ">
             <label class="sr-only" for="learner-enrollment-search"
-              >Nom du module ou du formateur</label
+              >Module ou formateur</label
             >
-            <div class="learner-enrollment-search">
+            <div class="recherche">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
               ><input
                 id="learner-enrollment-search"
-                name="q"
+                name="recherche"
                 type="search"
-                placeholder="Nom du module ou du formateur…"
-                autocomplete="off"
-                disabled
+                placeholder="Module ou formateur…"
               />
             </div>
           </div>
-          <div class="training-field">
-            <label class="sr-only" for="learner-enrollment-mode"
-              >Mode de participation</label
-            ><select
-              id="learner-enrollment-mode"
-              name="participationMode"
-              disabled
-            >
+          <div class="champ">
+            <label class="sr-only" for="learner-enrollment-state">Statut</label
+            ><select id="learner-enrollment-state" name="statut">
+              <option value="">Toutes les séances</option>
+              <option value="a_venir">À venir</option>
+              <option value="en_cours">En cours</option>
+              <option value="terminee">Terminée</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label class="sr-only" for="learner-enrollment-mode">Mode</label
+            ><select id="learner-enrollment-mode" name="modeParticipation">
               <option value="">Tous les modes</option>
               <option value="presentiel">Présentiel</option>
               <option value="distance">À distance</option>
             </select>
           </div>
-          <div class="training-field">
-            <label class="sr-only" for="learner-enrollment-state"
-              >État de la séance</label
-            ><select id="learner-enrollment-state" name="state" disabled>
-              <option value="">Toutes les séances</option>
-              <option value="upcoming">À venir</option>
-              <option value="ongoing">En cours</option>
-              <option value="completed">Terminée</option>
-            </select>
-          </div>
-          <button
-            class="button button--outline"
-            type="reset"
-            id="learner-enrollment-reset"
-            disabled
-          >
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i
-            >Réinitialiser
+          <button class="bouton bouton-contour" type="reset">
+            Réinitialiser
           </button>
         </form>
-        <p class="dashboard-demo">
-          Données de démonstration — états calculés depuis les horaires des
-          séances.
-        </p>
-        <section
-          class="trainer-list-results"
-          aria-labelledby="learner-enrollments-table-title"
-        >
-          <h2 id="learner-enrollments-table-title" class="sr-only">
-            Vos inscriptions aux séances
-          </h2>
+        <section class="liste-results">
           <div
-            class="dashboard-table-scroll"
-            id="learner-enrollments-scroll"
-            role="region"
-            aria-labelledby="learner-enrollments-table-title"
+            class="tableau-defilement"
             tabindex="0"
+            role="region"
+            aria-label="Liste des inscriptions"
           >
-            <table
-              class="dashboard-table trainer-list-table learner-enrollments-table"
-            >
-              <caption class="sr-only">
-                Inscriptions de l’apprenant et états des séances calculés
-                automatiquement
-              </caption>
+            <table class="tableau liste-table inscriptions-table">
               <thead>
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">Module</th>
                   <th scope="col">Formateur</th>
-                  <th scope="col">Date et heure de la séance</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Horaire</th>
+                  <th scope="col">Durée</th>
+                  <th scope="col">Tarif</th>
                   <th scope="col">Mode de participation</th>
-                  <th scope="col">Tarif (DH)</th>
-                  <th scope="col">État de la séance</th>
-                  <th scope="col" class="dashboard-table__actions-column">
-                    Action
-                  </th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Action</th>
                 </tr>
               </thead>
               <tbody id="learner-enrollments-list"></tbody>
             </table>
           </div>
-          <p class="dashboard-empty" id="learner-enrollments-empty" hidden>
-            Aucune inscription disponible pour le moment.
-          </p>
-          <p
-            class="dashboard-empty"
-            id="learner-enrollments-no-results"
-            role="status"
-            hidden
-          >
+          <p class="message-vide" id="learner-enrollments-empty" hidden>
             Aucune inscription ne correspond à votre recherche.
           </p>
-          <div
-            class="trainer-list-pagination-row"
-            id="learner-enrollments-pagination-row"
-          >
-            <p
-              id="learner-enrollments-count"
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              Affichage de 0 à 0 sur 0 inscriptions
-            </p>
-            <nav aria-label="Pagination de vos inscriptions">
-              <ul
-                class="trainer-list-pagination"
-                id="learner-enrollments-pagination"
-              ></ul>
-            </nav>
+          <div class="pied-tableau">
+            <p id="learner-enrollments-count" role="status"></p>
           </div>
         </section>
-        <noscript
-          ><p class="dashboard-empty">
-            Activez JavaScript pour afficher et consulter les inscriptions de
-            démonstration.
-          </p></noscript
-        >
       </main>
     </div>
-    <div data-learner-session-dialog></div>
+    <dialog
+      class="modal"
+      id="learner-enrollment-dialog"
+      aria-labelledby="learner-enrollment-dialog-title"
+    >
+      <header class="entete-modal">
+        <h2 id="learner-enrollment-dialog-title">Détails de l’inscription</h2>
+        <button
+          class="bouton-icone"
+          type="button"
+          data-fermer
+          aria-label="Fermer"
+        >
+          ×
+        </button>
+      </header>
+      <dl class="resume-modal" id="learner-enrollment-summary"></dl>
+      <section>
+        <h3>Programme de la séance</h3>
+        <div id="learner-session-program"></div>
+      </section>
+      <section>
+        <h3>QCM de la séance</h3>
+        <div id="learner-session-qcm"></div>
+      </section>
+      <button class="bouton bouton-contour" type="button" data-fermer>
+        Fermer
+      </button>
+    </dialog>
   </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-prive>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,9 +15,9 @@
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -29,51 +29,56 @@
     <link rel="stylesheet" href="../../css/formateur-lists.css" />
     <link rel="stylesheet" href="../../css/apprenant-inscriptions.css" />
     <link rel="stylesheet" href="../../css/apprenant-resultats-qcm.css" />
-    <script src="../../js/apprenant-navigation.js" defer></script>
-    <script src="../../js/dashboard.js" defer></script>
-    <script src="../../js/apprenant-inscriptions-data.js" defer></script>
-    <script src="../../js/apprenant-qcm-results-store.js" defer></script>
-    <script src="../../js/apprenant-resultats-qcm.js" defer></script>
+
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <link rel="stylesheet" href="../../css/qcm-commun.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/navigation.js" defer></script>
+    <script src="../../js/interfaces.js" defer></script>
+    <script src="../../js/module-affichage.js" defer></script>
+    <script src="../../js/seance-commun.js" defer></script>
+    <script src="../../js/inscription-affichage.js" defer></script>
+    <script src="../../js/qcm-affichage.js" defer></script>
+    <script src="../../js/resultats-qcm.js" defer></script>
+    <script src="../../js/presence-apprenant.js" defer></script>
   </head>
   <body
-    class="dashboard-page dashboard-page--dark learner-enrollments-page learner-results-page"
+    class="page-espace sidebar-sombre page-inscriptions page-resultats"
+    data-espace="apprenant"
   >
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-    <div data-learner-navigation="navbar">
-      <noscript
-        >Activez JavaScript pour consulter vos résultats.
-        <a href="../../index.html">Accueil</a></noscript
-      >
-    </div>
-    <div data-learner-navigation="toolbar"></div>
-    <div class="dashboard-layout">
-      <div data-learner-navigation="sidebar"></div>
-      <main class="dashboard-main" id="contenu">
-        <header class="dashboard-heading">
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+    <div data-navigation="navbar"></div>
+
+    <div data-navigation="toolbar"></div>
+    <div class="disposition-espace">
+      <div data-navigation="sidebar"></div>
+      <main class="contenu" id="contenu">
+        <header class="entete-page">
           <div>
-            <h1 class="dashboard-title">Mes résultats aux QCM</h1>
-            <p>Consultez l'historique de vos QCM et vos scores obtenus.</p>
+            <h1 class="titre-page">Mes résultats aux QCM</h1>
+            <p>Consultez l’historique de vos QCM et vos scores obtenus.</p>
           </div>
         </header>
+        <p id="message-module" class="message-module" role="status"></p>
         <section
-          class="dashboard-stats learner-enrollment-stats"
+          class="statistiques statistiques-apprenant"
           aria-label="Statistiques de vos QCM"
         >
-          <div class="dashboard-stat">
-            <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+          <div class="statistique">
+            <i class="fa-regular fa-clipboard" aria-hidden="true"></i>
             <div>
-              <strong id="results-count-stat">0</strong
-              ><span>QCM réalisés</span>
+              <strong id="results-completed">—</strong><span>QCM réalisés</span>
             </div>
           </div>
-          <div class="dashboard-stat">
-            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+          <div class="statistique">
+            <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
             <div>
               <strong id="results-average">—</strong
               ><span>Moyenne générale</span>
             </div>
           </div>
-          <div class="dashboard-stat">
+          <div class="statistique">
             <i class="fa-solid fa-trophy" aria-hidden="true"></i>
             <div>
               <strong id="results-best">—</strong><span>Meilleur résultat</span>
@@ -82,55 +87,41 @@
         </section>
         <form
           id="results-filters"
-          class="learner-enrollment-filters"
+          class="filtres qcm-results-filtres"
           role="search"
-          aria-label="Filtrer vos résultats"
         >
-          <div class="training-field">
-            <label class="sr-only" for="results-search"
-              >Titre du QCM ou module</label
-            >
-            <div class="learner-enrollment-search">
-              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
-              ><input
-                type="search"
-                name="q"
-                id="results-search"
-                placeholder="Rechercher un QCM ou un module…"
-                autocomplete="off"
-              />
-            </div>
+          <div class="champ recherche">
+            <label class="sr-only" for="results-search">Recherche</label
+            ><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+            ><input
+              id="results-search"
+              name="recherche"
+              type="search"
+              placeholder="Rechercher un QCM ou un module…"
+            />
           </div>
-          <div class="training-field">
+          <div class="champ">
             <label class="sr-only" for="results-module">Module</label
-            ><select name="moduleId" id="results-module">
+            ><select id="results-module" name="module">
               <option value="">Tous les modules</option>
             </select>
           </div>
-          <button class="button button--outline" type="reset">
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i
-            >Réinitialiser
+          <button class="bouton bouton-contour" type="reset">
+            Réinitialiser
           </button>
         </form>
-        <p class="dashboard-demo" id="results-demo">
-          Historique de démonstration des QCM soumis, conservé pour cet onglet.
-        </p>
-        <p id="results-warning" role="status" hidden></p>
-        <section aria-label="Historique des résultats">
-          <div
-            class="dashboard-table-scroll"
-            role="region"
-            aria-label="Résultats des QCM"
-            tabindex="0"
-          >
-            <table class="dashboard-table learner-results-table">
+        <section aria-label="Résultats">
+          <div class="tableau-defilement" tabindex="0">
+            <table class="tableau liste-table qcm-table">
               <thead>
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">Module</th>
                   <th scope="col">QCM</th>
-                  <th scope="col">Date de soumission</th>
-                  <th scope="col">Score</th>
+                  <th scope="col">Séance</th>
+                  <th scope="col">Formateur</th>
+                  <th scope="col">Date de passage</th>
+                  <th scope="col">Score / Total</th>
                   <th scope="col">Pourcentage</th>
                   <th scope="col">Action</th>
                 </tr>
@@ -138,61 +129,32 @@
               <tbody id="results-rows"></tbody>
             </table>
           </div>
-          <p id="results-empty" class="dashboard-empty" hidden>
-            Vous n'avez encore réalisé aucun QCM.
+          <p id="results-empty" hidden>
+            Aucun résultat ne correspond à votre recherche.
           </p>
-          <div class="trainer-list-pagination-row">
-            <p id="results-count" role="status"></p>
-            <nav aria-label="Pagination des résultats">
-              <ul id="results-pagination" class="trainer-list-pagination"></ul>
-            </nav>
-          </div>
+          <p id="results-count" role="status"></p>
         </section>
       </main>
     </div>
     <dialog
+      class="modal resultat-dialog"
       id="result-dialog"
-      class="learner-enrollment-dialog learner-result-dialog"
       aria-labelledby="result-dialog-title"
     >
-      <header class="learner-enrollment-dialog-header">
+      <header class="entete-modal">
         <h2 id="result-dialog-title">Détails du résultat</h2>
         <button
           type="button"
-          class="dashboard-icon-action"
-          data-close-result
-          aria-label="Fermer les détails"
+          class="bouton-icone"
+          data-fermer
+          aria-label="Fermer"
         >
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          ×
         </button>
       </header>
-      <dl id="result-summary" class="learner-enrollment-summary"></dl>
-      <h3 id="correction-title">Correction du QCM</h3>
-      <div
-        class="dashboard-table-scroll result-correction-scroll"
-        role="region"
-        aria-labelledby="correction-title"
-        tabindex="0"
-      >
-        <table class="dashboard-table result-correction-table">
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Question</th>
-              <th scope="col">Votre réponse</th>
-              <th scope="col">Bonne réponse</th>
-              <th scope="col">Points</th>
-            </tr>
-          </thead>
-          <tbody id="result-correction"></tbody>
-        </table>
-      </div>
-      <p id="result-no-correction" hidden>
-        La correction détaillée n'est pas disponible.
-      </p>
-      <p id="result-total" class="learner-result-total"></p>
-      <footer class="learner-enrollment-dialog-actions">
-        <button type="button" class="button button--primary" data-close-result>
+      <div id="result-correction-contenu"></div>
+      <footer class="actions-modal">
+        <button type="button" class="bouton bouton-principal" data-fermer>
           Fermer
         </button>
       </footer>

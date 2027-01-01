@@ -1,390 +1,80 @@
-# CFP — Frontend
-
-Ouvrir `frontend/index.html` dans un navigateur. Aucun outil de compilation ni installation n’est nécessaire.
-
-Le catalogue est accessible depuis les liens « Formations » et les boutons « Découvrir nos formations » et « Voir toutes les formations », ou directement via `frontend/pages/public/formations.html`.
-
-La fiche Développement Web est accessible depuis le bouton « Voir la formation » de la carte correspondante sur l’accueil et le catalogue, ou directement via `frontend/pages/public/detail-formation.html`.
-
-Les pages de connexion et d’inscription sont disponibles dans `frontend/pages/public/login.html` et `frontend/pages/public/register.html`, et sont reliées entre elles. Le lien de récupération du mot de passe et les liens juridiques restent inactifs, car leurs pages n’existent pas encore.
-
-Le tableau de bord apprenant se consulte directement dans `frontend/pages/apprenant/dashboard.html`. Il présente des données de démonstration et n’est pas relié à une authentification fictive.
-
-Le tableau de bord administrateur se consulte dans `frontend/pages/admin/dashboard.html`, avec les mêmes composants communs et une sidebar bleu nuit. Son accès direct sert uniquement à examiner la maquette, sans authentification simulée.
-
-Le tableau de bord formateur se consulte dans `frontend/pages/formateur/dashboard.html`, avec ses formations et ses prochaines séances, également en démonstration sans authentification simulée.
-
-L’éditeur « Ajouter un module » est accessible depuis sa sidebar ou directement dans `frontend/pages/formateur/ajouter-module.html`.
-
-La page « Programmer une séance » est accessible sous « Mes séances » dans les menus Formateur, ou directement dans `frontend/pages/formateur/programmer-seance.html`.
-
-La page « Mes modules » est disponible dans `frontend/pages/formateur/modules.html` et reliée aux menus de l’espace Formateur. Son bouton Ajouter ouvre l’éditeur existant.
-
-La page « Mes séances » est disponible dans `frontend/pages/formateur/seances.html`. Toutes les pages Formateur chargent désormais la même navigation depuis `frontend/js/formateur-navigation.js`.
-
-La page « Liste des inscrits » est disponible dans `frontend/pages/formateur/inscrits.html`, depuis la sidebar commune à toutes les pages Formateur.
-
-La page « Création des QCM » est accessible depuis cette même sidebar dans `frontend/pages/formateur/creation-qcm.html`.
-
-## Structure
-
-- `frontend/index.html` : page d’accueil en français, HTML sémantique.
-- `frontend/pages/public/formations.html` : catalogue statique, recherche, filtres, tri et pagination.
-- `frontend/pages/public/detail-formation.html` : fiche Développement Web, objectifs, programme, séances, formateur et tarif.
-- `frontend/pages/public/login.html` : formulaire de connexion commun aux trois rôles, sans sélection de compte.
-- `frontend/pages/public/register.html` : inscription publique Apprenant ou Formateur, validation locale uniquement.
-- `frontend/pages/apprenant/dashboard.html` : tableau de bord apprenant, navbar avec menu de compte et sidebar.
-- `frontend/pages/admin/dashboard.html` : dashboard Administrateur existant, statistiques et demandes de validation des formateurs et modules.
-- `frontend/pages/formateur/dashboard.html` : tableau de bord formateur, formations personnelles et prochaines séances.
-- `frontend/pages/formateur/ajouter-module.html` : formulaire local dynamique de module, chapitres et éléments.
-- `frontend/pages/formateur/programmer-seance.html` : programmation locale d’une séance à partir du contenu d’un module validé de démonstration.
-- `frontend/pages/formateur/modules.html` : liste des modules, recherche, filtres combinés, pagination et confirmation de suppression sans mutation.
-- `frontend/pages/formateur/seances.html` : liste des séances, filtres combinés et pagination, sans modification réelle des données.
-- `frontend/pages/formateur/inscrits.html` : consultation des inscriptions, recherche, filtres module/séance et pagination.
-- `frontend/css/inscrits.css` : dimensions des colonnes ; les autres styles réutilisent les composants de liste partagés.
-- `frontend/js/inscrits.js` : exemples référencés, filtres dépendants, pagination et états vides.
-- `frontend/pages/formateur/resultats-qcm.html` : consultation des résultats et des réponses corrigées.
-- `frontend/css/resultats-qcm.css` : colonnes, filtres et fenêtre de correction responsive.
-- `frontend/js/resultats-qcm.js` : références d’exemple, filtres dépendants, pagination et détails en lecture seule.
-- `frontend/pages/formateur/creation-qcm.html` : formulaire et modèles de questions et propositions, navigation commune.
-- `frontend/css/creation-qcm.css` : disposition du QCM, champs rectangulaires et adaptations mobiles ; champs et sections communs depuis `formateur-forms.css`.
-- `frontend/js/creation-qcm.js` : contexte pédagogique d’exemple, questions et réponses dynamiques, validation, points et collecte locale.
-- `frontend/css/variables.css` : identité graphique partagée (couleurs, typographie, espacements, arrondis, ombres).
-- `frontend/css/base.css` : styles généraux et accessibilité.
-- `frontend/css/components.css` : boutons, badges, cartes de formation, navigation, titres et pied de page réutilisables.
-- `frontend/css/home.css` : mise en page de l’accueil et adaptations responsives.
-- `frontend/css/formations.css` : bandeau, formulaires et grille responsive du catalogue (trois colonnes sur desktop, deux sur tablette, une sur mobile).
-- `frontend/css/detail-formation.css` : présentation de la fiche, tableaux défilants et dispositions responsives des séances, du formateur et du tarif.
-- `frontend/css/login.css` : formulaire compact centré sur fond blanc, sans cadre, ombre ou dégradé.
-- `frontend/css/register.css` : styles de l’inscription ; champs et boutons de visibilité réutilisés depuis `login.css`.
-- `frontend/css/dashboard.css` : structure des espaces, sidebar, menu de compte, indicateurs, tableaux et navigation responsive réutilisables.
-- `frontend/css/apprenant-dashboard.css` : indicateurs et contenu du tableau de bord apprenant.
-- `frontend/js/apprenant-navigation.js` : navbar et sidebar Apprenant communes, liens actifs automatiques.
-- `frontend/pages/apprenant/inscriptions.html` : Mes inscriptions, trois indicateurs, filtres, tableau et détails du programme sélectionné.
-- `frontend/css/apprenant-inscriptions.css` : indicateurs simples, tableau, filtres et modale responsive partagés entre les deux vues.
-- `frontend/pages/apprenant/prochaines-seances.html` : séances futures issues des mêmes inscriptions, tri chronologique et deux indicateurs.
-- `frontend/css/apprenant-prochaines-seances.css` : ajustements propres à la vue À venir, sans copie des styles communs.
-- `frontend/js/apprenant-inscriptions-data.js` : contexte et inscriptions de démonstration, séances, modules, chapitres et éléments référencés.
-- `frontend/js/apprenant-inscriptions.js` : isolation de l’apprenant, états horaires calculés, pagination, programme partiel et accès aux QCM autorisés.
-- `frontend/pages/apprenant/passer-qcm.html` : passage d’un QCM depuis les détails d’une inscription accessible.
-- `frontend/css/apprenant-qcm.css` : question, choix radio, progression, navigation et résultat responsive.
-- `frontend/js/apprenant-qcm-data.js` : questions et correction fictive de démonstration, séparées de la logique.
-- `frontend/js/apprenant-qcm.js` : réponses temporaires, navigation, confirmation, calcul pondéré local et adaptateur de soumission serveur.
-- `frontend/css/admin-dashboard.css` : indicateurs bordés, tableaux compacts, navigation Administrateur et adaptations mobiles, sans modifier les autres espaces.
-- `frontend/js/admin-navigation.js` : navbar et sidebar Administrateur communes, routes futures et lien actif automatique.
-- `frontend/js/admin-dashboard.js` : exemples, agrégats, aperçus en attente et adaptateur de présentation.
-- `frontend/pages/admin/formateurs.html` : recherche, filtres, liste paginée et détails des formateurs.
-- `frontend/css/admin-formateurs.css` : filtres, photos, associations et fenêtre de détails responsive.
-- `frontend/js/admin-formateurs-data.js` : cinq formateurs et catalogue de domaines de démonstration.
-- `frontend/js/admin-formateurs.js` : affichage, filtrage, pagination, modal et décisions locales de démonstration.
-- `frontend/pages/admin/validation-modules.html` : liste filtrable et panneau de consultation pédagogique des modules.
-- `frontend/css/admin-validation-modules.css` : tableau et panneau latéral responsive, accordéons et motif du refus.
-- `frontend/js/admin-modules-data.js` : exemples séparés des modules, chapitres, éléments et formateurs.
-- `frontend/js/admin-validation-modules.js` : filtres, pagination, durées, panneau et décisions de démonstration.
-- `frontend/pages/admin/domaines.html` : catalogue et fenêtres centrées de consultation, ajout/modification et confirmation de suppression.
-- `frontend/css/admin-domaines.css` : tableau, champs répétables et fenêtres responsive sans ombre ni arrondis.
-- `frontend/js/admin-domaines-data.js` : catalogue et dépendances fictives séparés.
-- `frontend/js/admin-domaines.js` : recherche, pagination, validation et opérations locales de démonstration.
-- `frontend/pages/admin/apprenants.html` : consultation des apprenants, filtre Domaine et modale de leurs inscriptions.
-- `frontend/css/admin-apprenants.css` : disposition propre aux apprenants, tableau et modale responsive.
-- `frontend/js/admin-apprenants-data.js` : profils, inscriptions, séances, modules, formateurs et domaines d’exemple séparés.
-- `frontend/js/admin-apprenants.js` : recherche, filtre relationnel, compteurs calculés, pagination et consultation en lecture seule.
-- `frontend/css/formateur-dashboard.css` : disposition 55/45 des formations et séances, tableau et adaptations mobiles du formateur.
-- `frontend/css/ajouter-module.css` : formulaire de module, chapitres repliables, tableaux et récapitulatif des durées.
-- `frontend/css/formateur-forms.css` : champs, sections numérotées et messages communs à l’ajout de module et à la programmation de séance.
-- `frontend/css/programmer-seance.css` : tableau de sélection pédagogique, champs rectangulaires et disposition responsive de la séance.
-- `frontend/css/modules.css` : colonnes propres au tableau Mes modules ; composants de liste mutualisés dans `formateur-lists.css`.
-- `frontend/css/formateur-lists.css` : filtres, boutons, actions, pagination et états des listes Mes modules, Mes séances et Liste des inscrits.
-- `frontend/css/seance-details.css` : détails de séance et tableaux des présences intégrés, sans page supplémentaire.
-- `frontend/js/seance-details.js` : ouverture des détails, données de vérification reçues, compte à rebours, historique et interface de lancement backend.
-- `frontend/css/seances.css` : colonnes et contenu propres au tableau des séances.
-- `frontend/js/login.js` : affichage et masquage des mots de passe, partagés par la connexion et l’inscription.
-- `frontend/js/register.js` : choix du profil, champs multiples du formateur et validation locale du formulaire.
-- `frontend/js/dashboard.js` : affichage et masquage de la sidebar sur mobile, fermeture avec Échap et adaptation aux changements de largeur.
-- `frontend/js/formateur-navigation.js` : source HTML unique de la navbar, du bouton de menu mobile et de la sidebar de toutes les pages Formateur, avec lien actif automatique.
-- `frontend/js/ajouter-module.js` : édition locale des chapitres et éléments, numérotation, sous-domaines dépendants, validation et calcul des durées.
-- `frontend/js/programmer-seance.js` : filtres des modules, sélection des contenus, durées, validation et collecte des références de séance, sans envoi.
-- `frontend/js/modules.js` : exemples imbriqués de modules, durées calculées, recherche, filtres, pagination et confirmation avant suppression inactive.
-- `frontend/js/seances.js` : séances d’exemple, recherche, domaines et modules dépendants, pagination, autorisations d’actions et confirmation sans suppression.
-- `frontend/assets/` : photos, icônes et polices d’icônes locales.
+# Centre de Formation Professionnelle — Frontend
 
-HTML5 et CSS3, avec Flexbox et Grid. Les pages de connexion et d’inscription utilisent du JavaScript natif pour leurs interactions locales. Le menu mobile utilise les éléments natifs `details` et `summary`. Google Fonts fournit Roboto ; Arial sert de police de secours hors connexion. Font Awesome est stocké localement.
+Interfaces HTML5, CSS3 et JavaScript natif du projet CFP, avec un backend Express/MongoDB. La gestion des domaines, l’inscription et la validation des formateurs, la gestion/validation des modules, la programmation des séances, le catalogue public et les inscriptions des apprenants sont connectés. Voir [l’étape 2](backend/ETAPE-2.md), [l’étape 3](backend/ETAPE-3.md), [l’étape 4](backend/ETAPE-4.md), [l’étape 5](backend/ETAPE-5.md), [l’étape 6](backend/ETAPE-6.md), [l’étape 7](backend/ETAPE-7.md) et [l’étape 8](backend/ETAPE-8.md) et [l’étape 9](backend/ETAPE-9.md) et [l’étape 10](backend/ETAPE-10.md) et [l’étape 11](backend/ETAPE-11.md) et [l’étape 12](backend/ETAPE-12.md) et [l’étape 13](backend/ETAPE-13.md) pour les routes, les tests et les requêtes Postman.
 
-Les contenus, chiffres, prix, noms de formateurs, taux de satisfaction et certifications sont des exemples de maquette. Le catalogue affiche six cartes et un total fictif de 24 formations. La recherche, le filtrage, le tri et la pagination ne traitent aucune donnée. Les champs natifs restent modifiables ; le bouton « Réinitialiser » rétablit les valeurs initiales des filtres. Les inscriptions, connexions, autres fiches de formation et liens vers les futures pages restent inactifs. Aucun backend n’est inclus.
+## Ouvrir le projet
 
-Le formulaire de connexion utilise `name="email"`, `name="password"`, les types natifs et les attributs `required` et `autocomplete`. Son bouton d’envoi reste désactivé jusqu’à l’intégration du backend ; aucune authentification, transmission ou conservation d’identifiants n’est simulée. La sélection du rôle et la redirection seront prises en charge par le backend.
+Démarrer le backend avec `cd backend`, puis `npm start`, et ouvrir **http://localhost:3001/index.html**. Express sert les fichiers frontend et protège aussi les fichiers HTML des espaces privés. Ne plus ouvrir les pages en `file://`, car les cookies d'authentification nécessitent une origine HTTP.
 
-L’inscription vérifie les champs requis, l’adresse e-mail, la correspondance des mots de passe et l’acceptation des conditions. L’envoi est bloqué, même lorsque les champs sont valides ; aucun compte n’est créé, aucune information n’est transmise ni enregistrée dans le navigateur. Sans JavaScript, le bouton d’envoi reste désactivé.
+Live Server sur `http://localhost:5500` ou `http://127.0.0.1:5500` peut également être utilisé : le helper Fetch conserve le même hôte et contacte le backend sur 3001. Les autres origines doivent être explicitement configurées dans `FRONTEND_ORIGINES`.
 
-Aucun modèle backend n’étant présent, les noms de champs proposés sont `role` (`apprenant` ou `formateur`), `fullName`, `email`, `password`, `confirmPassword` et `acceptTerms`. Les champs formateur utilisent `domains[index][domain]`, `domains[index][subdomains][]`, `qualifications[]` et `experiences[]`. Ils sont masqués et désactivés pour le profil Apprenant. Les sous-domaines sont des exemples issus du catalogue. Le nom des champs et leur sérialisation seront à aligner sur les modèles REST définitifs ; la confirmation du mot de passe sert à la validation locale. Aucun champ de statut ou de permissions n’est exposé et aucun administrateur ne peut s’inscrire publiquement. Le backend devra attribuer `en_attente` aux inscriptions de formateurs et vérifier toutes les données et autorisations côté serveur.
+## Organisation
 
-La fiche utilise des identifiants explicites pour les informations de formation, les objectifs, les modules, les séances, le formateur et le prix. Les six modules totalisent 40 heures. Les tableaux restent accessibles au clavier et défilent horizontalement quand la largeur disponible est insuffisante. Le nom et le parcours du formateur sont fictifs ; sa photo sert uniquement d’illustration.
+```text
+frontend/
+  index.html          Accueil public
+  pages/
+    public/           Catalogue, détail d’une formation, connexion, inscription
+    admin/            Interfaces Administrateur
+    formateur/        Interfaces Formateur
+    apprenant/        Interfaces Apprenant
+  css/
+    variables.css     Couleurs, police et espacements
+    base.css          Règles générales et accessibilité
+    components.css    Navbar publique, boutons, cartes, footer
+    dashboard.css     Structure commune des trois espaces et tableaux
+    ...               Adaptations propres aux pages, conservées dans ce dossier
+  js/
+    navigation.js     Navbar et sidebar communes, lien actif, menu mobile
+    interfaces.js     Modales, affichage, mots de passe, onglets, étoiles
+    formulaires.js    Ajout/retrait visuel de champs et numérotation de leurs noms
+    domaines.js       Gestion réelle des domaines avec Fetch
+    api.js            Requêtes partagées des interfaces Formateur
+    inscription-formateur.js  Inscription Formateur et spécialités
+    admin-formateurs.js       Consultation, filtres et validation administrative
+  assets/             Images, icônes et polices locales
+```
 
-## Espace apprenant
+## Ce qui fonctionne dans cette version
 
-Les exemples du tableau de bord sont indiqués par la mention « Données de démonstration » : Amine Moutaki, deux inscriptions et une séance à venir le 30 décembre 2026. Les indicateurs reflètent ces exemples. Le dépôt ne contient pas d’énoncé métier complet ni de modèles confirmant les notifications, la gestion personnelle des certificats ou le suivi de présence ; ces fonctionnalités et le compteur de séances suivies ne sont donc pas ajoutés.
+- Navigation entre les pages existantes et menu mobile.
+- Ouverture et fermeture des détails statiques dans les modales ; fermeture par X, bouton, Échap ou clic extérieur.
+- Programmation, consultation, modification et suppression réelles des séances du formateur ; demandes ponctuelles de confirmation de présence à distance pendant les séances en cours.
+- Affichage/masquage du mot de passe et des champs Formateur de l’inscription.
+- Ajout/retrait de chapitres, éléments, questions, réponses et champs multiples de formulaire.
+- QCM réels : création par le formateur, passage par l’apprenant inscrit, correction pondérée côté serveur et consultation privée des résultats.
+- Évaluations privées réelles : étoiles, commentaire facultatif, participation présentielle confirmée par le formateur et moyenne MongoDB.
+- Inscription réelle des formateurs, réception d’une photo et attente de validation.
+- Recherche et validation/refus des formateurs depuis l’espace Administrateur.
+- Création, consultation, modification et suppression des modules du formateur, avec chapitres et éléments imbriqués.
+- Durées calculées automatiquement à partir des éléments, sans enregistrer les totaux en base.
+- Validation ou refus motivé des modules par l’administrateur ; consultation du motif par le formateur et nouvelle validation après correction.
 
-Le contenu historique Mes formations et Prochaine séance reste présent sur le dashboard ; sa navigation a été remplacée par les entrées communes demandées pour l’espace Apprenant. La formation Web mène à sa fiche publique existante. Les pages de profil, de détail Python et de détail des séances ne sont pas créées : leurs commandes restent inactives. « Déconnexion » conduit uniquement à la page de connexion ; aucune session n’est créée ou supprimée. Aucun appel API ni stockage d’informations personnelles n’est ajouté, et les pages publiques existantes restent inchangées.
+Les domaines, formateurs, modules, séances, formations publiques, comptes apprenants et inscriptions utilisent les données MongoDB et les routes réelles du serveur. Les QCM sont connectés à l’étape 10 et les évaluations privées par étoiles à l’étape 11. La participation présentielle est confirmée explicitement par le formateur. Les demandes ponctuelles à distance sont réalisées à l’étape 12 ; les trois tableaux de bord sont connectés aux données réelles à l’étape 13.
 
-Les identifiants `learner-full-name`, `learner-first-name`, `enrolled-course-count`, `upcoming-session-count`, `learner-course-list` et `next-session-*` préparent le remplacement des exemples par les données de l’API. Pour une liste vide, le futur chargement des données devra masquer `learner-course-list`, afficher `learner-courses-empty` et mettre le compteur à zéro. L’état `next-session-empty` est également prévu. La sidebar et le menu de compte partagent les classes de `dashboard.css` pour les futures pages ; aucune de ces pages supplémentaires n’est créée maintenant.
+Il n’y a plus de simulation CRUD, d’authentification ou de stockage local/session ; la correction des QCM est réelle et effectuée côté serveur. Les interfaces de gestion, les QCM, les évaluations, les vérifications de présence et les trois tableaux de bord utilisent Fetch et les données réelles du serveur.
 
-Sur mobile, la sidebar peut être affichée ou masquée avec le bouton « Menu de l’espace apprenant ». La navbar et la sidebar sont désormais extraites dans apprenant-navigation.js, partagé par le dashboard et Mes inscriptions. Les liens Mes formations et Mon profil sont supprimés de la navigation. Sans JavaScript, un message et un lien vers l’accueil remplacent les composants.
+## Lire et modifier le code
 
-## Mes inscriptions — Apprenant
+Les noms des composants partagés sont courts : `navbar`, `sidebar`, `contenu`, `titre-page`, `champ`, `tableau`, `bouton`, `filtres`, `recherche`, `pagination`, `modal`, `statut`. Les adaptations d’une page gardent un préfixe pour éviter de modifier les autres pages. Les classes sont en minuscules avec des tirets.
 
-La page `frontend/pages/apprenant/inscriptions.html` réutilise la navbar extraite du dashboard, sans dupliquer son HTML. Les pages Apprenant réservent les emplacements data-learner-navigation navbar/toolbar/sidebar, puis chargent apprenant-navigation.js avant dashboard.js et leur éventuel script propre. La sidebar bleu nuit contient uniquement Tableau de bord, Mes inscriptions, Mes prochaines séances, Mes résultats aux QCM, Mes évaluations, Historique des séances et Déconnexion. Mes prochaines séances, Mes résultats aux QCM et Mes évaluations ouvrent leurs pages ; Historique des séances ouvre sa maquette statique. Le lien actif est automatique selon la page. Le contenu du dashboard existant est conservé.
+Les pages de chaque espace utilisent `data-espace` et trois emplacements `data-navigation`. `navigation.js` y place le même HTML de navigation. Les tableaux de liens de ce fichier décrivent uniquement des destinations HTML ; ils ne simulent pas des comptes ou permissions.
 
-Les données de démonstration sont isolées dans apprenant-inscriptions-data.js et reprennent le contexte Amine Moutaki déjà présent sur le dashboard. Il s’agit d’un contexte de maquette, sans authentification simulée. La page filtre les inscriptions sur learnerId et ne permet pas d’ouvrir le détail d’une inscription d’un autre apprenant. Les références à des séances manquantes sont exclues ; les doublons d’une même séance ne sont pas comptés deux fois. Les trois indicateurs portent sur toutes les inscriptions résolues de cet apprenant, indépendamment des filtres. Ils affichent nombre de séances inscrites, séances à venir et séances terminées, sans autre carte ou volume horaire ajouté.
+Un bouton `data-modal="id-modal"` ouvre un élément `<dialog>`. Lorsque plusieurs lignes ont des détails différents, `data-contenu="id-exemple"` désigne un `<template>` contenant le détail HTML de cette ligne. `interfaces.js` copie ce contenu et ouvre la fenêtre ; il ne recherche pas d’objet dans un jeu de données.
 
-L’état de chaque séance est calculé, sans champ de statut stocké : À venir avant le début, En cours à partir du début et jusqu’à la fin exclue, Terminée à partir de la fin. La fin correspond au début plus durationMinutes, y compris si la séance passe minuit. Le fuseau timeZone fourni par le contexte permet de convertir date/startTime en instant, indépendamment du fuseau du navigateur. Les fenêtres horaires calculées sont mises en cache puis invalidées au chargement des données ; aucun résultat d’état n’est enregistré. Une date, heure ou durée invalide affiche Non disponible. Les heures locales inexistantes à un changement d’heure ne sont pas devinées ; les instants ambigus devront être désambiguïsés par les données réelles du serveur. serverNow peut corriger le décalage d’horloge client.
+Les boutons `data-ajouter`, `data-modele` et `data-cible` servent à cloner des champs `<template>`. `data-retirer` retire uniquement un groupe de champs du formulaire courant. Cela ne supprime jamais une donnée enregistrée. Les identifiants clonés restent uniques et les attributs `name` sont renumérotés pour préparer l’envoi futur des formulaires.
 
-Un rafraîchissement vérifie les frontières horaires chaque seconde et au retour de l’onglet, sans appel réseau ni changement des données. Les indicateurs, la liste filtrée et le détail ouvert sont actualisés uniquement lorsque les états changent. Les exemples à venir sont datés des 5, 8 et 12 janvier 2027, complétés par deux séances passées des 25 et 27 décembre 2026 pour les évaluations : leur état dépend réellement de l’horloge, sans forcer artificiellement un état En cours.
+Hors des interfaces Domaines, Formateurs, Modules, Séances, Connexion, Inscription, QCM, Évaluations et Présences, les boutons d’envoi restent désactivés. Aucune authentification n’est simulée et aucun mot de passe n’est stocké dans le navigateur. Le backend hache les mots de passe des comptes avant leur enregistrement et ne les retourne jamais dans les réponses.
 
-La recherche par module ou nom de formateur ignore casse et accents. Les filtres de participation (presentiel/distance) et d’état se combinent. Réinitialiser vide les filtres et revient à la première page. La pagination affiche cinq inscriptions par page, avec compteur et flèches aux limites. La liste vide et la recherche sans correspondance ont des messages distincts. Le tarif et la durée de créneau proviennent des données de séance ; cette page n’intègre ni paiement, annulation ni modification d’inscription. Le mode appartient à l’inscription, sans déduction depuis un éventuel mode hybride de séance.
+## À connecter au backend
 
-L’œil ouvre une modale centrée et fermée par défaut : module, formateur, domaine, sous-domaine, date/heure, durée de séance, participation, tarif et état calculé. Fermer, X et Échap restaurent le focus à la ligne consultée ou à la recherche si elle n’est plus visible. Les seuls chapitres et éléments affichés dans Programme de la séance proviennent de chapterIds/elementIds sélectionnés par le formateur. La présence d’un chapitre ne déclenche jamais l’affichage de tous ses éléments. Chaque durée de chapitre est la somme des seuls éléments sélectionnés, distincte de la durée du créneau de séance. Sans sélection, un message remplace le programme ; aucun repli vers l’intégralité du module n’est effectué. Aucun contenu détaillé, lecteur ou téléchargement n’est ajouté.
+La gestion des domaines, l’inscription et la validation des formateurs ainsi que la gestion des modules et contenus pédagogiques sont réalisées. L’authentification et les autorisations sont réalisées à l’étape 9. Les prochaines étapes traiteront les données des autres objectifs, la pagination et les statistiques. Les QCM sont réalisés à l’étape 10, les évaluations privées par étoiles à l’étape 11 et les vérifications ponctuelles de présence à distance à l’étape 12.
 
-`setLearnerEnrollmentsData(records, { learnerId, fullName, sessions, modules, trainers, qcms, timeZone, serverNow })` est l’adaptateur pour une future réponse Fetch autorisée. Les inscriptions utilisent id, learnerId, sessionId, participationMode. Les séances utilisent id, title, moduleId, trainerId, date, startTime, durationMinutes, price, chapterIds[], elementIds[]. Les modules fournissent name, domain/subdomain (name), chapters[] (id/title/elements[]) et chaque élément id/title/durationMinutes. Le contrat est une structure de présentation provisoire issue des pages de programmation existantes, à mapper aux véritables modèles Mongoose. Aucun schéma, route Express, URL Fetch ou backend n’est inventé ou modifié. Le serveur devra authentifier l’apprenant, limiter ses données et fournir un contexte temporel cohérent. Les catalogues et inscriptions de maquette ne sont pas une base persistante partagée entre les espaces.
+Les attributs des pages non connectées seront alignés lors des prochaines étapes. Domaine utilise `nom` et `sousDomaines`. L’inscription Formateur utilise `nom`, `prenom`, `email`, `telephone`, `motDePasse`, `photo`, `qualifications`, `experiences` et `domaines`, correspondant au modèle Formateur. Le statut initial est imposé côté serveur.
 
-Les trois pages Apprenant partagent la même navigation responsive ; les listes et leur modale commune sont adaptées aux mobiles, et le tableau défile horizontalement au clavier. Aucune donnée n’est conservée dans localStorage ou sessionStorage. Les espaces Administrateur et Formateur ne sont pas modifiés par cette intégration.
+Les routes `/auth`, `/domaines`, `/formateurs`, `/modules`, `/seances`, `/formations`, `/apprenants` et `/inscriptions` sont disponibles. Depuis l’étape 9, les routes privées vérifient le cookie, le rôle et le propriétaire. Les autres objectifs seront connectés progressivement.
 
-## Mes prochaines séances — Apprenant
-
-La page `frontend/pages/apprenant/prochaines-seances.html` est une deuxième vue des mêmes inscriptions. Elle charge exactement apprenant-inscriptions-data.js et apprenant-inscriptions.js comme Mes inscriptions, avec data-learner-enrollment-view="upcoming" sur le body. Aucun nouveau jeu d’exemples, collection, stockage ou chargement séparé n’est ajouté. La navigation commune active Mes prochaines séances sur la nouvelle page et conserve les liens des trois pages Apprenant réalisées.
-
-Le script partagé conserve dans Mes inscriptions toutes les inscriptions résolues de l’apprenant. Dans la vue À venir, il sélectionne uniquement celles dont l’instant de début est strictement supérieur à l’heure courante et les trie par début croissant, indépendamment de l’ordre de la source. Les séances déjà commencées ou terminées ne sont pas affichées. Le calcul de fuseau, le contrôle de propriété, la déduplication des séances et le cache des horaires sont communs aux deux vues. Une durée ou date invalide n’est pas présentée comme une séance future valable.
-
-Les deux indicateurs affichent le nombre total de séances futures de l’apprenant et la date/heure de la plus proche, sans dépendre de la recherche active. Recherche par module ou formateur, choix du module et mode de participation se combinent dynamiquement. Réinitialiser vide ces filtres et revient à la première page. Les choix de modules proviennent des séances encore futures ; ils sont actualisés aux frontières horaires et une sélection devenue incompatible est remise à Tous les modules. La pagination, les compteurs et le message sans correspondance utilisent les résultats filtrés. Sans aucune séance future, le message exact est « Vous n’avez aucune séance à venir. », avec un compteur zéro et aucune date fictive.
-
-Le tableau comporte uniquement les sept colonnes demandées : Module, Formateur, Date, Horaire, Durée, Mode de participation et Action. L’heure de fin est calculée depuis le début plus durationMinutes et formatée dans le fuseau du contexte. Si la séance finit le lendemain, la date de fin est indiquée dans l’horaire. Aucun tarif ni état supplémentaire n’est ajouté au tableau de cette vue ; le tarif reste consultable dans le détail.
-
-La modale est maintenant définie une seule fois dans le script commun. Les deux pages réservent seulement un emplacement data-learner-session-dialog ; ni son HTML ni sa logique de programme ne sont dupliqués. Son titre est Détails de l’inscription dans Mes inscriptions et Détails de la séance dans la nouvelle vue. Cette dernière affiche module, formateur, domaine, sous-domaine, date, horaire de début/fin, durée, mode et tarif. Programme de la séance conserve le même filtrage strict de chapterIds/elementIds et les mêmes durées des éléments sélectionnés. Le panneau reste une fenêtre centrée, fermée par défaut, sans lecteur ni contenu intégral du module.
-
-Lorsqu’une séance atteint son début, le rafraîchissement commun la retire de la liste future, met à jour les indicateurs et les choix de modules. Si son détail est encore ouvert sur cette vue, la modale se ferme et le focus revient à la liste ou à la recherche. Mes inscriptions continue, elle, à montrer cette même séance avec son état En cours, puis Terminée. Les exemples existants restent datés des 5, 8 et 12 janvier 2027 et ne sont pas déplacés artificiellement dans le futur.
-
-Les adaptations CSS de la nouvelle page se limitent à ses deux indicateurs et aux colonnes du tableau. Les filtres, la modale, la navigation responsive et la pagination utilisent les composants existants. Le point d’entrée Fetch futur reste `setLearnerEnrollmentsData(records, options)`, inchangé : une même réponse autorisée peut alimenter l’une ou l’autre vue. Aucun backend, modèle, route, API fictive, paiement, visioconférence ou annulation n’est ajouté.
-
-## Passer un QCM — Apprenant
-
-La page passer-qcm.html réutilise la navigation Apprenant sans ajouter de lien Passer un QCM dans la sidebar. Le passage est rattaché visuellement à la rubrique Mes résultats aux QCM, dont la page de liste est accessible depuis la navigation commune. L’accès se fait par le bouton Passer le QCM des détails de la séance Web. Le même bouton est disponible depuis Mes inscriptions et Mes prochaines séances lorsque cette inscription est visible et que le QCM est autorisé. Les autres séances n’affichent pas ce bouton.
-
-Le fichier commun apprenant-inscriptions-data.js contient désormais seulement un index de QCM accessibles (id, sessionId, moduleId, title, accessible), séparé des questions. setLearnerEnrollmentsData accepte cet index dans options.qcms ; un changement de contexte apprenant l’efface si aucun nouvel index n’est fourni. L’affichage du lien vérifie la concordance séance/module et accessible: true. Le passage reçoit qcm et inscription en paramètres d’URL, puis vérifie également l’appartenance de l’inscription au contexte apprenant. Sans contexte valide, le questionnaire est masqué et un retour à Mes inscriptions est proposé. Ces vérifications de maquette ne remplacent pas l’autorisation serveur.
-
-Le fil d’Ariane revient à inscriptions.html?inscription=… ; la modale commune se rouvre directement sur cette inscription, sans nouvelle page de détails. L’index d’accès ne contient aucune correction. Les questions et corrections fictives sont chargées uniquement par la page de passage via apprenant-qcm-data.js. Elles reprennent prompt, answers[] et points du formulaire Création des QCM, avec des identifiants de question pour la présentation. Le jeu comporte cinq questions et douze points de poids différents (2, 1, 3, 4, 2). Aucun chronomètre, délai, niveau, classement, certificat ou plafond de tentatives n’est ajouté.
-
-Une seule question est visible à la fois, avec sa valeur en points et des radios indépendants par question. Les réponses restent dans une Map de cette tentative pendant Précédent/Suivant et les accès directs par numéros. Le choix sélectionné est légèrement surligné. La progression correspond au nombre de questions répondues, sans indiquer si la réponse est correcte. Le vert de la navigation signifie Répondue, le bleu Question actuelle et le gris Non répondue. Les limites désactivent Précédent et Suivant. Aucune bonne réponse n’est rendue dans le DOM pendant le passage.
-
-Terminer le QCM ouvre une confirmation centrée indiquant les questions répondues et non répondues. Continuer le QCM et Échap conservent toutes les réponses. Confirmer calcule en mode démonstration les bonnes, mauvaises et non-réponses, puis additionne uniquement les points des bonnes réponses. Le pourcentage est score / total des points × 100, sans seuil de réussite inventé. Par exemple, trois bonnes réponses, une mauvaise et une non-réponse peuvent donner 7/12, soit 58,33 %. Après confirmation, les réponses, la navigation et le chargement d’un autre questionnaire sont verrouillés pour cette tentative ; le rechargement réinitialise la démonstration sans constituer une règle de nombre maximal de tentatives.
-
-Le résultat affiche titre, bonnes/mauvaises/non-réponses, score et pourcentage. Après confirmation, la correction de démonstration est conservée dans sessionStorage pour cet onglet via le dépôt partagé apprenant-qcm-results-store.js. Le bouton Voir mes résultats mène à resultats-qcm.html. Aucun résultat n’est enregistré en base.
-
-`setLearnerQcmData(source, options)` accepte le QCM public et le contexte autorisé (learnerId, enrollment, session, module, access). Les questions normalisées conservent uniquement id, prompt, answers[] et points ; correctAnswerIndex et toute métadonnée privée sont écartés. demo: true et demoCorrection activent explicitement la correction fictive. Cette correction est volontairement présente dans le JavaScript de maquette conformément au brief ; elle ne constitue pas une protection contre l’inspection du code et ne doit jamais être chargée en production.
-
-En intégration réelle, retirer les exemples et le dictionnaire de correction du chargement HTML. Le serveur ne doit jamais envoyer les bonnes réponses avant la soumission. Fournir le QCM public autorisé à l’adaptateur sans demo: true, et injecter une vraie fonction submitAttempt(payload) utilisant les routes existantes lorsqu’elles seront connues. Sans ce transport, la soumission reste désactivée. collectLearnerQcmAttemptData récupère qcmId, enrollmentId, sessionId et answers[] (questionId, questionIndex, selectedAnswerIndex ou null), sans score ou correction proposés par le client. Ces noms sont un adaptateur provisoire à mapper au contrat Mongoose/REST réel, absent du dépôt.
-
-La fonction de transport doit retourner un résultat corrigé côté serveur : correctCount, incorrectCount, unansweredCount, score et totalPoints. Le frontend en vérifie la cohérence de présentation et affiche ces valeurs ; il ne corrige jamais localement en mode réel. Les doubles clics sont bloqués pendant la soumission. En cas d’échec, les réponses sont conservées et l’interface ne prétend pas avoir enregistré de résultat. Authentification, autorisations, correction, contrôle d’idempotence et persistance restent à implémenter côté serveur. Aucune URL d’API, route, modèle ou faux appel réseau n’est ajouté. Le stockage temporaire décrit ci-dessous est réservé aux résultats de démonstration.
-
-La confirmation conserve le focus clavier, donne initialement le focus à Continuer le QCM et le rend au bouton Terminer après fermeture. Les questions, le panneau droit et le résultat s’adaptent aux petits écrans. Le contenu de la sidebar reste identique aux autres pages Apprenant.
-
-## Espace administrateur
-
-Le dashboard existant `frontend/pages/admin/dashboard.html` est adapté à la nouvelle référence, sans créer un autre dashboard ni modifier les espaces Formateur et Apprenant. Les indicateurs affichent les exemples du brief : 5 formateurs à valider, 8 modules à valider, 124 inscriptions et 6 domaines. Les deux tableaux présentent trois exemples de demandes chacun. Les totaux sont des agrégats indépendants des aperçus, et non des nombres calculés depuis ces trois lignes.
-
-Les tableaux affichent uniquement les enregistrements au statut `en_attente`, déjà utilisé dans les exemples du projet. Ils trient les demandes par date décroissante et affichent au plus trois lignes. Les colonnes sont numéro, nom, spécialité ou formateur, date et action Consulter. Aucune validation ni aucun refus ne se fait depuis ce dashboard. Les boutons Consulter sont désactivés et portent les destinations futures `detail-formateur.html` et `detail-module.html`, sans créer de page ni de lien cassé. Les états sans demande sont prévus. Les tableaux défilent horizontalement sur petit écran.
-
-`frontend/js/admin-navigation.js` extrait la navbar et la sidebar du dashboard dans une source statique unique, avec les classes communes de `dashboard.css` et le comportement responsive existant de `dashboard.js`. Les futures pages Administrateur réserveront trois emplacements `data-admin-navigation="navbar"`, `"toolbar"` et `"sidebar"` et chargeront les scripts avec defer : navigation, dashboard.js, script de page. Le composant fonctionne en file:// sans fetch. Les routes se résolvent depuis le fichier JavaScript ; `aria-current="page"` est appliqué selon le chemin consulté.
-
-La sidebar suit l’ordre Tableau de bord, Gestion des formateurs, Validation des modules, Gestion des domaines, Gestion des apprenants, puis Déconnexion. Gestion des inscriptions est retiré et Gestion des utilisateurs est remplacé par Gestion des apprenants dans le composant commun. Les routes actuellement réalisées sont dashboard.html, formateurs.html, validation-modules.html, domaines.html et apprenants.html. Les liens Gestion des formateurs et Validation des modules ainsi que les deux liens Voir tout correspondants du dashboard sont actifs. Les autres routes restent inactives, avec leurs destinations préparées. Ajouter une route dans le registre `availablePages` uniquement lorsque sa page existe active les liens correspondants et le repérage automatique de la page courante. Aucune page de gestion supplémentaire n’est créée.
-
-La navbar conserve les liens publics existants, le menu de compte, le profil futur et le retour à la page de connexion. L’icône de notification est présente mais désactivée : aucun indicateur de notification non lue ou envoi fictif n’est ajouté. La sidebar et la navbar ne sont plus copiées dans le HTML. Sans JavaScript, un message et un lien vers l’accueil sont affichés. Déconnexion reste un retour à la connexion, sans session simulée.
-
-`setAdminDashboardData(data)` dans `frontend/js/admin-dashboard.js` prépare le remplacement des exemples. Il accepte `statistics` (`pendingTrainers`, `pendingModules`, `enrollments`, `domains`), `adminName`, `trainers[]` (`id`, `fullName`, `specialty`, `registeredAt`, `status`) et `modules[]` (`id`, `name`, `trainerId`, `submittedAt`, `status`). Les noms de formateurs sont résolus par référence, avec un cache de présentation pour les mises à jour partielles. Un tableau absent conserve son contenu ; un tableau vide affiche son état vide. Les statistiques et le nom de compte peuvent être mis à jour séparément. Les exemples ne constituent pas une API ou une base persistante.
-
-Aucun énoncé complet, schéma Mongoose ou intégration API n’est présent dans le dépôt. Ces noms servent uniquement d’adaptateur de présentation à aligner sur les modèles réels ; aucun champ de schéma backend n’est créé. Le serveur devra authentifier l’administrateur, vérifier ses autorisations, calculer les agrégats, filtrer les demandes en attente et gérer validation/refus depuis les futures pages de détails. Aucun appel réseau, stockage navigateur ou changement de statut n’est simulé. Les styles propres au dashboard et à sa navigation sont confinés à admin-dashboard.css.
-
-## Gestion des formateurs — Administrateur
-
-La page `frontend/pages/admin/formateurs.html` réutilise exactement les trois emplacements de navigation Administrateur et les scripts communs. Le registre de navigation active formateurs.html sur cette page et relie automatiquement le lien Voir tout correspondant du dashboard. Les autres pages HTML restent inchangées. Les styles existants de champs, tableaux, badges, boutons et pagination sont réutilisés ; les seuls ajustements propres à la page sont dans admin-formateurs.css.
-
-Les cinq formateurs du brief sont les seuls exemples initialement chargés. Le total initial est donc 5, sans afficher un total fictif de 24 ni inventer dix-neuf autres profils. Les photos sont des illustrations déjà disponibles localement (portrait de formateur et portraits étudiants), réutilisées sans ajouter de ressource distante. Les noms, e-mails, téléphones, qualifications et expériences sont fictifs. Les valeurs demandées sont séparées dans admin-formateurs-data.js ; la logique de présentation est dans admin-formateurs.js.
-
-La recherche couvre le nom complet et l’e-mail sans distinction de casse ou d’accents. Domaine, sous-domaine et statut se combinent avec la recherche. Les sous-domaines sont désactivés sans domaine, et réinitialisés à chaque changement de domaine. Le filtrage vérifie que le domaine et le sous-domaine appartiennent à la même association, sans croiser artificiellement plusieurs associations. Les changements mettent à jour la liste et le bouton Filtrer applique également les valeurs courantes, sans rechargement.
-
-Un formateur conserve un tableau domaines avec plusieurs associations possibles. Les colonnes Domaine(s) et Sous-domaine(s) conservent l’ordre de ces associations ; les groupes multiples rappellent le domaine au-dessus des sous-domaines. La fenêtre détail présente aussi chaque association explicitement. La pagination affiche cinq entrées par page, les numéros utiles et des points de suspension quand nécessaire, avec Précédent/Suivant désactivés aux limites. Après filtrage, le compteur et les pages sont recalculés. Une liste vide affiche « Aucun formateur trouvé ».
-
-Consulter ouvre une fenêtre dialog native avec photo, nom, e-mail, téléphone, statut, qualifications, expériences et domaines associés. Le focus reste dans la fenêtre ; Fermer et Échap rendent le focus à la ligne consultée, ou à la recherche si elle a disparu après filtrage. Aucun mot de passe ni hash n’est rendu. L’adaptateur conserve seulement les champs nécessaires à l’affichage et écarte tout champ password/passwordHash reçu. Les contenus sont insérés comme texte et les photos acceptent uniquement les protocoles de fichier ou HTTP(S), avec des initiales de secours.
-
-Les demandes en_attente disposent de Valider le formateur et Refuser le formateur, en vert et rouge, avec confirmation avant chaque action. Dans le mode de démonstration explicitement signalé, seul le statut de la copie en mémoire de cette page change. Les exemples originaux, le dashboard et les autres pages ne sont pas modifiés ; le rechargement rétablit les exemples. Le message de résultat indique qu’aucune donnée n’est enregistrée. Les demandes déjà traitées ne proposent pas ces commandes. Aucune création, suppression ou modification des informations personnelles n’est ajoutée.
-
-`setAdminTrainersData(records, { domaines, demo })` prépare l’affichage des futures données. Le mode demo n’est activé que par la valeur true ; pour des données réelles, les décisions restent désactivées en attendant l’intégration autorisée de la validation/refus. Le catalogue provisoire utilise id, name, sousDomaines[] (id/name). Les profils exposent id, fullName, email, phone, photoUrl, status, qualifications[], experiences[] et domaines[] ; chaque association référence domaine et sousDomaines[] par leurs identifiants. Les statuts sont en_attente, valide et refuse. Aucun schéma Mongoose ni route backend n’étant présent dans le dépôt, ces noms sont un adaptateur de présentation à mapper aux véritables structures, et non un schéma inventé ou une nouvelle API.
-
-À connecter ultérieurement : chargement autorisé des profils et domaines, contrôle des permissions administrateur, validation/refus côté serveur et rafraîchissement des données confirmées. Aucune requête, fausse API, authentification ou persistance navigateur n’est ajoutée. La liste, les filtres et la fenêtre sont adaptés aux petits écrans ; le tableau défile horizontalement et les commandes de pagination peuvent revenir à la ligne.
-
-## Validation des modules — Administrateur
-
-La page validation-modules.html réutilise les mêmes emplacements de navigation Administrateur, les styles partagés de champs, filtres, tableaux, badges, boutons et pagination. Seul le registre de navigation commun est enrichi : le lien Validation des modules et le Voir tout correspondant du dashboard deviennent actifs. Aucun autre fichier HTML existant n’est modifié.
-
-Les cinq exemples du brief sont chargés avec leurs statuts : JavaScript (20 h, en_attente), MongoDB (15 h, valide), Python (25 h, refuse), HTML & CSS (18 h, en_attente) et Réseaux (30 h, valide). Les profils et contenus fictifs sont isolés dans admin-modules-data.js. Le compteur affiche réellement cinq exemples, sans total fictif de quatorze. La recherche ignore la casse et les accents et couvre le nom du module et du formateur. Domaine, sous-domaine et statut se combinent ; le sous-domaine dépend du domaine et est réinitialisé après changement. La pagination affiche cinq entrées par page, des numéros utiles et des flèches désactivées aux limites, avec l’état « Aucun module trouvé ».
-
-Consulter ouvre un panneau dialog à droite, fermé par défaut. La liste conserve toute sa largeur lorsqu’il est fermé. Le panneau présente titre, formateur avec photo d’illustration, domaine, sous-domaine, durée et statut. Les chapitres utilisent des accordéons details/summary natifs ; chaque élément affiche uniquement son titre et sa durée. Aucun lecteur, téléchargement, contenu détaillé, éditeur ni validation par chapitre ou élément n’est ajouté. Fermer et Échap rendent le focus à la ligne consultée ou à la recherche si cette ligne a été filtrée. La navigation clavier reste dans le panneau ; sur mobile il occupe toute la largeur disponible.
-
-La structure provisoire reprend les champs de présentation déjà utilisés pour les modules Formateur : id, name, trainerId, domain (id/name), subdomain (id/name), status, chapters[] (title, elements[]) et durationMinutes sur les éléments. Un durationMinutes optionnel peut être fourni par le serveur sur un chapitre ou un module : il est prioritaire. Sinon, les chapitres sont totalisés depuis les éléments et les modules depuis les chapitres, sans double comptage. Le résultat est converti en heures et minutes ; une durée manquante ou invalide est signalée Non disponible. Le jeu JavaScript reproduit exactement 5 h pour le premier chapitre (2 h + 3 h) et 15 h pour le second (5 h + 10 h).
-
-`setAdminModulesData(records, { trainers, domaines, demo })` prépare le remplacement des exemples. Les formateurs sont référencés par trainerId ; le catalogue de domaines reprend id/name/sousDomaines[] utilisé par les listes Admin. Le motif de refus de présentation utilise refusalReason. Le dépôt ne contient aucun schéma Mongoose, énoncé complet ou contrat REST : ces noms et l’unité en minutes restent un adaptateur frontend à aligner sur les modèles réels, sans inventer ni modifier de schéma backend.
-
-Un module en_attente dispose d’un motif de refus et de deux actions globales. Valider demande confirmation sans exiger de motif. Refuser rejette un motif vide ou composé d’espaces, affiche l’erreur sous le champ, puis demande confirmation. En mode demo explicitement activé, seule la copie en mémoire de cette page change ; le statut, le tableau et le panneau sont actualisés et un message indique qu’aucun enregistrement n’a eu lieu. Le rechargement rétablit les exemples. Les modules validés ou refusés sont en lecture seule, avec leur motif existant lorsqu’il est disponible. Les décisions restent désactivées pour les données chargées sans demo: true.
-
-Le backend devra authentifier l’administrateur, vérifier ses autorisations, fournir les données et durées dans leur unité réelle, effectuer validation/refus et conserver le motif. Toute modification d’un module validé devra repasser par la validation selon les règles serveur ; cette page ne propose aucun éditeur et ne simule aucun processus de modification. Aucun appel réseau, stockage navigateur ou API fictive n’est ajouté. Les autres pages Administrateur et les espaces Formateur/Apprenant restent inchangés.
-
-## Gestion des domaines — Administrateur
-
-La page domaines.html réutilise la navigation Administrateur et ses styles communs. Le registre commun active Gestion des domaines sur les cinq pages Admin réalisées, sans modifier les autres fichiers HTML. Les cinq domaines du brief et leurs sous-domaines sont des exemples isolés dans admin-domaines-data.js : le total initial affiche réellement cinq domaines, sans total fictif de douze. La recherche ignore la casse, les accents et les espaces superflus, et couvre le domaine ainsi que tous ses sous-domaines. Les quatre colonnes sont uniquement numéro, domaine, sous-domaines et actions. La pagination affiche cinq domaines par page et s’ajuste aux recherches et aux suppressions.
-
-Les fenêtres sont centrées horizontalement et verticalement avec un fond légèrement assombri, sans panneau latéral. L’ajout et la modification partagent le même formulaire. L’ajout démarre avec un nom vide et un champ de sous-domaine vide ; la modification conserve les identifiants et préremplit tous les sous-domaines. Chaque champ peut être ajouté ou retiré sans maximum arbitraire, avec défilement interne. Les noms sont trimés ; les doublons de domaines et ceux de sous-domaines dans un même domaine sont refusés après normalisation. Les erreurs sont affichées sous les champs. Annuler ou Échap abandonne les modifications sans toucher aux données de la liste. Les noms d’un sous-domaine et de son domaine peuvent être modifiés en conservant leurs identifiants.
-
-Le dépôt ne contient aucun schéma Mongoose ni route CRUD permettant de vérifier le minimum de sous-domaines ou les obligations backend des champs page/statut. Aucune valeur page ou statut n’est inventée et ces champs n’apparaissent pas dans l’interface ni dans la collecte. Aucune incompatibilité avec une route existante ne peut être confirmée en leur absence : ces contraintes doivent être vérifiées à l’intégration. Aucun minimum arbitraire n’est imposé au tableau (zéro par défaut tant qu’une règle n’est pas fournie). Chaque champ présent doit toutefois être rempli ou retiré ; le paramètre minimumSousDomaines permet d’appliquer explicitement la véritable contrainte dès qu’elle est connue.
-
-Consulter ouvre Détails du domaine avec uniquement le nom, le nombre de sous-domaines et leur liste en lecture seule. Supprimer ouvre une petite confirmation dédiée avec Annuler et Supprimer. Les dépendances fictives marquent Informatique, Management et Réseaux comme utilisés ; Design et Data Science peuvent être supprimés dans cette démonstration. Les sous-domaines utilisés sont protégés dans le formulaire, et leur retrait est également contrôlé lors de la validation. Une dépendance inconnue bloque la suppression d’un domaine ou d’un sous-domaine existant. Aucun formateur ou module n’est supprimé ou modifié en cascade.
-
-`setAdminDomainsData(records, { demo, dependencies, minimumSousDomaines })` prépare l’affichage futur. Le modèle de présentation provisoire expose id, name et sousDomaine[] contenant des objets id/name. `collectAdminDomainData()` retourne name et sousDomaine comme tableau, jamais comme chaîne concaténée. Les identifiants existants des sous-domaines sont conservés. Les métadonnées dependencies (isUsed et usedSousDomaineIds) sont séparées du modèle Domaine : elles devront provenir des relations et autorisations réelles du backend. Ces noms sont un adaptateur local à mapper au contrat réel, pas des champs ajoutés à Mongoose.
-
-Le mode demo: true autorise uniquement des changements en mémoire dans cette page, avec un message explicite après ajout, modification et suppression. Les exemples d’origine et les autres pages ne sont pas altérés, et le rechargement les rétablit. Les données chargées sans activation explicite du mode démo restent consultables ; les commandes d’écriture sont désactivées tant que le backend n’est pas intégré. Aucune requête, fausse API, authentification ou persistance navigateur n’est ajoutée. Le serveur devra confirmer les contraintes, contrôler les doublons et les dépendances atomiquement et autoriser chaque opération CRUD.
-
-Les trois fenêtres gèrent le focus clavier, se ferment avec Échap et rendent le focus au déclencheur ou à la liste. Sur petit écran, le tableau défile horizontalement, les fenêtres restent dans la surface disponible et les pages de pagination peuvent revenir à la ligne. Aucun champ de description, image, page associée ou statut n’est ajouté.
-
-## Gestion des apprenants — Administrateur
-
-La page apprenants.html utilise les trois emplacements de navigation Administrateur existants et les styles de champs, tableaux et pagination communs. La sidebar est mise à jour depuis son unique composant pour les cinq pages Admin : Gestion des inscriptions est supprimé et Gestion des utilisateurs devient Gestion des apprenants. Le lien actif est calculé automatiquement selon la page. Aucun autre fichier HTML existant n’est modifié.
-
-Les cinq profils d’exemple reprennent la référence : Amine Alami, Sara Benali, Omar Fassi, Yassine Moutaki et Manal Nessah. Leurs douze inscriptions portent sur quatre séances, avec des totaux calculés de 3, 2, 1, 4 et 2 séances. Le compteur initial indique réellement cinq apprenants, sans inventer un total de vingt-huit. Les inscriptions et les catalogues sont distincts des profils et isolés dans admin-apprenants-data.js. Aucun compteur de séances n’est enregistré dans l’objet apprenant.
-
-La recherche par nom complet ou e-mail ignore la casse et les accents. Le filtre Domaine utilise la relation inscription → séance → module → domaine ; les choix proviennent des domaines effectivement rencontrés dans les inscriptions résolues. Les deux filtres se combinent dynamiquement. Réinitialiser efface recherche et domaine, revient à la première page et restaure le focus dans la recherche. Les apprenants sans inscription restent visibles avec zéro lorsque Tous les domaines est sélectionné. La pagination affiche cinq apprenants par page avec compteur, numéros et flèches désactivées aux limites.
-
-Le nombre de séances est calculé à chaque affichage à partir des inscriptions de l’apprenant, en dédupliquant les identifiants de séance. La liste et la modale utilisent exactement le même calcul. Le filtre Domaine sélectionne les apprenants sans réduire leur compteur total ou la liste complète de leurs inscriptions dans le détail. Une référence à une séance absente ne compte pas tant que la séance n’a pas été chargée ; les données du futur adaptateur doivent donc fournir un catalogue complet cohérent. Si un module ou un formateur est manquant, le détail indique Non disponible/Non renseigné au lieu d’inventer un libellé.
-
-L’unique action de ligne est l’œil de consultation. La modale centrée est fermée par défaut et présente une icône de profil, nom, e-mail, téléphone, nombre calculé de séances et la section Ses inscriptions. Le tableau de détail contient module, séance, formateur, date et mode de participation. Ce dernier provient de chaque inscription (presentiel ou distance), pas du mode potentiellement hybride de la séance. Les dates ISO sans heure sont formatées sans décalage de fuseau. L’état sans inscription est prévu. Aucune date d’inscription supplémentaire, suppression, modification, validation ou blocage d’apprenant n’est ajouté.
-
-La modale se ferme avec Fermer, X, Échap ou un clic dans l’arrière-plan extérieur. Un clic intérieur ou une sélection de texte depuis l’intérieur ne la ferme pas. Le focus est conservé dans la modale et restitué au bouton d’origine ; le tableau de détail peut être parcouru au clavier quand il défile horizontalement. Sur mobile, les filtres et les informations de profil s’empilent, les tableaux défilent horizontalement et les pages de pagination peuvent revenir à la ligne.
-
-`setAdminLearnersData(records, { enrollments, sessions, modules, trainers, domains })` constitue le point d’entrée pour une future réponse Fetch API. Les profils sont limités à id, fullName (ou firstName/lastName pour former le nom d’affichage), email et phone. Les inscriptions référencent id, learnerId, sessionId et participationMode. Les séances fournissent id, title, moduleId, trainerId et date ; les modules fournissent id, name et domainId. Les catalogues formateur et domaine fournissent id/fullName ou id/name. Les champs absents des options conservent le catalogue déjà chargé ; un tableau explicite vide le remplace. Les données sont rendues comme texte, et la liste blanche écarte tout mot de passe, hash, permission ou compteur reçu.
-
-Aucun endpoint Fetch n’est inventé et aucun appel réseau n’est exécuté : le futur chargement réel devra mapper les schémas et références de la réponse autorisée vers cet adaptateur avant de l’appeler. Aucun schéma Mongoose, backend, route Express, authentification ou stockage navigateur n’est modifié ou ajouté. Le serveur devra vérifier l’identité et les droits Administrateur avant de transmettre les profils et inscriptions autorisés. Les autres espaces utilisateurs conservent leurs pages et leur navigation.
-
-## Espace formateur
-
-La page présente Jawad Moutaki et trois formations fictives, dont deux « Publiée » et une « Brouillon », conformément au brief de cette page. Les codes `publiee` et `brouillon` sont des valeurs de démonstration à aligner sur les futurs modèles, absents du dépôt. Deux séances illustrent les dates, horaires et modes de formation. Le thème de sidebar bleu nuit, les titres d’accueil et les statuts sont mutualisés dans `dashboard.css` avec l’Admin, sans changer son rendu. Le script `dashboard.js` est réutilisé tel quel.
-
-La sidebar commune conduit aux pages de modules et de séances existantes. La fiche Web publique reste consultable depuis le contenu du dashboard. Les actions Modifier et Supprimer ainsi que les fiches non réalisées restent désactivées, avec libellés et infobulles. Aucune mutation ni création réussie n’est simulée. Les liens de création de formation dans le contenu portent la destination future `data-future-href="ajouter-formation.html"` : ils restent inactifs puisque cette page n’est pas encore créée. « Voir le planning » ouvre Mes séances. La liste des inscrits est accessible depuis la sidebar ; les pages individuelles des apprenants et du profil restent à réaliser. Aucune messagerie, notification ou fonction d’administration n’est ajoutée au formateur.
-
-Les identifiants `trainer-full-name`, `trainer-greeting-name`, `trainer-courses-list`, `trainer-sessions-list` et les attributs `data-course-id`, `data-owner-id`, `data-session-id`, `data-status`, `data-action` préparent les futures données REST. Le futur chargement devra masquer `trainer-courses-content` et afficher `trainer-courses-empty` si les formations sont absentes, ou masquer `trainer-sessions-list` et afficher `trainer-sessions-empty` si aucune séance n’est prévue. Les informations d’identité et d’appartenance restent des exemples ; le backend devra vérifier la propriété des formations et toutes les autorisations.
-
-## Ajouter un module
-
-Le formulaire démarre sans contenu d’exemple : nom, domaine, sous-domaine, titre du premier chapitre, titre et durée du premier élément sont vides. Les durées calculées commencent à zéro. Les seules listes de données d’exemple sont les domaines et sous-domaines ; l’API devra les limiter aux compétences autorisées du formateur connecté.
-
-Les chapitres et éléments sont ajoutables, modifiables et supprimables dans le formulaire. Les chapitres sont repliables et leur suppression demande confirmation s’ils contiennent des éléments. Les numéros et les noms des champs sont réindexés après suppression. Chaque durée doit être un nombre fini strictement positif ; les minutes décimales sont acceptées. Les sommes sont recalculées à chaque modification, affichées en minutes pour les chapitres et en heures/minutes pour le module. Les totaux ne sont pas des champs de saisie. Un module doit contenir au moins un chapitre, et chaque chapitre au moins un élément, pour passer la validation locale.
-
-Aucun schéma Mongoose ni énoncé métier supplémentaire n’est présent dans le dépôt. Les attributs de formulaire `name`, `domain`, `subdomain`, `chapters[index][title]`, `chapters[index][elements][index][title]` et `chapters[index][elements][index][durationMinutes]` décrivent donc la saisie imbriquée côté interface, et non un contrat backend définitif. Leur mapping doit être aligné sur les schémas réels lors de l’intégration. Aucun modèle, contrôleur ou API n’est créé, et aucun identifiant de formateur ni statut de validation ne peut être saisi. Les totaux et les autorisations devront être vérifiés côté serveur.
-
-Le bouton de soumission vérifie les champs et signale que l’envoi n’est pas encore disponible ; il ne simule aucun enregistrement ni validation administrateur. La saisie reste uniquement dans le DOM et disparaît au rechargement. Sans JavaScript, les boutons d’édition et de soumission restent désactivés. Le lien « Annuler » retourne à la page Mes modules, désormais réalisée. Les autres pages de gestion ne sont pas créées.
-
-## Programmer une séance
-
-Les menus du dashboard et de l’éditeur de module proposent « Programmer une séance » juste après « Mes séances ». La nouvelle page réutilise leur navbar, leur sidebar et `dashboard.js`. Les styles de formulaire ont été extraits dans `formateur-forms.css` en conservant les classes de l’éditeur existant.
-
-Les exemples reprennent la hiérarchie module/chapitres/éléments de l’éditeur, sans prétendre charger un module réellement enregistré : cet éditeur ne persiste encore aucune donnée. Le jeu d’exemples contient des modules validés du formateur `demo-jawad`, un module en attente et un module d’un autre formateur. Seuls les deux modules validés du formateur de démonstration sont proposés ; ce filtrage frontend ne remplace pas les futures vérifications serveur. Le premier module JavaScript et son premier chapitre sont présélectionnés (90 minutes). Les autres informations de séance restent à saisir.
-
-Chaque case de chapitre sélectionne ou désélectionne ses éléments. Une sélection partielle produit un état indéterminé. Les chapitres sont repliables, et les titres et durées pédagogiques ne sont pas modifiables. Le total pédagogique ne compte que les éléments choisis, une seule fois. La durée du créneau est calculée séparément depuis les horaires et doit couvrir le contenu choisi. La date est comparée au jour local du navigateur, sans conversion UTC pouvant décaler la journée ; l’heure de fin doit être strictement supérieure à l’heure de début, dans la même journée.
-
-Faute de schémas Mongoose dans le dépôt, le tarif accepte provisoirement un montant positif ou nul à deux décimales, et le nombre de places un entier strictement positif. Les libellés Présentiel, À distance et Les deux utilisent respectivement `presentiel`, `distance`, `hybride`. Ces contraintes et valeurs, ainsi que les codes de validation des modules, doivent être alignés sur les modèles réels lors de leur intégration.
-
-La fonction `collectSessionData()` récupère `moduleId`, `chapterIds`, `elementIds`, `date`, `startTime`, `endTime`, `durationMinutes`, `price`, `mode` et `capacity`. Un chapitre est référencé dès qu’au moins un de ses éléments est sélectionné. Aucun titre, contenu ou durée d’élément n’est dupliqué dans ce résultat ; les filtres domaine/sous-domaine ne sont pas inclus. Les noms sont un adaptateur frontend provisoire, sans création de schéma backend. Le serveur devra vérifier le propriétaire, le statut du module, les références pédagogiques, les prix et toutes les durées.
-
-Le bouton valide les champs localement et indique que l’enregistrement attend le backend. Aucune requête, API fictive, persistance locale ou programmation réussie n’est simulée. Sans JavaScript, l’envoi reste désactivé. La liste Mes séances affiche ses propres exemples de démonstration et ne prétend pas récupérer des programmations enregistrées.
-
-## Mes modules
-
-Les trois exemples du brief sont présentés : JavaScript (Validé, 12 h), MongoDB (En attente, 8 h) et Python (Refusé, 15 h), tous dans Informatique. Les durées sont calculées à partir de `chapters[].elements[].durationMinutes`, sans compter une seconde fois une éventuelle durée de chapitre. Le jeu d’exemples est propre à cette page et n’est pas une base persistante partagée avec l’éditeur ou la programmation. Aucun enregistrement local du formulaire Ajouter un module ne peut donc apparaître automatiquement dans cette liste.
-
-La recherche par nom ignore la casse et les accents. Les filtres de domaine et de statut fonctionnent ensemble. La pagination affiche dix modules par page et désactive les flèches aux limites. Les compteurs, numéros de lignes et messages sans résultat sont recalculés. L’état sans aucun module comporte un lien vers Ajouter un module. La fonction `setTrainerModuleData(records)` sert de point d’entrée d’affichage pour de futures données REST, sans effectuer de requête ; elle conserve les filtres compatibles et revient à la première page.
-
-Les enregistrements d’exemple possèdent `id`, `name`, `trainerId`, `domain` et `subdomain` (objets `id`/`name`), `status` et `chapters`. Les codes `en_attente`, `valide` et `refuse` reprennent le brief. Le schéma définitif n’étant pas disponible, cette structure frontend et son adaptateur doivent être alignés sur les véritables modèles Mongoose. Les modules sont filtrés sur le formateur d’exemple ; l’authentification, la propriété et les autorisations devront être vérifiées par le serveur.
-
-Les actions Consulter et Modifier préparent respectivement les pages futures `detail-module.html` et `modifier-module.html` dans `data-future-href`, sans créer ces pages ni produire de lien cassé. Elles restent désactivées. Supprimer ouvre une confirmation ; même après acceptation, le module, son statut et les compteurs restent inchangés, et un message indique que la suppression attend le backend. Aucune suppression, modification de statut, authentification ou sauvegarde réussie n’est simulée. Le futur processus de modification et de nouvelle validation doit être implémenté côté serveur conformément à l’énoncé. Aucune API ni persistance navigateur n’est ajoutée.
-
-## Navigation commune Formateur
-
-Les huit pages existantes (`dashboard.html`, `modules.html`, `ajouter-module.html`, `programmer-seance.html`, `seances.html`, `inscrits.html`, `creation-qcm.html`, `resultats-qcm.html`) ne contiennent plus de copie HTML de la navbar ou de la sidebar. Leur source unique est le composant statique de `formateur-navigation.js`. Chaque page réserve trois emplacements `data-trainer-navigation="navbar"`, `"toolbar"` et `"sidebar"`.
-
-Les scripts sont chargés avec `defer`, dans cet ordre : `formateur-navigation.js`, `dashboard.js`, puis le script propre à la page. Le premier remplace les emplacements par les composants, résout tous les liens depuis son propre URL et applique `aria-current="page"` au lien correspondant à l’URL courante. Le deuxième active le menu mobile sur les éléments ainsi insérés. Les dimensions et couleurs restent dans `dashboard.css`. Toutes les pages partagent exactement les mêmes liens, dans le même ordre, sans ouverture de nouvel onglet.
-
-Le HTML est défini dans un fichier JavaScript partagé plutôt que récupéré par `fetch`, afin que la navigation fonctionne aussi en ouvrant les pages directement en `file://`, comme le reste du projet. Ce composant pourra être remplacé ultérieurement par un include Express. Sans JavaScript, un message et un lien vers l’accueil sont prévus ; les formulaires d’envoi restent désactivés. Les espaces Apprenant et Admin possèdent eux aussi leurs composants communs, extraits de leurs dashboards respectifs.
-
-## Mes séances
-
-Quatre exemples reproduisent les séances et horaires de la référence : JavaScript le 30/12/2026 et le 28/12/2026 (2 h), MongoDB le 25/12/2026 (3 h) et Python le 20/12/2026 (3 h). Les durées de créneau sont calculées depuis les horaires. Les informations de contenu sont résolues depuis les références de module, chapitre et élément, sans dupliquer les titres pédagogiques dans les séances. Les dates passées font partie du jeu de démonstration, sans déduction automatique de statut.
-
-La recherche couvre le titre de séance, le nom du module, le contenu et la date affichée, en ignorant la casse et les accents. Le domaine filtre les modules proposés. Les filtres fonctionnent simultanément et reviennent à la première page après changement. La pagination affiche dix séances par page. Les états sans résultat et sans aucune séance sont distincts ; l’état vide propose la programmation d’une première séance.
-
-Aucun schéma Mongoose présent ne confirme un champ de statut des séances. La colonne et le filtre de statut restent donc masqués par défaut, et les exemples ne définissent aucun statut inventé. `setTrainerSessionsData(records, { modules, statusLabels })` prépare l’affichage de futurs résultats REST : un dictionnaire `statusLabels` fourni explicitement depuis le contrat réel active le filtre et la colonne. Un dictionnaire vide les masque. Aucun schéma ou statut backend n’est créé.
-
-Les exemples utilisent `id`, `title`, `trainerId`, `moduleId`, `chapterIds`, `elementIds`, `date`, `startTime`, `endTime`, `mode`, `capacity` et `price`. Les métadonnées d’interface `actions.canDelete` permettent de désactiver une suppression non autorisée ; les restrictions dues aux inscriptions devront être calculées par le serveur, sans inventer ici une règle métier inconnue. La liste vérifie le formateur de démonstration et celui du module associé. Le futur adaptateur devra aligner ces champs et autorisations sur les modèles réels.
-
-Consulter ouvre maintenant les détails dans Mes séances. Modifier reste désactivé en attendant sa page. Une suppression autorisée demande confirmation, mais conserve la séance et les compteurs même après acceptation ; le message indique que l’API n’est pas connectée. Aucun enregistrement, changement de statut, appel API ou stockage navigateur n’est simulé. Les styles de filtres, boutons et pagination sont partagés avec Mes modules dans `formateur-lists.css`.
-
-## Liste des inscrits
-
-La liste reproduit les quatre inscriptions fictives du brief : Amine Moutaki, Yahya Mouhim, Manal Nessah et Mohamed Ahid Isselmou, avec les adresses et dates fournies. Une ligne représente une inscription à une séance ; un même apprenant peut donc figurer plusieurs fois. Les exemples ne constituent pas une base persistante partagée entre les pages.
-
-La recherche couvre le nom complet et l’e-mail, sans distinction de casse ou d’accents. Les filtres Module et Séance se combinent avec la recherche ; les séances proposées dépendent du module et une sélection incompatible est réinitialisée. La pagination affiche dix inscriptions par page et recalcule les numéros et le compteur. Les états sans résultat et sans aucune inscription sont distincts.
-
-`setTrainerEnrollmentsData(records, { modules, sessions, learners })` prépare le remplacement des exemples. Les inscriptions référencent `id`, `learnerId`, `sessionId` et `registeredAt` ; les apprenants fournissent `id`, `fullName` et `email` ; les séances référencent `moduleId` et `trainerId`. Aucun schéma Mongoose n’étant disponible dans le dépôt, ces noms servent uniquement d’adaptateur d’affichage à aligner sur les modèles réels. Le formateur de démonstration est défini par `enrollmentsTrainerId` ; la future intégration devra le remplacer par le contexte authentifié. Le filtrage local ne montre que les inscriptions aux séances de cet exemple de formateur ; le backend devra vérifier cette propriété et limiter les données retournées.
-
-La seule action de ligne est l’œil « Consulter les détails », désactivé jusqu’à l’intégration, avec une destination future dans `data-future-href`. Aucune page de détail, modification, suppression, validation de compte ou inscription manuelle n’est ajoutée. Aucun appel API, stockage navigateur ou authentification n’est simulé.
-
-La sidebar commune remplace « Mes apprenants » par « Liste des inscrits ». « Création des QCM » et « Résultats des QCM » ouvrent leurs pages ; le lien indépendant « Suivi des présences » est supprimé, cette fonctionnalité étant intégrée aux détails dans Mes séances. Toutes les pages Formateur bénéficient de cette mise à jour depuis l’unique composant partagé. Les filtres et contrôles réutilisent `formateur-lists.css` ; seul le dimensionnement des colonnes est propre à `inscrits.css`. Le tableau défile horizontalement sur petit écran et la sidebar conserve son comportement commun.
-
-## Création des QCM
-
-Le formulaire démarre avec un contexte non sélectionné, un titre vide facultatif et une question vide contenant quatre propositions, sans bonne réponse présélectionnée ni points saisis. Le total initial est 0. Les exigences du brief priment ici sur les exemples remplis de la maquette. Le dépôt ne contient ni énoncé complet (dont l’objectif 8) ni schéma Mongoose : la présence et le caractère obligatoire du titre, les codes de validation et les noms de champs devront être confirmés à l’intégration.
-
-Les exemples de contexte sont propres à cette page, sans base partagée avec les autres maquettes. `setQcmContextData(modules, sessions)` prépare leur remplacement. Seuls les modules portant le code de démonstration `valide` et appartenant à `qcmTrainerId` sont proposés ; seules leurs séances appartenant au même formateur sont accessibles. Changer de module réinitialise la séance. Un module sans séance ou un contexte vide laisse la liste correspondante désactivée. L’identité et la propriété devront être vérifiées par le backend authentifié.
-
-Chaque question possède son énoncé, ses points strictement positifs et son propre groupe radio. Ajouter une question crée quatre propositions vides. Les propositions peuvent être ajoutées et supprimées en conservant un minimum de deux ; supprimer la bonne réponse affiche une demande de nouvelle sélection. Une question contenant une saisie ou une réponse sélectionnée demande confirmation avant suppression. La numérotation et le total sont recalculés, sans réinitialiser les autres questions. Les doublons de propositions sont rejetés dans une même question après normalisation de la casse et des espaces. Les erreurs apparaissent sous les champs concernés et les saisies sont conservées.
-
-`collectQcmData()` récupère `moduleId`, `sessionId`, le `title` facultatif non vide et `questions[]` avec `prompt`, `points`, `answers[]` et `correctAnswerIndex` (index à partir de zéro dans les propositions actuelles). Cet objet est un adaptateur frontend provisoire, sans création de schéma ou d’API. Le total n’est pas un champ modifiable ni une valeur de confiance envoyée. Le futur backend devra contrôler les références, valider les questions, recalculer les points, corriger les soumissions et calculer les scores. Les bonnes réponses devront rester réservées au formateur et ne jamais être retournées à l’apprenant avant sa soumission.
-
-Le bouton « Créer le QCM » valide uniquement le formulaire et indique que l’enregistrement attend le backend. Aucun envoi, sauvegarde, stockage navigateur ou succès de création n’est simulé. Sans JavaScript, les commandes d’ajout et de soumission restent désactivées. L’éditeur ne crée aucune page de passage ou de présence ; les résultats disposent de la page de consultation décrite ci-dessous. Sur mobile, les champs et les colonnes de questions s’empilent, avec le menu commun Formateur.
-
-## Résultats des QCM
-
-La page `frontend/pages/formateur/resultats-qcm.html` présente les quatre résultats fictifs du brief (8/10, 6/10, 9/10 et 10/10). Elle réutilise `formateur-lists.css`, `formateur-forms.css` et la navigation commune. Ses seules règles spécifiques sont dans `frontend/css/resultats-qcm.css`, et ses données et interactions dans `frontend/js/resultats-qcm.js`. Le lien Résultats des QCM est actif automatiquement et accessible depuis les sept autres pages Formateur.
-
-La recherche par nom ou prénom ignore la casse et les accents. Module, Séance et QCM se combinent avec la recherche. Les séances dépendent du module ; les QCM sont restreints au module et à la séance sélectionnés. Une sélection devenue incompatible est réinitialisée. La pagination affiche dix résultats par page, réinitialise la page après filtrage, recalcule le compteur et désactive les flèches aux limites. Les messages sans correspondance et sans aucun résultat sont distincts.
-
-L’œil « Consulter les réponses » ouvre un élément dialog natif contenant le nom, le module, la séance, le QCM, la date, le score total et les questions avec réponse choisie, bonne réponse, correction et points obtenus. Les exemples de questions et de corrections complètent uniquement les résultats fictifs fournis. Le détail reste en lecture seule. Le bouton Fermer et Échap ferment la fenêtre et restaurent le focus sur son déclencheur ; Tab et Maj+Tab restent dans la fenêtre. Sur mobile, le détail défile verticalement, les filtres s’empilent et le tableau défile horizontalement.
-
-Les scores et les corrections sont des valeurs fournies par les exemples, puis par la future API : aucune correction ou validation définitive des scores n’est calculée dans le frontend. Les totaux ne sont pas supposés égaux à 10 ou 20. Tous les scores utilisent une même teinte discrète, sans seuil de réussite ou d’échec inventé ; les mentions correct/incorrect par question proviennent du champ isCorrect fourni, sans recalcul local.
-
-`setTrainerQcmResultsData(records, { modules, sessions, qcms, learners, trainerId })` prépare le remplacement des exemples. Les résultats portent `id`, `learnerId`, `qcmId`, `takenAt`, `score`, `totalPoints`, `responses[]`. Les QCM référencent `sessionId` et contiennent les questions et leurs propositions. Chaque réponse référence `questionId`, `selectedAnswerIndex`, `isCorrect` et `pointsEarned`. Les questions définissent `id`, `prompt`, `answers[]`, `correctAnswerIndex` et `points`. Les index commencent à zéro. Ce contrat est uniquement un adaptateur de présentation provisoire : aucun schéma Mongoose ni énoncé complet n’est disponible dans le dépôt, donc les noms, relations et données de correction devront être alignés sur les modèles réels. La future API devra fournir la version pédagogique correspondant au passage du QCM.
-
-Le filtrage local vérifie la chaîne résultat → QCM → séance → module et le formateur de la séance et du module. Les références manquantes sont exclues. Cette vérification de maquette ne remplace pas les contrôles serveur : le backend devra authentifier le formateur, contrôler la propriété des séances et ne retourner que les résultats autorisés, effectuer les corrections et calculer les scores. Les bonnes réponses sont réservées à cet espace Formateur. Aucun backend, appel API, stockage navigateur, authentification, modification des notes ou suppression n’est ajouté.
-
-## Suivi des présences intégré aux séances
-
-L’œil de Mes séances ouvre les détails dans le même document `seances.html`, avec le lien Mes séances toujours actif. Le retour conserve les filtres, la page de résultats et restaure le focus. Les détails réutilisent les données de séance et les références de chapitre et élément existantes : module, date, horaires, durée, mode, tarif, capacité et nombre d’inscrits. Aucun fichier HTML indépendant de présence ou de détail n’est créé. Le lien Suivi des présences est retiré de la source unique de navigation, donc de toutes les pages Formateur.
-
-Le suivi apparaît pour `distance` et `hybride`, uniquement pour les destinataires participant à distance. Les séances en présentiel conservent leurs informations pédagogiques. Les tableaux sont en lecture seule, sans cases de pointage. Les exemples statiques de la séance 12 illustrent deux vérifications clôturées et des taux de 100 %, 50 % et 0 %. La séance hybride illustre l’absence de vérification ; une liste vide est également prise en charge. Les heures et délais des exemples ne définissent aucune règle métier. Aucun énoncé complet de l’objectif 10 ni schéma Mongoose ne permet de fixer la durée réglementaire de confirmation dans ce dépôt.
-
-`setSessionAttendanceData(sessionId, data)` est le point d’entrée d’affichage pour le futur chargement et les mises à jour reçues. Il vérifie la propriété locale de la séance. Les noms provisoires de présentation sont `sessionId`, `enrolledCount`, `learners[]` (`id`, `fullName`, `email`, `participationMode`) et `checks[]` (`id`, `startedAt`, `deadlineAt`, `closedAt`, `participants[]`). Chaque participant définit `learnerId`, `status` (`pending`, `confirmed`, `no-response`) et `confirmedAt`. Les identifiants de vérification permettent de fusionner les mises à jour sans effacer les anciennes vérifications. `learners` remplace le groupe courant ; un répertoire interne conserve les noms nécessaires aux anciennes vérifications. Les données pédagogiques sont référencées depuis Mes séances. Tous ces noms devront être mappés aux véritables modèles, sans prétendre définir un schéma backend.
-
-Le tableau suit par défaut la dernière vérification ; l’œil de l’historique permet d’en consulter une ancienne et un lien revient à la dernière. Le taux affiché suit la formule confirmations / vérifications auxquelles cet apprenant devait répondre × 100, à partir des listes de destinataires reçues. Une vérification active compte dans ce dénominateur ; sans vérification attendue, le taux est non renseigné (—). La définition définitive et le calcul de confiance devront être assurés par le backend. Les points de contrôle ne sont jamais remplacés au lancement d’un nouveau.
-
-Le compte à rebours dépend de `deadlineAt`. `serverNow` permet de corriger le décalage de l’horloge ; les instants doivent comporter un fuseau explicite. `timeZone` permet de formater les heures de la séance (Africa/Casablanca par défaut). À l’échéance, le compteur reste à zéro et les destinataires sans confirmation sont affichés Sans réponse ; aucune réponse ni clôture persistée n’est inventée. La page signale que la clôture serveur est attendue et bloque un autre lancement tant qu’une vérification reste ouverte. Les mises à jour reçues recalculent le tableau et l’historique ; le rafraîchissement du compteur ne génère aucune confirmation.
-
-`connectAttendanceLauncher(launchVerification)` accepte une vraie fonction de transport à intégrer ultérieurement. Elle recevra uniquement l’identifiant de séance et devra retourner les données autorisées contenant la vérification ouverte et son échéance. Aucun connecteur réseau ni fausse API n’est installé par défaut. Le lancement demeure désactivé sans connecteur, participants à distance, autorisation serveur `canStartVerification: true`, durée `confirmationWindowSeconds` strictement positive fournie par les règles réelles, et horaires serveur `startsAt` / `endsAt` englobant l’instant courant. Il est aussi bloqué pendant une requête ou une vérification déjà ouverte. Après un échec ou une réponse ambiguë, une actualisation serveur doit clarifier l’état avant un nouvel essai. La concurrence entre onglets/formateurs doit être bloquée atomiquement côté serveur.
-
-À connecter au backend : authentification et autorisations, règles exactes de l’objectif 10, création des vérifications, notifications des apprenants distants, réception et validation des confirmations dans le délai, clôture automatique, conservation durable de l’historique, calcul des taux et flux de mises à jour. Aucun lancement réussi, envoi de notification, confirmation automatique ou stockage navigateur n’est simulé. Les fonctions de présentation restent des adaptateurs locaux, pas des API.
+Le bilan complet des changements et des vérifications est dans [RAPPORT-SIMPLIFICATION.md](RAPPORT-SIMPLIFICATION.md).
 
 ## Ressources visuelles
 
@@ -400,43 +90,186 @@ Les photographies originales de la maquette n’étant pas fournies séparément
 
 Les portraits PNGimg sont proposés pour un usage non commercial sous CC BY-NC 4.0 ; prévoir leur remplacement par des photographies autorisées avant une exploitation commerciale.
 
+## Étape 4 : modules et contenus pédagogiques
 
-## Mes résultats aux QCM — Apprenant
+Le guide [backend/ETAPE-4.md](backend/ETAPE-4.md) décrit le modèle imbriqué, les virtuals de durée, les cinq routes, les fonctions, les exemples Postman et les tests réels. Aucune dépendance supplémentaire n’a été installée.
 
-`frontend/pages/apprenant/resultats-qcm.html` réutilise la navbar et la sidebar de `apprenant-navigation.js`, les statistiques, filtres, tableaux, pagination et modale communs. Le lien Mes résultats aux QCM est désormais accessible depuis toutes les pages Apprenant ; il reste la rubrique active du passage d’un QCM.
+Depuis l’étape 9, se connecter avec un formateur validé puis ouvrir Mes modules ou Ajouter un module. Aucun paramètre `formateur` n’est nécessaire ni utilisé pour prouver une identité.
 
-La source unique de l’historique de démonstration est `apprenant-qcm-results-store.js`. Chaque confirmation du passage ajoute un instantané de correction : identifiants de tentative/apprenant/inscription/QCM/séance/module, noms du module et du QCM, `submittedAt` ISO, `score`, `totalPoints` et `questions[]` (id, prompt, selectedAnswer ou null, correctAnswer, points, pointsEarned, isCorrect). Les points sont ceux de chaque question, calculés dans la correction existante. Une même tentative n’est ajoutée qu’une fois ; un nouveau passage constitue une nouvelle tentative. Il n’y a aucun second jeu de notes fictives : avant la première soumission, l’historique est vide.
+Les fichiers `module-commun.js`, `editeur-module.js` et `mes-modules.js` utilisent le helper Fetch `api.js`, les champs dynamiques de `formulaires.js` et les modales de `interfaces.js`. L’authentification est réalisée à l’étape 9. La validation administrative des modules est réalisée à l’étape 5.
 
-Le mécanisme est `sessionStorage`, clé versionnée `cfp.learner-qcm-results.demo.v1` : les résultats survivent aux navigations et rechargements dans le même onglet, mais ne constituent ni une session authentifiée ni une sauvegarde serveur. Si le navigateur bloque le stockage, un message précise que le résultat ne peut pas être conservé entre les pages. Utiliser de préférence le serveur statique du projet avec une origine stable ; les règles de stockage des fichiers locaux dépendent du navigateur. Aucune donnée de connexion n’est stockée.
+## Étape 5 : validation des modules
 
-Les résultats sont limités au contexte apprenant courant et triés par soumission décroissante. Recherche par module/titre sans distinction de casse ou d’accents, filtre module, réinitialisation et pagination de cinq résultats sont combinables. Les statistiques portent sur tout l’historique de cet apprenant : nombre, moyenne arithmétique des pourcentages individuels et meilleur pourcentage. Aucun seuil de réussite ou d’échec n’est inventé. Sans résultat, les deux pourcentages affichent un tiret.
+La page `frontend/pages/admin/validation-modules.html` consulte tous les modules réels, filtre dans MongoDB, affiche le programme complet dans le panneau existant et permet une validation ou un refus motivé. Seuls les modules en attente peuvent être traités. Une correction du formateur efface le motif et demande une nouvelle validation.
 
-L’œil ouvre un dialog natif centré et fermé par défaut. Toutes les questions de la correction soumise sont affichées en lecture seule, avec points pondérés, réponse sélectionnée, bonne réponse et états vert/rouge/gris également explicités par du texte. Les tableaux défilent horizontalement, la correction défile dans la modale. Fermer, X, Échap et clic extérieur ferment la fenêtre et restaurent le focus. Aucune modification ou suppression de note n’est proposée.
+GET `/modules/valides` exclut les modules non validés et ceux dont le formateur n’est pas validé. Les pages publiques restent inchangées jusqu’à la programmation des séances. Les routes administratives sont désormais réservées au rôle admin (étape 9).
 
-`setLearnerQcmResultsData(records, {learnerId, fullName, timeZone, demo})` est le point d’entrée pour afficher ultérieurement les résultats obtenus via Fetch. Il ne déclenche aucune requête et n’enregistre pas les données fournies. Retirer le chargement des démonstrations et remplacer la lecture du stockage par la réponse autorisée du backend existant lorsqu’il sera disponible. Le serveur devra authentifier l’apprenant, autoriser l’accès, corriger et enregistrer les soumissions, puis fournir les instantanés de correction correspondants. Le filtrage local et le stockage de démonstration ne sont pas des contrôles de sécurité. Aucun modèle Mongoose ni route Express n’est modifié.
+Voir [backend/ETAPE-5.md](backend/ETAPE-5.md) pour les fonctions, les routes, les exemples Postman, les fichiers modifiés et les **47 tests d’intégration réussis**. `module-affichage.js` partage les durées et messages entre les espaces Formateur et Admin. Aucune dépendance ajoutée.
+
+## Étape 6 : programmation des séances
+
+La page `/pages/formateur/programmer-seance.html` programme une séance avec un module validé et une sélection de ses éléments. `/pages/formateur/seances.html` propose la consultation, les filtres, la modification et la suppression des séances futures.
+
+Les deux pages utilisent le même formulaire dans `formulaire-seance.js`, les calculs/affichages de `seance-commun.js` et les helpers existants. Mes séances actualise ses vues et son tableau après les opérations sans recharger le document. Les deux durées (programmée et pédagogique estimée) sont distinctes ; seuls les identifiants des contenus sélectionnés sont enregistrés.
+
+Le backend vérifie les créneaux, le fuseau Africa/Casablanca, les propriétaires, les modules/formateurs validés et les références utilisées. Voir [backend/ETAPE-6.md](backend/ETAPE-6.md) pour les modèles, fonctions, routes, exemples Postman et **59 tests d’intégration réussis**. Aucune dépendance ajoutée. La consultation publique complète et les inscriptions restent pour les étapes suivantes.
+
+## Étape 7 : catalogue public
+
+L’accueil, le catalogue `frontend/pages/public/formations.html` et le détail `frontend/pages/public/detail-formation.html?id=IDENTIFIANT_MODULE` utilisent les données MongoDB réelles. Le catalogue affiche les modules validés de formateurs validés, même sans séance réservable. Il vérifie les références et applique les filtres côté serveur. Les séances futures non annulées avec des places disponibles sont associées à chaque formation. Les critères tarif/date/mode doivent correspondre à une même séance.
+
+Voir [backend/ETAPE-7.md](backend/ETAPE-7.md) pour les quatre routes publiques, fonctions, exemples Postman et les **72 tests backend réussis**, ainsi que les contrôles navigateur en 375, 768 et 1536 px. Les identifiants des séances choisies sont conservés pour la prochaine étape, sans inscription simulée. Les compteurs fictifs ont été retirés. Aucune dépendance ajoutée.
+
+## Étape 8 : inscriptions des apprenants
+
+Les comptes Apprenant et les inscriptions aux séances sont enregistrés dans MongoDB. Les pages Mes inscriptions, Mes prochaines séances, Historique des séances, Liste des inscrits et Gestion des apprenants utilisent les données réelles avec Fetch. Le programme consulté correspond uniquement aux éléments sélectionnés pour la séance. Les séances réservées et leurs contenus sont protégés.
+
+Depuis la fiche formation, sélectionner une séance ouvre son récapitulatif et son programme. Le visiteur choisit « Se connecter » ou « Créer un compte » ; le paramètre `seance` permet de revenir automatiquement à la même séance après connexion. L'apprenant connecté confirme avec son compte existant, choisit son mode si les deux sont proposés, puis rejoint « Mes inscriptions ». La réservation apparaît aussi dans son tableau de bord et dans la liste des inscrits du formateur. Un message remplace le bouton si le compte est déjà inscrit.
+
+**Configuration nécessaire :** les réservations utilisent MongoDB Atlas via `MONGODB_URI` dans `backend/.env`. Le JWT HttpOnly fournit l'identité et le rôle au serveur. L'index unique apprenant-séance empêche les doublons ; la transaction MongoDB réserve la place et crée l'inscription ensemble, y compris lors de demandes simultanées. Aucun paiement ni stockage local d'identité n'est ajouté.
+
+Voir [backend/ETAPE-8.md](backend/ETAPE-8.md) pour la configuration locale du replica set, tous les fichiers, modèles, fonctions, routes, exemples Postman et limites. **83 tests backend réussis** sur le replica set de test, ainsi que le parcours navigateur réel et les contrôles responsive à 375, 768 et 1536 px. Le refus sur standalone a également été testé.
+
+Les identifiants provisoires de cette étape ont été retirés à l'étape 9. La consultation utilise maintenant le compte authentifié et les routes `/inscriptions/mes-inscriptions` et `/inscriptions/mes-inscrits`.
+
+## Étape 9 : authentification et rôles
+
+Un seul formulaire de connexion dessert Administrateur, Formateur et Apprenant. Le rôle est déterminé par le modèle trouvé dans MongoDB. Un JWT limité à 8 heures est envoyé uniquement dans un cookie HttpOnly. Les routes privées vérifient le rôle et le propriétaire ; les identifiants envoyés par le client ne déterminent plus l'identité.
+
+Dans `backend/.env`, une clé JWT aléatoire a été générée localement sans être affichée ni ajoutée au dépôt. Pour créer votre premier administrateur, renseigner `ADMIN_NOM`, `ADMIN_PRENOM`, `ADMIN_EMAIL` et `ADMIN_MOT_DE_PASSE` dans ce fichier privé, puis lancer :
+
+```powershell
+cd backend
+npm run creer-admin
+npm start
+```
+
+Le script conserve le mot de passe si cet administrateur existe déjà. Aucun administrateur par défaut n'est créé au démarrage.
+
+**96 tests backend réussis**, sans échec ni test ignoré, sur le replica set isolé. Les parcours Chrome des trois rôles et de toutes les pages privées ont également été vérifiés.
+
+Voir [backend/ETAPE-9.md](backend/ETAPE-9.md) pour les fichiers, fonctions, routes par rôle, cookies, CORS/CSRF, exemples Postman, tests et limites. Le parcours de séance est repris après création du compte et connexion. Les QCM sont traités à l’étape 10 ; les évaluations par étoiles, présences et tableaux de bord complets restent hors périmètre. Le MongoDB standalone original est conservé ; les réservations nécessitent toujours la configuration décrite à l'étape 8.
+
+## Étape 10 : évaluations pédagogiques QCM
+
+Les quatre pages QCM existantes utilisent les données MongoDB et les routes protégées. Le Formateur crée un questionnaire complet pour une de ses séances, puis consulte ses résultats. L’Apprenant accède aux QCM depuis les détails de ses inscriptions, dès le début de la séance, et consulte sa correction après soumission.
+
+Les bonnes réponses sont absentes du JSON avant le passage. Le score utilise les points des questions et est calculé exclusivement côté backend. Une seule tentative est autorisée par apprenant et par QCM, grâce à un index unique et aux vérifications du serveur. La clé de soumission autorise uniquement la répétition identique du même envoi après une erreur réseau. Les QCM passés et les séances référencées sont protégés.
+
+**109 tests backend réussis** sur le replica set isolé, ainsi que le parcours Chrome réel et les contrôles responsive.
+
+Voir [backend/ETAPE-10.md](backend/ETAPE-10.md) pour les modèles imbriqués, fonctions, routes, exemples Postman, fichiers, tests et limites. Aucune dépendance ajoutée. Les évaluations par étoiles, présences et tableaux de bord complets restent hors périmètre.
 
 
-## Mes évaluations — Apprenant
+## Étape 11 : évaluation des séances par les apprenants
 
-`frontend/pages/apprenant/evaluations.html` réutilise les composants de navigation uniques, le lien actif automatique, les statistiques, filtres, tableaux, pagination et dialog communs. Ses adaptations sont dans `apprenant-evaluations.css` et ses interactions dans `apprenant-evaluations.js`. Le calcul des horaires a été extrait sans changement fonctionnel dans `apprenant-seances-utils.js`, désormais partagé avec Mes inscriptions et Mes prochaines séances.
+La page **Mes évaluations** utilise les inscriptions et évaluations réelles du compte connecté. Après confirmation de la participation en présentiel par le formateur, une séance terminée peut recevoir une note entière de 1 à 5 et un commentaire facultatif. Le tableau s'actualise sans rechargement et propose ensuite une consultation en lecture seule. L'index unique empêche les doublons, y compris simultanés.
 
-Le catalogue commun `apprenant-inscriptions-data.js` contient deux séances passées supplémentaires (Web du 25 décembre 2026 et MongoDB du 27 décembre 2026) et leurs inscriptions. Les trois séances de janvier restent inchangées. Les preuves de participation simulées sont séparées dans `apprenant-evaluations-data.js` : `learnerId`, `sessionId`, `participated: true`. Une inscription seule, une absence de preuve, une valeur différente de true, une séance future ou en cours ne permettent pas d’évaluer. Aucun avis n’est ajouté artificiellement à l’ouverture : les deux séances passées commencent non évaluées.
+Le Formateur confirme la participation dans la modale existante de **Liste des inscrits** et consulte uniquement la moyenne de ses propres séances. Une inscription ne vaut jamais preuve de présence. Le critère de participation à distance est complété à l'étape 12. Aucun avis public, édition ou suppression d'évaluation n'est ajouté.
 
-La liste contient seulement les séances terminées de l’apprenant ayant une participation confirmée. Recherche par module ou formateur sans distinction de casse ou d’accents, filtre module, filtre Évaluées/À évaluer, réinitialisation et pagination de cinq lignes sont combinables. Les statistiques portent sur toute la liste admissible, indépendamment des filtres : moyenne des notes attribuées, séances évaluées et restant à évaluer. Une vérification périodique actualise la liste aux frontières horaires, dans le fuseau du contexte apprenant.
+**120 tests backend réussis, aucun échec ni test ignoré**, sur le replica set isolé, dont **11 nouveaux tests d'évaluations**. **30 contrôles Chrome réussis**, avec vérification à 375, 768 et 1536 px ; les ressources et identifiants des **25 pages HTML** sont valides. Les **11 tests ciblés** réussissent aussi sur le MongoDB standalone original, avec préparation explicite des inscriptions de test. Les tests de préparation antérieurs à cette étape ont également réussi (103 sur le MongoDB standalone, où les scénarios transactionnels ne s'exécutent pas).
 
-La modale fermée par défaut permet de sélectionner une note entière de 1 à 5 via cinq radios en étoiles (jaunes/grises, accessibles au clavier). Le commentaire est facultatif. Sans note, l’envoi est désactivé. Après confirmation, la fenêtre se ferme, le message de démonstration apparaît et le tableau passe à Voir avec les étoiles ; les statistiques sont recalculées. La consultation est strictement en lecture seule, avec date de l’évaluation et commentaire lorsqu’ils existent, sans modification ou suppression. Annuler, X, Échap et le clic extérieur ferment la fenêtre ; le focus est restauré sur la ligne correspondante.
-
-Le dépôt `apprenant-evaluations-store.js` utilise sessionStorage, comme les résultats QCM, avec la clé versionnée `cfp.learner-evaluations.demo.v1`. Les enregistrements contiennent uniquement `id`, `learnerId`, `sessionId`, `rating`, `comment`, `submittedAt`. Les notes ne peuvent être ajoutées qu’une fois par couple apprenant/séance ; les statistiques ne sont pas stockées. Le rechargement dans le même onglet conserve les avis. Si la lecture du stockage échoue, l’envoi est bloqué pour éviter un doublon ; si l’écriture échoue, l’avis reste affiché sur la page avec un avertissement explicite de non-conservation. Aucun mot de passe n’est enregistré.
-
-`setLearnerEvaluationsData(records, {learnerId, fullName, timeZone, serverNow, enrollments, sessions, modules, trainers, participations, demo, submitEvaluation})` prépare l’intégration Fetch. Sans mode demo ni fonction de transport, la consultation reste disponible et l’envoi est désactivé. La fonction de transport réelle recevra `{enrollmentId, sessionId, rating, comment}` et devra retourner l’évaluation confirmée. Une erreur conserve le brouillon et ne simule aucun succès. Les doubles clics et fermetures sont bloqués pendant l’envoi. `getLearnerSessionEvaluationAverage(sessionId)` calcule également la moyenne des notes reçues et leur nombre depuis les évaluations autorisées disponibles, sans ajouter d’attribut. Pour une moyenne globale en production, fournir toutes les données autorisées nécessaires ou effectuer ce calcul côté serveur.
-
-À l’intégration backend, remplacer la lecture du dépôt de démonstration et les preuves simulées par des données autorisées. Le serveur devra vérifier l’identité, l’inscription, la participation effective, la fin de séance, la note entière 1–5 et l’unicité apprenant/séance de façon atomique. Les vérifications frontend ne remplacent pas ces règles serveur. Aucun modèle, collection, route, endpoint, paiement, QCM ou autre fonctionnalité n’est ajouté par cette page.
+Voir [backend/ETAPE-11.md](backend/ETAPE-11.md) pour le modèle, les routes et leurs rôles, les fonctions, tous les fichiers créés/modifiés, les exemples Postman et les limites. Aucune dépendance ajoutée ; aucun fichier supprimé pendant cette étape. Le MongoDB original reste conservé et les nouvelles réservations nécessitent toujours un replica set ou Atlas.
 
 
-## Historique des séances — Apprenant
+## Étape 12 : vérification ponctuelle de présence à distance
 
-`frontend/pages/apprenant/historique-seances.html` est une interface statique HTML/CSS. Elle réutilise les emplacements de navigation et les deux scripts communs existants (`apprenant-navigation.js` et `dashboard.js`) uniquement pour afficher la navigation unique, le lien actif et le menu responsive. Aucun script de données ou de logique métier n’est chargé par cette page. Le lien Historique des séances est désormais actif dans la sidebar de tout l’espace Apprenant.
+Le Formateur validé ouvre **Mes séances**, consulte une séance en cours à distance ou mixte, puis clique sur **Vérifier la présence**. Le délai est configurable de 1 à 600 secondes (60 par défaut), sans dépasser la fin de séance. Le dernier contrôle affiche trois indicateurs (apprenants concernés, présences confirmées et sans réponse), le compte à rebours actif et un tableau Nom et prénom / Statut. Les statuts « Présent », « En attente » et « Sans réponse » se mettent à jour sans rechargement. L’historique détaillé reste enregistré dans MongoDB et utilisé pour calculer les taux, sans tableau d’historique dans cette interface. Un index unique partiel empêche les demandes actives simultanées.
 
-Le tableau contient cinq exemples de séances terminées, du 27 au 15 décembre 2026, classés par date décroissante. Colonnes : numéro, module, formateur, date, horaire, durée et mode. Le compteur correspond aux cinq lignes visibles ; la pagination statique présente la page 1 avec des flèches désactivées. Les champs de recherche et de filtre ainsi que Réinitialiser sont visuels et désactivés dans cette étape. Les tableaux défilent horizontalement sur petit écran. Les seules adaptations sont dans `apprenant-historique.css` ; navbar, sidebar, filtres, tableau et pagination réutilisent les styles existants.
+Le script commun `presence-apprenant.js` est chargé dans toutes les pages de l'espace apprenant. Une interrogation Fetch toutes les 2 secondes relit ses inscriptions à distance, détecte les contrôles actifs et ouvre une unique modale avec compte à rebours et le bouton « Je suis présent ». La réponse est enregistrée atomiquement pour son compte ; les doublons et les réponses tardives sont refusés. Les réponses, les dates d'envoi et d'expiration permettent de retrouver durablement « Sans réponse », sans enregistrer de faux justificatif de présence. Les requêtes sont interrompues lorsque la page est quittée.
 
-Aucun détail, modale, colonne d’action, indicateur de présence, recherche, filtrage, pagination JavaScript, stockage navigateur ou appel réseau n’est ajouté. Les lignes sont écrites dans le HTML et ne modifient pas le jeu de données des autres pages. La logique et sa future intégration Fetch seront réalisées ultérieurement avec le backend autorisé ; aucun endpoint, modèle ou route n’est inventé.
+Au moins une confirmation à distance permet d'évaluer la séance après sa fin. Cette confirmation reste ponctuelle et ne prouve pas une présence continue. Aucune visioconférence, surveillance ou notification système hors navigateur n'est ajoutée.
+
+**134 tests backend réussis**, aucun échec ni test ignoré, sur le replica set temporaire isolé, dont **14 nouveaux tests de présence**. **35 contrôles Chrome réussis**, incluant notification, expiration, non-répétition, historique, arrêt des requêtes, évaluations et affichage à 375, 768 et 1536 px. Les 114 tests des étapes précédentes avaient également réussi sur le MongoDB standalone avant les changements. Les 14 nouveaux tests passent aussi sur ce MongoDB original, avec des inscriptions de test préparées explicitement. Les ressources et identifiants des 25 pages HTML sont valides.
+
+Voir [backend/ETAPE-12.md](backend/ETAPE-12.md) pour la liste des fichiers, le modèle, les cinq routes, le fonctionnement des notifications, les exemples Postman et les limites. Aucune dépendance ajoutée, aucun fichier supprimé et aucune donnée existante effacée. Le service MongoDB original reste conservé ; seules les réservations de places nécessitent toujours le replica set ou Atlas de l'étape 8.
+
+
+## Étape 13 : tableaux de bord réels
+
+Les pages Administrateur, Formateur et Apprenant chargent leurs données avec les trois routes GET `/tableau-bord/admin`, `/tableau-bord/formateur` et `/tableau-bord/apprenant`. Les rôles, propriétaires et informations utilisateur sont vérifiés côté serveur. Les compteurs sont calculés dans MongoDB, les listes sont limitées à cinq éléments et les séances sont classées chronologiquement.
+
+Les blocs et tableaux existants sont conservés. Les statistiques complémentaires utilisent les mêmes blocs ou des résumés sans nouveaux cadres. Les exemples fictifs sont retirés ; les listes vides et les erreurs réseau affichent des messages, sans données de remplacement. Le nombre d'Apprenants distincts est séparé du nombre d'inscriptions. Les liens conduisent uniquement aux pages existantes.
+
+Les champs optionnels `Formateur.dateInscription` et `Module.dateSoumission` enregistrent les dates des nouvelles opérations côté serveur. Les documents antérieurs ne sont pas réécrits et leurs dates inconnues restent indiquées comme non renseignées.
+
+Voir [backend/ETAPE-13.md](backend/ETAPE-13.md) pour les fichiers, les requêtes, les trois routes, la définition des QCM disponibles, les états d'erreur et les limites. Aucun modèle TableauBord, collection, page ou dépendance n'est créé. Aucun fichier ni donnée existante n'est supprimé.
+
+
+Vérification finale de l'étape 13 : **138 tests backend réussis**, aucun échec, et **91 contrôles Chrome réussis** pour les trois rôles. Les **25 pages HTML** ont été vérifiées (ressources et identifiants). La suite a été exécutée sur le MongoDB standalone habituel ; les scénarios de réservation nécessitant des transactions ne sont pas lancés dans cette configuration. Aucun succès de réservation n'est simulé. Les données de test ont été nettoyées sans toucher aux données existantes.
+
+
+## Corrections des parcours séances, présences et QCM
+
+- Les séances futures d'un formateur et d'un module validés sont directement proposées dans le catalogue ; aucune validation supplémentaire de séance n'est ajoutée. Le catalogue et le détail se rafraîchissent toutes les 15 secondes. Les inscriptions personnelles restent distinctes des séances disponibles.
+- La programmation et la modification utilisent le même sélecteur d'heures et de minutes en 24 heures. Les valeurs envoyées au backend sont des chaînes HH:mm. La durée programmée est calculée en minutes ; un avertissement non bloquant signale un contenu pédagogique estimé plus long, conformément à la distinction des deux durées dans l'énoncé.
+- Le contrôle de présence fonctionne dans tout l'espace apprenant et au-dessus des détails d'une séance. Une confirmation est réservée aux inscrits à distance et à une vérification non expirée. Le formateur consulte les heures, les réponses et le taux individuel depuis sa page existante.
+- Les actions « Passer le QCM » et « Voir mon résultat » sont affichées dans les listes d'inscriptions et les détails. Leur disponibilité est relue toutes les 3 secondes. Le backend autorise l'accès dès le début de la séance, uniquement aux inscrits, et conserve les bonnes réponses jusqu'à la soumission.
+- Les résultats existants sont conservés. L'index unique apprenant/QCM interdit les nouvelles tentatives ; les renvois identiques restent idempotents. Aucune dépendance, collection ni page n'est ajoutée.
+
+Les tests utilisent de nouvelles bases Atlas isolées et ne suppriment pas les données de l'application. `npm test` lance les tests backend ; `npm run verifier-base` contrôle les références et les index en lecture seule. Le backend doit être redémarré après une modification de ses contrôleurs ou de ses modèles ; les changements frontend nécessitent un rechargement du navigateur.
+
+
+### Fichiers concernés par ces corrections
+
+| Partie | Fichiers modifiés |
+| --- | --- |
+| Publication | `frontend/js/formations.js`, `frontend/js/detail-formation.js` |
+| Horaires | `frontend/js/formulaire-seance.js`, `frontend/css/programmer-seance.css` |
+| Présences communes | `frontend/js/presence-apprenant.js`, `frontend/js/presence-formateur.js`, `frontend/css/authentification.css` et les sept pages de `frontend/pages/apprenant/` |
+| Actions et passage QCM | `frontend/js/qcm-affichage.js`, `frontend/js/apprenant-inscriptions.js`, `frontend/js/passer-qcm.js`, `frontend/js/resultats-qcm.js` |
+| Sécurité des résultats | `backend/controllers/qcmController.js`, `backend/controllers/resultatQcmController.js`, `backend/models/ResultatQcm.js` |
+| Vérifications | `backend/tests/qcm.test.js`, `backend/scripts/testerProjet.js` |
+| Documentation | `README.md` |
+
+Validation exécutée : **157 tests backend réussis, zéro échec, zéro test ignoré**, et **18 contrôles navigateur réussis** avec HTTP et MongoDB Atlas réels. Les contrôles couvrent notamment la publication, l'inscription, le choix des horaires à la souris, les notifications depuis les sept pages apprenant, leur non-répétition, la confirmation, l'expiration réelle, le taux individuel, la création et le passage du QCM, la confidentialité, la correction, la persistance et le refus d'une seconde soumission. Les 25 pages ont également été vérifiées pour les identifiants uniques et les scripts présents.
+
+Les phases « séance future » puis « séance en cours » ont été réalisées en modifiant uniquement les dates des fixtures dans les bases Atlas de test. Les délais de présence ont réellement expiré ; les appels API et les confirmations n'ont pas été simulés. Les bases de test ont été nettoyées après exécution. L'index unique apprenant/QCM a été créé dans la base de l'application après vérification de l'absence de doublons, sans supprimer de document.
+
+Limite normale : les confirmations nécessitent une page apprenant ouverte et une connexion au serveur. Il s'agit de notifications dans le site, sans notification système ni visioconférence. Les durées pédagogique et programmée peuvent différer ; le message de compatibilité est un conseil et non une nouvelle interdiction métier.
+
+
+Vérification finale de la base applicative après création de l'index : **0 index manquant, 0 référence manquante, 0 incohérence pédagogique** avec `npm run verifier-base`. Le serveur local a été redémarré manuellement et son point d'entrée répond en HTTP 200. Le redémarrage automatisé avait été refusé par la politique d'exécution de l'environnement ; aucune suppression de données applicatives n'a été utilisée pour résoudre ce blocage.
+
+
+### Programmation à toute date et petit sélecteur horaire
+
+La programmation accepte maintenant les dates passées, le jour courant et les dates futures. La limite minimale du calendrier et la condition de début obligatoire dans le futur ont été retirées. La validité de la date, le format HH:mm, la fin après le début le même jour et les conflits du formateur restent vérifiés.
+
+Le choix d'horaire est un petit panneau ancré sous le champ, partagé par la programmation et la modification. Les heures et les minutes sont sélectionnées sur 24 heures ; la durée se recalcule au changement. Le panneau se ferme avec OK, Échap ou un clic à l'extérieur. Les séances disponibles à la réservation dans le catalogue restent distinctes des séances passées ajoutées à l'historique du formateur.
+
+
+## Diagnostic de publication : créneau enregistré et créneau réservable
+
+Le catalogue public affiche tous les modules validés de formateurs validés, indépendamment de leurs séances. Seules les séances futures non annulées et non complètes sont proposées à l’inscription dans la fiche. Autoriser l'enregistrement d'une séance passée ou déjà commencée ne la rend pas réservable. Les références et les validations pédagogiques restent obligatoires ; aucune validation administrative de séance n'est ajoutée.
+
+Le formulaire affiche maintenant la date et l'heure du centre (`Africa/Casablanca`) ainsi qu'une indication de publication avant l'enregistrement. La réponse POST/PUT confirme explicitement si la séance est publiée ou enregistrée sans être proposée à l'inscription. Cette information est calculée, sans nouveau champ en base. Les réponses publiques et les requêtes du catalogue utilisent `no-store` pour relire les disponibilités. Le catalogue vide signale l’absence de formations validées ou de résultats correspondant aux filtres. Une fiche sans créneau réservable conserve son programme et son formateur avec le message « Aucune séance disponible pour le moment ».
+
+Fichiers concernés : `backend/controllers/seanceController.js`, `backend/routes/formationRoutes.js`, `frontend/js/formulaire-seance.js`, `frontend/js/formations.js`, `backend/tests/seances.test.js`, `backend/tests/formations.test.js` et ce README.
+
+Validation de cette correction : **27 tests backend réussis, zéro échec**, puis un véritable parcours navigateur avec création du formateur et du module, validations administratives via les routes protégées, programmation future, consultation anonyme, consultation avec un compte apprenant, inscription, lecture chez le formateur et vérification directe des références dans Atlas. Le compte administrateur de test a été créé par le script existant `creer-admin`. Aucune validation n'a été forcée en modifiant les documents. Les tests ont utilisé une base Atlas isolée ; les données de l'application et les horaires existants n'ont pas été déplacés pour remplir artificiellement le catalogue.
+
+
+## Visibilité des formations et disponibilité des séances
+
+La validation du module et du formateur détermine la publication de la formation. L’existence d’une séance n’est pas une condition de publication. La recherche par texte, domaine, sous-domaine et formateur conserve donc les formations sans séance. Les filtres explicites de tarif, date et mode recherchent une séance réservable correspondant à tous ces critères.
+
+Les horaires sont comparés dans le fuseau `Africa/Casablanca`. Les séances commencées, terminées, annulées (`annulee: true`) ou complètes ne sont pas listées dans la fiche publique. Le contrôle côté serveur refuse aussi une inscription à une séance terminée ou annulée. Les inscriptions et séances historiques restent enregistrées. Aucun écran ou endpoint d’annulation n’est ajouté.
+
+Les cartes et fiches gèrent une liste de séances vide sans prix `Infinity`, sans supprimer le programme ni les informations du formateur. Les boutons d’inscription sont alors indisponibles. Une nouvelle séance future apparaît lors du rafraîchissement automatique existant.
+
+Vérification de cette séparation : **38 tests backend réussis, aucun échec**, sur les formations, la programmation et les inscriptions (base Atlas isolée). Le parcours Chrome réel a vérifié la visibilité sans séance, avec une séance terminée, puis avec un créneau futur, la consultation anonyme et apprenant, l’inscription, les listes apprenant/formateur et le refus des séances terminées/annulées. Les tests couvrent aussi les contenus en attente/refusés, les filtres, les historiques et les réservations simultanées. Sur l’instance locale redémarrée, le catalogue et le détail du module existant ont été consultés sans authentification et sans erreur JavaScript. L’audit en lecture seule de la base de l’application retourne zéro anomalie ; aucune donnée existante n’a été modifiée par ces vérifications.
+
+
+## Confirmation de présence : horloge de référence
+
+Les dates d’ouverture, d’expiration et de confirmation utilisent toutes l’heure du serveur Express. Le filtre atomique MongoDB compare `dateExpiration` à cette même date transmise par Express, sans utiliser `$$NOW` (heure du serveur Atlas). Le diagnostic a mesuré environ 59 minutes de décalage entre les deux serveurs : l’ancien filtre Atlas refusait ainsi une confirmation encore valide selon le compte à rebours et le serveur applicatif.
+
+Le compte à rebours est synchronisé avec `heureServeur` et utilise le temps écoulé du navigateur (`performance.now()`), indépendamment de son fuseau horaire. Une confirmation enregistrée arrête le compteur, désactive le bouton, affiche « Présence confirmée avec succès » puis ferme la fenêtre après 1,5 seconde. Les sondages ne remplacent plus ce succès par une expiration. Une confirmation réalisée dans un autre onglet est également reconnue. À expiration, un seul message est affiché et le bouton est désactivé. Les écritures atomiques empêchent les réponses multiples.
+
+Les réponses des routes de présence utilisent `Cache-Control: no-store` ; le suivi formateur relit les données sans cache. Le script de notification reste commun aux sept pages apprenant, sans changement de design ni de modèle MongoDB.
+
+Vérification de cette correction : **14 tests backend réussis, aucun échec**, sur une base Atlas isolée. Le parcours Chrome a réellement attendu l’expiration d’un contrôle de 60 secondes : un apprenant confirme avant expiration, un autre ne répond pas. La première réponse est persistée une seule fois et apparaît chez le formateur ; la seconde est refusée après expiration (HTTP 410). Le compteur confirmé reste arrêté après les 60 secondes et la notification conserve un seul message d’expiration pour l’apprenant sans réponse. La confirmation dans un autre onglet est reconnue. Aucun appel API ni délai n’a été simulé ; seules les dates de la séance de test isolée ont été placées en cours pour permettre le contrôle. Les données de l’application ont uniquement été consultées.
+
+
+Simplification du suivi formateur : retrait du tableau d’historique détaillé et de « Vérification consultée », trois indicateurs et tableau Nom et prénom / Statut uniquement. Le dernier contrôle est actualisé automatiquement toutes les deux secondes ; les attentes deviennent « Sans réponse » à l’expiration. Vérification réelle dans Chrome sur Atlas isolé : confirmation persistée, compteurs 2/1/1, expiration après 60 secondes, deux contrôles conservés avec des taux individuels 1/2 = 50 %, affichage mobile et notification globale apprenant. Aucun changement backend ou de données existantes.

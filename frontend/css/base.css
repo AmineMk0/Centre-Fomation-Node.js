@@ -1,6 +1,7 @@
+/* Styles base : composants et adaptations de la page. */
 *,
-*::before,
-*::after {
+::before,
+::after {
   box-sizing: border-box;
 }
 html {
@@ -60,10 +61,12 @@ button {
 ::selection {
   background: #c5dcff;
 }
-.container {
+/* Largeur du contenu, commune à toutes les pages. */
+.conteneur {
   width: min(var(--container-width), calc(100% - 80px));
   margin-inline: auto;
 }
+/* Texte disponible pour les lecteurs d’écran. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -75,7 +78,7 @@ button {
   white-space: nowrap;
   border: 0;
 }
-.skip-link {
+.lien-evitement {
   position: fixed;
   top: -100px;
   left: 1rem;
@@ -84,11 +87,11 @@ button {
   padding: 1rem;
   border-radius: 0.5rem;
 }
-.skip-link:focus {
+.lien-evitement:focus {
   top: 1rem;
 }
 @media (max-width: 600px) {
-  .container {
+  .conteneur {
     width: calc(100% - 36px);
   }
 }
@@ -97,8 +100,8 @@ button {
     scroll-behavior: auto;
   }
   *,
-  *::before,
-  *::after {
+  ::before,
+  ::after {
     transition: none !important;
   }
 }

@@ -1,0 +1,54 @@
+/* Compléments communs aux interfaces QCM existantes. */
+.contenu [hidden],
+dialog [hidden] {
+  display: none !important;
+}
+.qcm-correction-table {
+  min-width: 750px;
+}
+.qcm-correction-table td,
+.qcm-table td,
+.modal h3 {
+  overflow-wrap: anywhere;
+}
+.qcm-table {
+  min-width: 760px;
+}
+.qcm-table .bouton-icone {
+  margin-right: 8px;
+}
+.qcm-mes-questionnaires {
+  margin-top: 32px;
+}
+.qcm-mes-questionnaires h2 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+.qcm-correcte {
+  color: #16703a;
+}
+.qcm-incorrecte {
+  color: #a32b38;
+}
+#qcm-detail h4 {
+  margin: 20px 0 10px;
+}
+#qcm-detail ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+#learner-session-qcm p {
+  margin: 10px 0;
+}
+.qcm-results-filtres {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+}
+@media (max-width: 600px) {
+  .qcm-results-filtres {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+.contenu .titre-page {
+  overflow-wrap: anywhere;
+}

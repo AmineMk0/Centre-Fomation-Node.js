@@ -1,6 +1,19 @@
-/* Les filtres, actions et pagination réutilisent formateur-lists.css. */
-.sessions-filters--with-status {
+/* Styles seances : composants et adaptations de la page. */
+.trainer-sessions-page .sessions-filters {
   grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+}
+.trainer-sessions-page #session-edition-view {
+  padding-top: 0;
+}
+@media (max-width: 1050px) {
+  .trainer-sessions-page .sessions-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .trainer-sessions-page .sessions-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .sessions-table {
   min-width: 1120px;
@@ -58,27 +71,29 @@
   font-size: 0.8125rem;
   font-weight: 500;
 }
-.session-list-status {
-  background: #eef1f6;
-  color: #47536a;
-}
 @media (max-width: 1050px) {
   .sessions-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .sessions-filters .trainer-list-search {
+  .sessions-filters .recherche-liste {
     grid-column: 1 / -1;
-  }
-  .sessions-filters--with-status .trainer-list-search {
-    grid-column: auto;
   }
 }
 @media (max-width: 600px) {
-  .sessions-filters,
-  .sessions-filters--with-status {
+  .sessions-filters {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sessions-filters .trainer-list-search {
+  .sessions-filters .recherche-liste {
     grid-column: auto;
+  }
+}
+
+/* Trois indicateurs simples pour le dernier contrôle de présence. */
+#presence-resume {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 600px) {
+  #presence-resume {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

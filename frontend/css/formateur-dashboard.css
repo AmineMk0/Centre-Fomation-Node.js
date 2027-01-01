@@ -1,4 +1,4 @@
-/* Présentation 55/45 spécifique au tableau de bord formateur. */
+/* Styles formateur-dashboard : composants et adaptations de la page. */
 .trainer-overview {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
@@ -9,7 +9,7 @@
 .trainer-sessions {
   min-width: 0;
 }
-.trainer-dashboard .dashboard-section-toolbar {
+.trainer-dashboard .espace-section-toolbar {
   gap: 12px;
 }
 .trainer-courses-table {
@@ -25,16 +25,16 @@
 .trainer-courses-table td {
   padding-inline: 12px;
 }
-.trainer-dashboard .dashboard-table-actions {
+.trainer-dashboard .actions-tableau {
   gap: 4px;
 }
-.trainer-dashboard .dashboard-icon-action {
+.trainer-dashboard .bouton-icone {
   width: 29px;
   height: 30px;
   border: 0;
-  background: transparent;
+  background: none;
 }
-.trainer-dashboard .dashboard-icon-action[href]:hover {
+.trainer-dashboard .bouton-icone[href]:hover {
   background: var(--color-light);
 }
 .trainer-sessions {
@@ -90,7 +90,7 @@
   width: 17px;
   text-align: center;
 }
-.trainer-dashboard .dashboard-empty .dashboard-text-link {
+.trainer-dashboard .message-vide .lien-texte {
   margin-top: 12px;
 }
 @media (max-width: 1250px) {
@@ -100,7 +100,7 @@
   .trainer-sessions {
     padding-left: 22px;
   }
-  .trainer-dashboard .dashboard-section-toolbar h2 {
+  .trainer-dashboard .espace-section-toolbar h2 {
     font-size: 1.125rem;
   }
 }
@@ -119,7 +119,7 @@
   .trainer-session-list {
     border-top: 0;
   }
-  .trainer-dashboard .dashboard-section-toolbar h2 {
+  .trainer-dashboard .espace-section-toolbar h2 {
     font-size: 1.25rem;
   }
 }
@@ -128,10 +128,10 @@
     margin-top: 30px;
     gap: 28px;
   }
-  .trainer-dashboard .dashboard-section-toolbar {
+  .trainer-dashboard .espace-section-toolbar {
     gap: 14px;
   }
-  .trainer-dashboard .dashboard-section-toolbar h2 {
+  .trainer-dashboard .espace-section-toolbar h2 {
     font-size: 1.2rem;
   }
   .trainer-session-list > li {

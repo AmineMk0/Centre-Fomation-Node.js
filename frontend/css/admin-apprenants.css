@@ -1,34 +1,34 @@
-/* La navigation, les champs, les tableaux et la pagination utilisent les styles existants. */
-.admin-learners-filters {
+/* Styles admin-apprenants : composants et adaptations de la page. */
+.apprenants-admin-filters {
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
   gap: 24px;
 }
-.admin-learners-table {
+.apprenants-admin-table {
   min-width: 940px;
 }
-.admin-learners-table th:first-child,
-.admin-learners-table td:first-child {
+.apprenants-admin-table th:first-child,
+.apprenants-admin-table td:first-child {
   width: 45px;
   text-align: center;
 }
-.admin-learners-table th:nth-child(2) {
+.apprenants-admin-table th:nth-child(2) {
   width: 22%;
 }
-.admin-learners-table tbody th {
+.apprenants-admin-table tbody th {
   font-weight: 600;
 }
-.admin-learners-table td:nth-child(3),
-.admin-learners-table td:nth-child(4) {
+.apprenants-admin-table td:nth-child(3),
+.apprenants-admin-table td:nth-child(4) {
   white-space: nowrap;
 }
-.admin-learners-table th:nth-child(5),
-.admin-learners-table td:nth-child(5) {
+.apprenants-admin-table th:nth-child(5),
+.apprenants-admin-table td:nth-child(5) {
   text-align: center;
 }
-.admin-learners-table th:last-child {
+.apprenants-admin-table th:last-child {
   width: 80px;
 }
-.admin-learner-session-count {
+.apprenant-admin-session-count {
   display: inline-block;
   min-width: 32px;
   padding: 3px 8px;
@@ -36,15 +36,15 @@
   background: #edf3fe;
   font-weight: 500;
 }
-.admin-learners-table .dashboard-icon-action {
+.apprenants-admin-table .bouton-icone {
   width: 34px;
   height: 32px;
   border: 1px solid #1763d4;
-  color: #0754dc;
+  color: var(--color-action);
   cursor: pointer;
 }
-.admin-learner-dialog {
-  width: min(820px, calc(100% - 32px));
+.modal-apprenant {
+  width: min(820px, 100% - 32px);
   max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 22px;
@@ -56,10 +56,10 @@
   box-shadow: none;
   font-size: 0.9375rem;
 }
-.admin-learner-dialog::backdrop {
-  background: rgb(4 21 54 / 30%);
+.modal-apprenant::backdrop {
+  background: rgba(4, 21, 54, 0.3);
 }
-.admin-learner-dialog-header {
+.apprenant-admin-dialog-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -67,121 +67,121 @@
   padding-bottom: 16px;
   border-bottom: 1px solid #d8deea;
 }
-.admin-learner-dialog-header h2 {
+.apprenant-admin-dialog-header h2 {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 1.25rem;
   font-weight: 600;
 }
-.admin-learner-dialog-header h2 > i {
-  color: #0754dc;
+.apprenant-admin-dialog-header h2 > i {
+  color: var(--color-action);
 }
-.admin-learner-dialog-header button {
+.apprenant-admin-dialog-header button {
   flex-shrink: 0;
   border-radius: 0;
 }
-.admin-learner-profile {
+.apprenant-admin-profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   gap: 24px;
   padding: 22px 0;
 }
-.admin-learner-identity {
+.apprenant-admin-identity {
   text-align: center;
 }
-.admin-learner-profile-icon {
+.apprenant-admin-profile-icon {
   display: inline-grid;
   place-items: center;
   width: 64px;
   height: 64px;
   border-radius: 50%;
   background: #edf3fe;
-  color: #0754dc;
+  color: var(--color-action);
   font-size: 1.7rem;
 }
-.admin-learner-identity h3 {
+.apprenant-admin-identity h3 {
   margin-top: 12px;
   font-size: 1.125rem;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.admin-learner-personal {
+.apprenant-admin-personal {
   display: grid;
   gap: 14px;
   align-content: center;
   padding-left: 22px;
   border-left: 1px solid #d8deea;
 }
-.admin-learner-personal > div {
+.apprenant-admin-personal > div {
   display: grid;
   grid-template-columns: 115px minmax(0, 1fr);
   gap: 10px;
 }
-.admin-learner-personal dt {
+.apprenant-admin-personal dt {
   color: var(--color-muted);
   font-size: 0.875rem;
 }
-.admin-learner-personal dd {
+.apprenant-admin-personal dd {
   margin: 0;
   overflow-wrap: anywhere;
 }
-.admin-learner-enrollments-title {
+.apprenant-admin-enrollments-title {
   padding-top: 18px;
   margin-bottom: 14px;
   border-top: 1px solid #d8deea;
   font-size: 1.125rem;
   font-weight: 600;
 }
-.admin-learner-enrollments-table {
+.apprenant-admin-enrollments-table {
   min-width: 720px;
 }
-.admin-learner-enrollments-table th,
-.admin-learner-enrollments-table td {
+.apprenant-admin-enrollments-table th,
+.apprenant-admin-enrollments-table td {
   padding: 9px 10px;
 }
-.admin-learner-enrollments-table tbody th {
+.apprenant-admin-enrollments-table tbody th {
   font-weight: 500;
 }
-.admin-learner-enrollments-table td:nth-last-child(-n + 2) {
+.apprenant-admin-enrollments-table td:nth-last-child(-n + 2) {
   white-space: nowrap;
 }
-.admin-learner-dialog-actions {
+.apprenant-admin-dialog-actions {
   display: flex;
   justify-content: flex-end;
   margin-top: 22px;
 }
-.admin-learner-dialog-actions .button {
+.apprenant-admin-dialog-actions .bouton {
   min-height: 40px;
   padding: 9px 22px;
   border-radius: 0;
   font-size: 0.9375rem;
 }
 @media (max-width: 1000px) {
-  .admin-learners-filters {
+  .apprenants-admin-filters {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .admin-learners-filters .button {
+  .apprenants-admin-filters .bouton {
     justify-self: start;
   }
 }
 @media (max-width: 600px) {
-  .admin-learners-filters {
+  .apprenants-admin-filters {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  .admin-learner-dialog {
+  .modal-apprenant {
     padding: 16px;
   }
-  .admin-learner-profile {
+  .apprenant-admin-profile {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .admin-learner-personal {
+  .apprenant-admin-personal {
     padding-left: 0;
     border-left: 0;
   }
-  .admin-learner-personal > div {
+  .apprenant-admin-personal > div {
     grid-template-columns: 100px minmax(0, 1fr);
   }
 }

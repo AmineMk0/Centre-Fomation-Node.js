@@ -1,22 +1,22 @@
-/* Navigation, filtres, tableau et pagination utilisent les composants communs. */
-.learner-history-filters {
+/* Styles apprenant-historique : composants et adaptations de la page. */
+.historique-filters {
   margin-top: 28px;
 }
-.learner-history-table {
+.historique-table {
   min-width: 1000px;
 }
-.learner-history-table th:first-child,
-.learner-history-table td:first-child {
+.historique-table th:first-child,
+.historique-table td:first-child {
   width: 38px;
   text-align: center;
 }
-.learner-history-table tbody th {
+.historique-table tbody th {
   font-weight: 500;
 }
-.learner-history-table td:nth-child(n + 4) {
+.historique-table td:nth-child(n + 4) {
   white-space: nowrap;
 }
-.learner-history-mode {
+.historique-mode {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -25,7 +25,7 @@
   color: #174d9c;
   background: #edf3fe;
 }
-.learner-history-mode[data-mode="presentiel"] {
+.historique-mode[data-mode="presentiel"] {
   color: #276441;
   background: #edf7f0;
 }

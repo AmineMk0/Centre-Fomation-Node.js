@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-prive>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,9 +15,9 @@
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -29,32 +29,34 @@
     <link rel="stylesheet" href="../../css/formateur-lists.css" />
     <link rel="stylesheet" href="../../css/apprenant-inscriptions.css" />
     <link rel="stylesheet" href="../../css/apprenant-qcm.css" />
-    <script src="../../js/apprenant-navigation.js" defer></script>
-    <script src="../../js/dashboard.js" defer></script>
-    <script src="../../js/apprenant-inscriptions-data.js" defer></script>
-    <script src="../../js/apprenant-qcm-data.js" defer></script>
-    <script src="../../js/apprenant-qcm-results-store.js" defer></script>
-    <script src="../../js/apprenant-qcm.js" defer></script>
+
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <link rel="stylesheet" href="../../css/qcm-commun.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/navigation.js" defer></script>
+    <script src="../../js/interfaces.js" defer></script>
+    <script src="../../js/module-affichage.js" defer></script>
+    <script src="../../js/seance-commun.js" defer></script>
+    <script src="../../js/inscription-affichage.js" defer></script>
+    <script src="../../js/qcm-affichage.js" defer></script>
+    <script src="../../js/passer-qcm.js" defer></script>
+    <script src="../../js/presence-apprenant.js" defer></script>
   </head>
   <body
-    class="dashboard-page dashboard-page--dark learner-qcm-page"
-    data-learner-section="resultats-qcm.html"
+    class="page-espace sidebar-sombre page-passage-qcm"
+    data-espace="apprenant"
   >
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
 
-    <div data-learner-navigation="navbar">
-      <noscript
-        ><p class="dashboard-empty">
-          Activez JavaScript pour afficher la navigation Apprenant.
-          <a href="../../index.html">Retour à l’accueil</a>
-        </p></noscript
-      >
-    </div>
-    <div data-learner-navigation="toolbar"></div>
-    <div class="dashboard-layout">
-      <div data-learner-navigation="sidebar"></div>
-      <main class="dashboard-main" id="contenu">
-        <nav class="learner-qcm-breadcrumb" aria-label="Fil d’Ariane">
+    <div data-navigation="navbar"></div>
+
+    <div data-navigation="toolbar"></div>
+    <div class="disposition-espace">
+      <div data-navigation="sidebar"></div>
+      <main class="contenu" id="contenu">
+        <!-- Exemples statiques : le backend fournira les données et traitera les formulaires. -->
+        <nav class="passage-qcm-breadcrumb" aria-label="Fil d’Ariane">
           <a href="inscriptions.html">Mes inscriptions</a
           ><i class="fa-solid fa-chevron-right" aria-hidden="true"></i
           ><a href="inscriptions.html" id="learner-qcm-session-back"
@@ -62,69 +64,54 @@
           ><i class="fa-solid fa-chevron-right" aria-hidden="true"></i
           ><span aria-current="page">Passer le QCM</span>
         </nav>
-        <section
-          class="dashboard-empty"
-          id="learner-qcm-unavailable"
-          role="status"
-        >
-          <p>Ouvrez un QCM depuis les détails d’une séance accessible.</p>
-          <a class="button button--outline" href="inscriptions.html"
-            >Mes inscriptions</a
-          >
-        </section>
+
+        <p id="message-module" class="message-module" role="status"></p>
         <div id="learner-qcm-content" hidden>
-          <header class="dashboard-heading">
+          <header class="entete-page">
             <div>
-              <h1 class="dashboard-title" id="learner-qcm-title">QCM</h1>
+              <h1 class="titre-page" id="learner-qcm-title">QCM</h1>
               <p>
                 Évaluez vos connaissances sur les notions abordées pendant la
                 séance.
               </p>
             </div>
           </header>
-          <p class="learner-qcm-demo" id="learner-qcm-demo">
-            Démonstration : réponses conservées temporairement dans cet écran.
-            Après confirmation, le résultat est conservé temporairement dans cet
-            onglet.
-          </p>
-          <dl class="learner-qcm-facts">
+
+          <dl class="passage-qcm-facts">
             <div>
               <dt>
                 <i class="fa-solid fa-layer-group" aria-hidden="true"></i>Module
               </dt>
-              <dd id="learner-qcm-module"></dd>
+              <dd id="learner-qcm-module">—</dd>
             </div>
             <div>
               <dt>
                 <i class="fa-regular fa-clipboard" aria-hidden="true"></i
                 >Questions
               </dt>
-              <dd id="learner-qcm-question-count">0</dd>
+              <dd id="learner-qcm-question-count">—</dd>
             </div>
             <div>
               <dt>
                 <i class="fa-solid fa-list-check" aria-hidden="true"></i>Total
                 des points
               </dt>
-              <dd id="learner-qcm-total-points">0</dd>
+              <dd id="learner-qcm-total-points">—</dd>
             </div>
           </dl>
-          <div class="learner-qcm-layout" id="learner-qcm-attempt">
+          <div class="passage-qcm-layout" id="learner-qcm-attempt">
             <section
-              class="learner-qcm-question-section"
+              class="passage-qcm-question-section"
               aria-labelledby="learner-qcm-question-number"
             >
-              <div class="learner-qcm-question-header">
+              <div class="passage-qcm-question-header">
                 <h2 id="learner-qcm-question-number" tabindex="-1">Question</h2>
                 <span id="learner-qcm-question-points"></span>
               </div>
-              <fieldset id="learner-qcm-question">
-                <legend id="learner-qcm-prompt"></legend>
-                <div id="learner-qcm-answers" class="learner-qcm-answers"></div>
-              </fieldset>
-              <div class="learner-qcm-step-actions">
+              <fieldset id="learner-qcm-question"></fieldset>
+              <div class="passage-qcm-step-actions">
                 <button
-                  class="button button--outline"
+                  class="bouton bouton-contour"
                   type="button"
                   id="learner-qcm-previous"
                   disabled
@@ -132,10 +119,9 @@
                   <i class="fa-solid fa-arrow-left" aria-hidden="true"></i
                   >Précédent</button
                 ><button
-                  class="button button--primary"
+                  class="bouton bouton-principal"
                   type="button"
                   id="learner-qcm-next"
-                  disabled
                 >
                   Suivant<i
                     class="fa-solid fa-arrow-right"
@@ -145,21 +131,21 @@
               </div>
             </section>
             <aside
-              class="learner-qcm-side"
+              class="passage-qcm-side"
               aria-label="Progression et navigation du QCM"
             >
               <section
-                class="learner-qcm-progress-section"
+                class="passage-qcm-progress-section"
                 aria-labelledby="learner-qcm-progress-title"
               >
-                <div class="learner-qcm-side-heading">
+                <div class="passage-qcm-side-heading">
                   <h2 id="learner-qcm-progress-title">Progression</h2>
                   <output id="learner-qcm-progress-percent">0 %</output>
                 </div>
                 <progress
                   id="learner-qcm-progress"
                   value="0"
-                  max="1"
+                  max="5"
                   aria-label="Questions répondues"
                 ></progress>
                 <p
@@ -167,43 +153,43 @@
                   aria-live="polite"
                   aria-atomic="true"
                 >
-                  0 / 0 questions répondues
+                  0 / 5 questions répondues
                 </p>
               </section>
               <section
-                class="learner-qcm-quick-section"
+                class="passage-qcm-quick-section"
                 aria-labelledby="learner-qcm-navigation-title"
               >
                 <h2 id="learner-qcm-navigation-title">Navigation</h2>
                 <nav aria-label="Questions du QCM">
                   <ol
                     id="learner-qcm-navigation"
-                    class="learner-qcm-navigation"
+                    class="passage-qcm-navigation"
                   ></ol>
                 </nav>
-                <ul class="learner-qcm-legend">
+                <ul class="passage-qcm-legend">
                   <li>
                     <span
-                      class="learner-qcm-key learner-qcm-key--answered"
+                      class="passage-qcm-key passage-qcm-key-answered"
                       aria-hidden="true"
                     ></span
                     >Répondue
                   </li>
                   <li>
                     <span
-                      class="learner-qcm-key learner-qcm-key--current"
+                      class="passage-qcm-key passage-qcm-key-current"
                       aria-hidden="true"
                     ></span
                     >Question actuelle
                   </li>
                   <li>
-                    <span class="learner-qcm-key" aria-hidden="true"></span>Non
+                    <span class="passage-qcm-key" aria-hidden="true"></span>Non
                     répondue
                   </li>
                 </ul>
               </section>
               <button
-                class="button button--primary"
+                class="bouton bouton-principal"
                 type="button"
                 id="learner-qcm-finish"
                 disabled
@@ -211,75 +197,18 @@
                 <i class="fa-regular fa-paper-plane" aria-hidden="true"></i
                 >Terminer le QCM
               </button>
-              <p class="learner-qcm-demo" id="learner-qcm-submit-help"></p>
             </aside>
           </div>
-          <section
-            id="learner-qcm-result"
-            class="learner-qcm-result"
-            aria-labelledby="learner-qcm-result-title"
-            hidden
-          >
-            <h2 id="learner-qcm-result-title" tabindex="-1">Résultat du QCM</h2>
-            <p id="learner-qcm-result-name"></p>
-            <dl id="learner-qcm-result-summary"></dl>
-            <p id="learner-qcm-result-note" class="learner-qcm-demo"></p>
-            <a
-              class="button button--primary"
-              id="learner-qcm-results-link"
-              href="resultats-qcm.html"
-              >Voir mes résultats</a
-            >
-          </section>
         </div>
-        <noscript
-          ><p class="dashboard-empty">
-            Activez JavaScript pour consulter les questions et préparer vos
-            réponses.
-          </p></noscript
-        >
+        <section id="learner-qcm-result" hidden>
+          <div id="qcm-resultat-contenu"></div>
+          <p>
+            <a class="bouton bouton-contour" href="resultats-qcm.html"
+              >Mes résultats aux QCM</a
+            >
+          </p>
+        </section>
       </main>
     </div>
-    <dialog
-      class="learner-enrollment-dialog learner-qcm-confirm-dialog"
-      id="learner-qcm-confirm-dialog"
-      aria-labelledby="learner-qcm-confirm-title"
-      aria-describedby="learner-qcm-confirm-summary learner-qcm-confirm-note"
-    >
-      <header class="learner-enrollment-dialog-header">
-        <h2 id="learner-qcm-confirm-title">Confirmer la soumission</h2>
-        <button
-          class="dashboard-icon-action"
-          type="button"
-          id="learner-qcm-confirm-x"
-          aria-label="Fermer la confirmation"
-          title="Fermer la confirmation"
-        >
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-      </header>
-      <p id="learner-qcm-confirm-summary"></p>
-      <p id="learner-qcm-confirm-note">
-        Après confirmation, vous ne pourrez plus modifier les réponses de cette
-        tentative.
-      </p>
-      <p id="learner-qcm-confirm-error" role="status" hidden></p>
-      <div class="learner-enrollment-dialog-actions">
-        <button
-          class="button button--outline"
-          type="button"
-          id="learner-qcm-continue"
-          autofocus
-        >
-          Continuer le QCM</button
-        ><button
-          class="button button--primary"
-          type="button"
-          id="learner-qcm-confirm-submit"
-        >
-          Confirmer la soumission
-        </button>
-      </div>
-    </dialog>
   </body>
 </html>

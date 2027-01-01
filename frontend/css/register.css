@@ -1,4 +1,17 @@
-/* Les champs et boutons de visibilité réutilisent login.css. */
+/* Styles register : composants et adaptations de la page. */
+.register-page .formulaire-inscription .nom-complet {
+  margin-top: 0;
+}
+.champ-photo {
+  margin: 20px 0;
+}
+.message-inscription {
+  margin-top: 16px;
+  color: #24734d;
+}
+.message-inscription[data-erreur="true"] {
+  color: #a63d49;
+}
 .register-main {
   padding: 32px 18px 36px;
 }
@@ -6,24 +19,24 @@
   width: min(100%, 450px);
   margin-inline: auto;
 }
-.register--trainer {
+.register-trainer {
   width: min(100%, 600px);
 }
-.register__heading {
+.register-heading {
   text-align: center;
   margin-bottom: 25px;
 }
-.register__heading h1 {
+.register-heading h1 {
   font-size: 2.25rem;
   font-weight: 700;
   letter-spacing: -0.7px;
 }
-.register__heading h1 span {
+.register-heading h1 span {
   display: inline-block;
   position: relative;
   color: var(--color-primary);
 }
-.register__heading h1 span::after {
+.register-heading h1 span::after {
   content: "";
   position: absolute;
   width: 74%;
@@ -33,7 +46,7 @@
   border-top: 2px solid var(--color-primary);
   border-radius: 50%;
 }
-.register__heading p {
+.register-heading p {
   margin-top: 27px;
   font-size: 1rem;
   color: #5b6171;
@@ -51,13 +64,13 @@
   justify-content: center;
   align-items: center;
   gap: 12px;
-  flex: 1;
+  flex: 1 1 0%;
   min-width: 0;
   min-height: 44px;
   padding: 9px;
   border: 0;
   border-radius: var(--radius-pill);
-  background: transparent;
+  background: none;
   font-weight: 600;
   cursor: pointer;
 }
@@ -71,7 +84,7 @@
 .register-field + .register-field {
   margin-top: 14px;
 }
-.register-page .login-field__icon {
+.register-page .login-field-icon {
   left: 0;
   top: 1px;
   bottom: 1px;
@@ -88,7 +101,7 @@
   padding-left: 66px;
   border-radius: 9px;
 }
-.register-page .password-toggle {
+.register-page .bouton-mot-de-passe {
   height: 40px;
 }
 .register-consent {
@@ -124,32 +137,20 @@
 .register-submit:not(:disabled) {
   cursor: pointer;
 }
-.register__login {
+.register-login {
   margin-top: 23px;
   text-align: center;
   font-size: 0.875rem;
   color: #5b6171;
 }
-.register__login a {
+.register-login a {
   display: inline-block;
   margin-left: 10px;
   text-decoration: underline;
 }
-.field-error {
-  margin: 6px 0 0;
-  font-size: 0.8125rem;
-  color: #a22130;
-  line-height: 1.4;
-}
-.register-form [aria-invalid="true"] {
+.formulaire-inscription [aria-invalid="true"] {
   border-color: #a22130;
 }
-.register-feedback {
-  margin-top: 14px;
-  font-size: 0.875rem;
-  color: var(--color-muted);
-}
-/* Champs spécifiques au formateur, sans cadre extérieur. */
 .trainer-fields {
   min-width: 0;
   padding: 0;
@@ -167,19 +168,19 @@
 .trainer-notice i {
   color: var(--color-primary);
 }
-.repeat-group {
+.groupe-champs {
   margin-top: 24px;
 }
-.repeat-group h2 {
+.groupe-champs h2 {
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 12px;
 }
-.repeat-list {
+.liste-champs {
   display: grid;
   gap: 14px;
 }
-.repeat-item {
+.champs-repetes {
   position: relative;
   padding-right: 35px;
 }
@@ -205,7 +206,18 @@
   padding: 10px 12px;
   border: 1px solid #d6d9e0;
   border-radius: 8px;
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.875rem;
   background: white;
   color: var(--color-text);
@@ -220,19 +232,19 @@
 .trainer-field option {
   padding: 4px 7px;
 }
-.repeat-add {
+.bouton-ajouter {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   border: 0;
-  background: transparent;
+  background: none;
   color: #0754bf;
   padding: 10px 0 0;
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
 }
-.repeat-remove {
+.bouton-retirer {
   position: absolute;
   top: 25px;
   right: 0;
@@ -240,11 +252,11 @@
   height: 34px;
   border: 0;
   border-radius: 5px;
-  background: transparent;
+  background: none;
   color: #47536a;
   cursor: pointer;
 }
-.repeat-remove:disabled {
+.bouton-retirer:disabled {
   opacity: 0.35;
   cursor: default;
 }
@@ -260,10 +272,10 @@
   .register-main {
     padding-top: 30px;
   }
-  .register__heading h1 {
+  .register-heading h1 {
     font-size: 2rem;
   }
-  .register__heading p {
+  .register-heading p {
     font-size: 0.9375rem;
   }
   .profile-tabs {
@@ -277,7 +289,7 @@
     font-size: 0.875rem;
     padding-left: 57px;
   }
-  .register-page .login-field__icon {
+  .register-page .login-field-icon {
     width: 44px;
   }
   .register-consent {
@@ -286,4 +298,36 @@
   .domain-item {
     grid-template-columns: 1fr;
   }
+}
+.inscription-seance {
+  margin: 24px auto 48px;
+  max-width: 600px;
+  padding: 0 20px;
+}
+.inscription-seance h2 {
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+}
+.inscription-seance p,
+.inscription-seance label,
+.inscription-seance a {
+  display: block;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.inscription-seance select {
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 16px;
+  padding: 8px;
+  border: 1px solid #c7cfdd;
+  background: white;
+  font: inherit;
+}
+#message-seance[data-erreur="true"] {
+  color: #a52c35;
+}
+.inscription-seance[hidden],
+.inscription-seance [hidden] {
+  display: none !important;
 }

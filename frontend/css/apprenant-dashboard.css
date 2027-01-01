@@ -1,4 +1,4 @@
-/* Répartition 60/40, avec une simple séparation verticale. */
+/* Styles apprenant-dashboard : composants et adaptations de la page. */
 .learner-overview {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -22,7 +22,7 @@
   min-height: 76px;
   padding: 10px 2px;
 }
-.learner-course__icon {
+.learner-course-icon {
   display: grid;
   place-items: center;
   width: 48px;
@@ -33,23 +33,23 @@
   color: #075bd7;
   font-size: 1.65rem;
 }
-.learner-course__icon--python {
+.learner-course-icon-python {
   color: #2878a9;
   font-size: 2rem;
 }
-.learner-course__title {
+.learner-course-title {
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.4;
 }
-.learner-course__arrow {
+.learner-course-arrow {
   margin-left: auto;
   padding-left: 8px;
   font-size: 0.9375rem;
   color: #414b5b;
 }
-.learner-course[href]:hover .learner-course__title,
-.learner-course[href]:hover .learner-course__arrow {
+.learner-course[href]:hover .learner-course-title,
+.learner-course[href]:hover .learner-course-arrow {
   color: var(--color-primary-dark);
 }
 .learner-next-session {
@@ -95,7 +95,7 @@
   font-size: 0.875rem;
 }
 @media (min-width: 1400px) {
-  .dashboard-main {
+  .contenu {
     padding: 48px 42px;
   }
   .learner-overview {
@@ -138,18 +138,18 @@
   .learner-course {
     gap: 12px;
   }
-  .learner-course__icon {
+  .learner-course-icon {
     width: 44px;
     height: 44px;
     font-size: 1.4rem;
   }
-  .learner-course__icon--python {
+  .learner-course-icon-python {
     font-size: 1.7rem;
   }
-  .learner-course__title {
+  .learner-course-title {
     font-size: 0.875rem;
   }
-  .learner-course__arrow {
+  .learner-course-arrow {
     padding-left: 0;
   }
 }

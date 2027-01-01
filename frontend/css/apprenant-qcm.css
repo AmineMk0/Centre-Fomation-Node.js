@@ -1,12 +1,12 @@
-/* Passage du QCM : navigation commune et identité graphique existantes. */
-.learner-qcm-page .dashboard-main {
+/* Styles apprenant-qcm : composants et adaptations de la page. */
+.page-passage-qcm .contenu {
   padding-top: 24px;
 }
-.learner-qcm-page .dashboard-sidebar__link[aria-current="true"] {
-  background: #0754dc;
+.page-passage-qcm .lien-sidebar[aria-current="true"] {
+  background: var(--color-action);
   color: white;
 }
-.learner-qcm-breadcrumb {
+.passage-qcm-breadcrumb {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -15,19 +15,14 @@
   font-size: 0.875rem;
   color: var(--color-muted);
 }
-.learner-qcm-breadcrumb > i {
+.passage-qcm-breadcrumb > i {
   font-size: 0.65rem;
 }
-.learner-qcm-breadcrumb [aria-current] {
-  color: #0754dc;
+.passage-qcm-breadcrumb [aria-current] {
+  color: var(--color-action);
   font-weight: 500;
 }
-.learner-qcm-demo {
-  margin-top: 12px;
-  font-size: 0.8125rem;
-  color: var(--color-muted);
-}
-.learner-qcm-facts {
+.passage-qcm-facts {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -36,33 +31,33 @@
   border-top: 1px solid #e2e7ef;
   border-bottom: 1px solid #e2e7ef;
 }
-.learner-qcm-facts dt {
+.passage-qcm-facts dt {
   display: flex;
   align-items: center;
   gap: 9px;
   color: var(--color-muted);
   font-size: 0.8125rem;
 }
-.learner-qcm-facts dt i {
-  color: #0754dc;
+.passage-qcm-facts dt i {
+  color: var(--color-action);
   font-size: 1.1rem;
 }
-.learner-qcm-facts dd {
+.passage-qcm-facts dd {
   margin: 7px 0 0;
   font-size: 0.9375rem;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
-.learner-qcm-layout {
+.passage-qcm-layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
   gap: 28px;
   align-items: start;
 }
-.learner-qcm-question-section {
+.passage-qcm-question-section {
   min-width: 0;
 }
-.learner-qcm-question-header {
+.passage-qcm-question-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -70,12 +65,12 @@
   padding: 18px 0;
   border-bottom: 1px solid #e2e7ef;
 }
-.learner-qcm-question-header h2 {
-  color: #0754dc;
+.passage-qcm-question-header h2 {
+  color: var(--color-action);
   font-size: 1rem;
   font-weight: 500;
 }
-.learner-qcm-question-header > span {
+.passage-qcm-question-header > span {
   color: var(--color-muted);
   font-size: 0.875rem;
   white-space: nowrap;
@@ -86,20 +81,12 @@
   border: 0;
   min-width: 0;
 }
-#learner-qcm-prompt {
-  width: 100%;
-  padding: 0;
-  font-size: 1.125rem;
-  line-height: 1.5;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.learner-qcm-answers {
+.passage-qcm-answers {
   display: grid;
   gap: 12px;
   margin-top: 22px;
 }
-.learner-qcm-answer {
+.passage-qcm-answer {
   display: flex;
   align-items: start;
   gap: 12px;
@@ -110,54 +97,54 @@
   cursor: pointer;
   font-size: 0.9375rem;
 }
-.learner-qcm-answer[data-selected="true"] {
+.passage-qcm-answer[data-selected="true"] {
   background: #edf3fe;
   border-color: #1763d4;
 }
-.learner-qcm-answer input {
+.passage-qcm-answer input {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
   margin: 1px 0 0;
-  accent-color: #0754dc;
+  accent-color: var(--color-action);
 }
-.learner-qcm-answer span {
+.passage-qcm-answer span {
   overflow-wrap: anywhere;
 }
-.learner-qcm-step-actions {
+.passage-qcm-step-actions {
   display: flex;
   justify-content: space-between;
   gap: 16px;
   margin-top: 28px;
 }
-.learner-qcm-page .button {
+.page-passage-qcm .bouton {
   min-height: 40px;
   border-radius: 0;
   padding: 9px 16px;
   font-size: 0.9375rem;
   box-shadow: none;
 }
-.learner-qcm-page .button:disabled {
+.page-passage-qcm .bouton:disabled {
   opacity: 0.55;
   cursor: default;
 }
-.learner-qcm-side {
+.passage-qcm-side {
   display: grid;
   gap: 22px;
   min-width: 0;
 }
-.learner-qcm-progress-section,
-.learner-qcm-quick-section {
+.passage-qcm-progress-section,
+.passage-qcm-quick-section {
   padding: 18px;
   border: 1px solid #d8deea;
 }
-.learner-qcm-side-heading {
+.passage-qcm-side-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
 }
-.learner-qcm-side h2 {
+.passage-qcm-side h2 {
   font-size: 1rem;
   font-weight: 600;
 }
@@ -170,28 +157,25 @@
   border: 0;
   border-radius: 0;
   background: #e2e7ef;
-  accent-color: #0754dc;
+  accent-color: var(--color-action);
 }
 #learner-qcm-progress::-webkit-progress-bar {
   background: #e2e7ef;
 }
 #learner-qcm-progress::-webkit-progress-value {
-  background: #0754dc;
-}
-#learner-qcm-progress::-moz-progress-bar {
-  background: #0754dc;
+  background: var(--color-action);
 }
 #learner-qcm-progress-count {
   color: var(--color-muted);
   font-size: 0.875rem;
 }
-.learner-qcm-navigation {
+.passage-qcm-navigation {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin: 18px 0;
 }
-.learner-qcm-navigation button {
+.passage-qcm-navigation button {
   width: 100%;
   min-width: 0;
   min-height: 38px;
@@ -199,113 +183,93 @@
   border-radius: 0;
   background: #f6f8fc;
   color: #47536a;
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.9375rem;
   cursor: pointer;
 }
-.learner-qcm-navigation [data-answered="true"] {
+.passage-qcm-navigation [data-answered="true"] {
   color: #21683f;
   background: #e5f5ec;
   border-color: #aed9bd;
 }
-.learner-qcm-navigation [aria-current="step"] {
-  color: #0754dc;
+.passage-qcm-navigation [aria-current="step"] {
+  color: var(--color-action);
   background: #edf3fe;
-  border: 2px solid #0754dc;
+  border: 2px solid var(--color-action);
   font-weight: 600;
 }
-.learner-qcm-legend {
+.passage-qcm-legend {
   display: grid;
   gap: 10px;
   color: var(--color-muted);
   font-size: 0.8125rem;
 }
-.learner-qcm-legend li {
+.passage-qcm-legend li {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-.learner-qcm-key {
+.passage-qcm-key {
   display: inline-block;
   width: 16px;
   height: 16px;
   border: 1px solid #d8deea;
   background: #f6f8fc;
 }
-.learner-qcm-key--answered {
+.passage-qcm-key-answered {
   background: #e5f5ec;
   border-color: #7caf8c;
 }
-.learner-qcm-key--current {
+.passage-qcm-key-current {
   background: #edf3fe;
-  border: 2px solid #0754dc;
-}
-.learner-qcm-confirm-dialog {
-  width: min(540px, calc(100% - 32px));
-}
-.learner-qcm-confirm-dialog > p {
-  margin-top: 16px;
-  font-size: 0.9375rem;
-}
-#learner-qcm-confirm-error {
-  color: #a52c35;
-}
-.learner-qcm-result {
-  max-width: 760px;
-  padding-top: 18px;
-}
-.learner-qcm-result h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-#learner-qcm-result-name {
-  margin-top: 12px;
-  font-size: 0.9375rem;
-}
-.learner-qcm-result dl {
-  margin: 24px 0;
-}
-.learner-qcm-result dl > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 20px;
-  padding: 12px 0;
-  border-bottom: 1px solid #e2e7ef;
-  font-size: 0.9375rem;
-}
-.learner-qcm-result dd {
-  margin: 0;
-  font-weight: 500;
-  color: #0754dc;
+  border: 2px solid var(--color-action);
 }
 @media (max-width: 1100px) {
-  .learner-qcm-layout {
+  .passage-qcm-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .learner-qcm-side {
+  .passage-qcm-side {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .learner-qcm-side #learner-qcm-finish,
-  #learner-qcm-submit-help {
+  .passage-qcm-side #learner-qcm-finish {
     grid-column: 1 / -1;
   }
 }
 @media (max-width: 600px) {
-  .learner-qcm-facts {
+  .passage-qcm-facts {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .learner-qcm-side {
+  .passage-qcm-side {
     grid-template-columns: minmax(0, 1fr);
   }
-  .learner-qcm-step-actions {
+  .passage-qcm-step-actions {
     flex-wrap: wrap;
   }
-  .learner-qcm-step-actions #learner-qcm-next {
+  .passage-qcm-step-actions #learner-qcm-next {
     margin-left: auto;
   }
-  .learner-qcm-page .dashboard-title {
+  .page-passage-qcm .titre-page {
     font-size: 1.5rem;
   }
+}
+
+/* Énoncé statique des questions, affichées une à une. */
+.question-enonce {
+  width: 100%;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }

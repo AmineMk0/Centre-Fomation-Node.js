@@ -1,8 +1,14 @@
-/* Détails intégrés à Mes séances, avec les tableaux communs Formateur. */
+/* Styles seance-details : composants et adaptations de la page. */
+.presences [hidden] {
+  display: none !important;
+}
+.presences .champ input {
+  max-width: 180px;
+}
 #session-details-view {
   min-width: 0;
 }
-#session-details-view .dashboard-title::after {
+#session-details-view .titre-page::after {
   border-radius: 0;
 }
 .session-back-link {
@@ -12,9 +18,20 @@
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: none;
   color: var(--color-primary-dark);
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.875rem;
   cursor: pointer;
 }
@@ -59,7 +76,7 @@
   margin: 10px 0;
   font-size: 0.9375rem;
 }
-.attendance-verification .button {
+.attendance-verification .bouton {
   margin: 5px 0;
   min-height: 40px;
   padding: 9px 16px;
@@ -67,7 +84,7 @@
   font-size: 0.875rem;
   box-shadow: none;
 }
-.attendance-verification .button:disabled {
+.attendance-verification .bouton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }

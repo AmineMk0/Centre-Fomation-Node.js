@@ -1,0 +1,60 @@
+/* Ne pas afficher les interfaces privées avant la vérification de session. */
+html[data-prive] body {
+  visibility: hidden;
+}
+html[data-prive] .message-auth {
+  visibility: visible;
+}
+.message-auth {
+  margin: 16px auto;
+  max-width: 600px;
+  padding: 12px;
+  color: #9d2330;
+}
+.avatar-compte img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.lien-compte-connecte {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#register-section[hidden],
+.inscription-seance [hidden] {
+  display: none !important;
+}
+/* Notification commune, y compris sur les pages sans tableau d'inscriptions. */
+.presence-modal {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #d8deea;
+  border-radius: 0;
+  background: white;
+  color: var(--color-text);
+  overflow: auto;
+}
+.presence-modal::backdrop {
+  background: rgba(4, 21, 54, 0.3);
+}
+.presence-modal header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.presence-modal h2 {
+  font-size: 1.25rem;
+}
+.presence-modal p {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.presence-modal #presence-erreur {
+  color: #a32b38;
+}

@@ -1,5 +1,5 @@
-/* Les styles de navigation, listes, statistiques et modale restent partagés. */
-.learner-results-page .learner-enrollment-filters {
+/* Styles apprenant-resultats-qcm : composants et adaptations de la page. */
+.page-resultats .filtres {
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
 }
 .learner-results-table {
@@ -12,7 +12,7 @@
 .learner-results-table td:nth-child(5) {
   white-space: nowrap;
 }
-.learner-results-table .dashboard-icon-action {
+.learner-results-table .bouton-icone {
   border: 1px solid var(--color-primary);
   color: var(--color-primary);
   width: 34px;
@@ -20,17 +20,17 @@
   cursor: pointer;
   border-radius: 2px;
 }
-.learner-result-percent {
+.resultat-percent {
   display: inline-block;
   padding: 4px 10px;
-  color: #0754dc;
+  color: var(--color-action);
   background: #edf3fe;
   white-space: nowrap;
 }
-.learner-result-dialog {
-  width: min(1000px, calc(100% - 32px));
+.resultat-dialog {
+  width: min(1000px, 100% - 32px);
 }
-.learner-result-dialog .learner-enrollment-summary {
+.resultat-dialog .resume-modal {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 #correction-title {
@@ -75,28 +75,22 @@
   background: #edf0f4;
   color: #525c6d;
 }
-.learner-result-total {
+.resultat-total {
   margin-top: 18px;
   text-align: right;
   font-weight: 500;
 }
-#results-warning {
-  margin: 12px 0;
-  color: #8c4b00;
-}
 @media (max-width: 900px) {
-  .learner-results-page .learner-enrollment-filters {
+  .page-resultats .filtres {
     grid-template-columns: 1fr 1fr;
   }
-  .learner-results-page
-    .learner-enrollment-filters
-    .training-field:first-child {
+  .page-resultats .filtres .champ:first-child {
     grid-column: 1 / -1;
   }
 }
 @media (max-width: 600px) {
-  .learner-results-page .learner-enrollment-filters,
-  .learner-result-dialog .learner-enrollment-summary {
+  .page-resultats .filtres,
+  .resultat-dialog .resume-modal {
     grid-template-columns: minmax(0, 1fr);
   }
 }

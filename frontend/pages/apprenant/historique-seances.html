@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-prive>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,9 +15,9 @@
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -28,87 +28,88 @@
     <link rel="stylesheet" href="../../css/formateur-forms.css" />
     <link rel="stylesheet" href="../../css/formateur-lists.css" />
     <link rel="stylesheet" href="../../css/apprenant-inscriptions.css" />
+    <link rel="stylesheet" href="../../css/inscriptions-commun.css" />
     <link rel="stylesheet" href="../../css/apprenant-historique.css" />
-    <script src="../../js/apprenant-navigation.js" defer></script>
-    <script src="../../js/dashboard.js" defer></script>
+
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/navigation.js" defer></script>
+    <script src="../../js/interfaces.js" defer></script>
+    <script src="../../js/module-affichage.js" defer></script>
+    <script src="../../js/seance-commun.js" defer></script>
+    <script src="../../js/inscription-affichage.js" defer></script>
+    <script src="../../js/apprenant-inscriptions.js" defer></script>
+    <script src="../../js/presence-apprenant.js" defer></script>
   </head>
   <body
-    class="dashboard-page dashboard-page--dark learner-enrollments-page learner-history-page"
+    class="page-espace sidebar-sombre page-inscriptions page-historique"
+    data-espace="apprenant"
+    data-inscriptions-vue="historique"
   >
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-    <div data-learner-navigation="navbar">
-      <noscript
-        >Activez JavaScript pour afficher la navigation commune.
-        <a href="../../index.html">Accueil</a></noscript
-      >
-    </div>
-    <div data-learner-navigation="toolbar"></div>
-    <div class="dashboard-layout">
-      <div data-learner-navigation="sidebar"></div>
-      <main class="dashboard-main" id="contenu">
-        <header class="dashboard-heading">
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+    <div data-navigation="navbar"></div>
+
+    <div data-navigation="toolbar"></div>
+    <div class="disposition-espace">
+      <div data-navigation="sidebar"></div>
+      <main class="contenu" id="contenu">
+        <header class="entete-page">
           <div>
-            <h1 class="dashboard-title">Historique des séances</h1>
-            <p>Consultez l'historique de vos séances de formation terminées.</p>
+            <h1 class="titre-page">Historique des séances</h1>
+            <p>
+              Consultez vos inscriptions aux séances terminées, sans présumer de
+              votre présence effective.
+            </p>
           </div>
         </header>
-        <!-- Interface statique : les filtres et la pagination seront raccordés ultérieurement. -->
-        <div
-          class="learner-enrollment-filters learner-history-filters"
-          aria-label="Recherche et filtres de l’historique"
+        <p id="message-module" class="message-module" role="status"></p>
+        <form
+          class="filtres"
+          id="learner-enrollment-filters"
+          role="search"
+          novalidate
         >
-          <div class="training-field">
-            <label class="sr-only" for="history-search"
+          <div class="champ">
+            <label class="sr-only" for="learner-enrollment-search"
               >Module ou formateur</label
             >
-            <div class="learner-enrollment-search">
+            <div class="recherche">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
               ><input
-                id="history-search"
+                id="learner-enrollment-search"
+                name="recherche"
                 type="search"
-                name="q"
-                placeholder="Rechercher un module ou un formateur…"
-                disabled
+                placeholder="Module ou formateur…"
               />
             </div>
           </div>
-          <div class="training-field">
-            <label class="sr-only" for="history-module">Module</label
-            ><select id="history-module" name="moduleId" disabled>
+          <div class="champ">
+            <label class="sr-only" for="learner-enrollment-module">Module</label
+            ><select id="learner-enrollment-module" name="module">
               <option value="">Tous les modules</option>
-              <option value="module-web">Développement Web</option>
-              <option value="module-mongo">Bases de Données (MongoDB)</option>
-              <option value="module-python">Python pour la Data Science</option>
             </select>
           </div>
-          <div class="training-field">
-            <label class="sr-only" for="history-mode"
-              >Mode de participation</label
-            ><select id="history-mode" name="participationMode" disabled>
+          <div class="champ">
+            <label class="sr-only" for="learner-enrollment-mode">Mode</label
+            ><select id="learner-enrollment-mode" name="modeParticipation">
               <option value="">Tous les modes</option>
               <option value="presentiel">Présentiel</option>
               <option value="distance">À distance</option>
             </select>
           </div>
-          <button class="button button--outline" type="button" disabled>
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i
-            >Réinitialiser
+          <button class="bouton bouton-contour" type="reset">
+            Réinitialiser
           </button>
-        </div>
-        <section
-          class="trainer-list-results"
-          aria-labelledby="history-table-title"
-        >
-          <h2 class="sr-only" id="history-table-title">
-            Exemples de séances terminées
-          </h2>
+        </form>
+        <section class="liste-results">
           <div
-            class="dashboard-table-scroll"
-            role="region"
-            aria-labelledby="history-table-title"
+            class="tableau-defilement"
             tabindex="0"
+            role="region"
+            aria-label="Liste des inscriptions"
           >
-            <table class="dashboard-table learner-history-table">
+            <table class="tableau liste-table inscriptions-table">
               <thead>
                 <tr>
                   <th scope="col">#</th>
@@ -117,115 +118,17 @@
                   <th scope="col">Date</th>
                   <th scope="col">Horaire</th>
                   <th scope="col">Durée</th>
-                  <th scope="col">Mode</th>
+                  <th scope="col">Mode de participation</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <th scope="row">Bases de Données (MongoDB)</th>
-                  <td>Yassine Benali</td>
-                  <td><time datetime="2026-12-27">27 déc. 2026</time></td>
-                  <td>
-                    <time datetime="10:00">10:00</time> –
-                    <time datetime="12:00">12:00</time>
-                  </td>
-                  <td>2 h</td>
-                  <td>
-                    <span class="learner-history-mode" data-mode="presentiel"
-                      ><i class="fa-solid fa-users" aria-hidden="true"></i
-                      >Présentiel</span
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <th scope="row">Développement Web</th>
-                  <td>Ahmed Alami</td>
-                  <td><time datetime="2026-12-25">25 déc. 2026</time></td>
-                  <td>
-                    <time datetime="14:00">14:00</time> –
-                    <time datetime="16:00">16:00</time>
-                  </td>
-                  <td>2 h</td>
-                  <td>
-                    <span class="learner-history-mode" data-mode="distance"
-                      ><i class="fa-solid fa-laptop" aria-hidden="true"></i>À
-                      distance</span
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <th scope="row">Python pour la Data Science</th>
-                  <td>Sara Amrani</td>
-                  <td><time datetime="2026-12-22">22 déc. 2026</time></td>
-                  <td>
-                    <time datetime="09:00">09:00</time> –
-                    <time datetime="10:30">10:30</time>
-                  </td>
-                  <td>1 h 30 min</td>
-                  <td>
-                    <span class="learner-history-mode" data-mode="distance"
-                      ><i class="fa-solid fa-laptop" aria-hidden="true"></i>À
-                      distance</span
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <th scope="row">Développement Web</th>
-                  <td>Ahmed Alami</td>
-                  <td><time datetime="2026-12-18">18 déc. 2026</time></td>
-                  <td>
-                    <time datetime="14:00">14:00</time> –
-                    <time datetime="16:00">16:00</time>
-                  </td>
-                  <td>2 h</td>
-                  <td>
-                    <span class="learner-history-mode" data-mode="presentiel"
-                      ><i class="fa-solid fa-users" aria-hidden="true"></i
-                      >Présentiel</span
-                    >
-                  </td>
-                </tr>
-                <tr>
-                  <td>5</td>
-                  <th scope="row">Bases de Données (MongoDB)</th>
-                  <td>Yassine Benali</td>
-                  <td><time datetime="2026-12-15">15 déc. 2026</time></td>
-                  <td>
-                    <time datetime="10:00">10:00</time> –
-                    <time datetime="12:00">12:00</time>
-                  </td>
-                  <td>2 h</td>
-                  <td>
-                    <span class="learner-history-mode" data-mode="distance"
-                      ><i class="fa-solid fa-laptop" aria-hidden="true"></i>À
-                      distance</span
-                    >
-                  </td>
-                </tr>
-              </tbody>
+              <tbody id="learner-enrollments-list"></tbody>
             </table>
           </div>
-          <div class="trainer-list-pagination-row">
-            <p>Affichage de 1 à 5 sur 5 séances</p>
-            <nav aria-label="Pagination de l’historique">
-              <ul class="trainer-list-pagination">
-                <li>
-                  <button type="button" aria-label="Page précédente" disabled>
-                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                  </button>
-                </li>
-                <li><span aria-current="page" aria-label="Page 1">1</span></li>
-                <li>
-                  <button type="button" aria-label="Page suivante" disabled>
-                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                  </button>
-                </li>
-              </ul>
-            </nav>
+          <p class="message-vide" id="learner-enrollments-empty" hidden>
+            Aucune inscription ne correspond à votre recherche.
+          </p>
+          <div class="pied-tableau">
+            <p id="learner-enrollments-count" role="status"></p>
           </div>
         </section>
       </main>

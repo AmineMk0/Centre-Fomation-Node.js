@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-prive>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,9 +15,9 @@
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -26,218 +26,147 @@
     <link rel="stylesheet" href="../../css/components.css" />
     <link rel="stylesheet" href="../../css/dashboard.css" />
     <link rel="stylesheet" href="../../css/admin-dashboard.css" />
-    <script src="../../js/admin-navigation.js" defer></script>
-    <script src="../../js/dashboard.js" defer></script>
+
     <link rel="stylesheet" href="../../css/formateur-forms.css" />
     <link rel="stylesheet" href="../../css/formateur-lists.css" />
     <link rel="stylesheet" href="../../css/admin-formateurs.css" />
     <link rel="stylesheet" href="../../css/admin-apprenants.css" />
-    <script src="../../js/admin-apprenants-data.js" defer></script>
+    <link rel="stylesheet" href="../../css/inscriptions-commun.css" />
+
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/navigation.js" defer></script>
+    <script src="../../js/interfaces.js" defer></script>
+    <script src="../../js/module-affichage.js" defer></script>
+    <script src="../../js/seance-commun.js" defer></script>
+    <script src="../../js/inscription-affichage.js" defer></script>
     <script src="../../js/admin-apprenants.js" defer></script>
   </head>
   <body
-    class="dashboard-page dashboard-page--dark admin-dashboard admin-trainers-page admin-learners-page"
+    class="page-espace sidebar-sombre admin-dashboard formateurs-admin-page apprenants-admin-page"
+    data-espace="admin"
   >
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-    <div data-admin-navigation="navbar">
-      <noscript
-        ><p class="dashboard-empty">
-          Activez JavaScript pour afficher la navigation Administrateur.
-          <a href="../../index.html">Retour à l’accueil</a>
-        </p></noscript
-      >
-    </div>
-    <div data-admin-navigation="toolbar"></div>
-    <div class="dashboard-layout">
-      <div data-admin-navigation="sidebar"></div>
-      <main class="dashboard-main" id="contenu">
-        <header class="dashboard-heading">
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+    <div data-navigation="navbar"></div>
+    <div data-navigation="toolbar"></div>
+    <div class="disposition-espace">
+      <div data-navigation="sidebar"></div>
+      <main class="contenu" id="contenu">
+        <header class="entete-page">
           <div>
-            <h1 class="dashboard-title">Gestion des apprenants</h1>
+            <h1 class="titre-page">Gestion des apprenants</h1>
             <p>
               Consultez les apprenants inscrits sur la plateforme et leurs
               inscriptions aux séances de formation.
             </p>
           </div>
         </header>
+        <p id="message-module" class="message-module" role="status"></p>
         <form
-          class="admin-trainers-filters admin-learners-filters"
+          class="formateurs-admin-filters apprenants-admin-filters"
           id="admin-learners-filters"
           role="search"
-          aria-label="Rechercher et filtrer les apprenants"
+          novalidate
         >
-          <div class="training-field">
+          <div class="champ">
             <label for="admin-learners-search">Recherche</label>
-            <div class="admin-trainers-search">
+            <div class="formateurs-admin-search">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
               ><input
                 id="admin-learners-search"
-                name="q"
+                name="recherche"
                 type="search"
-                placeholder="Rechercher par nom, prénom ou email…"
-                autocomplete="off"
-                disabled
+                placeholder="Nom, prénom ou email…"
               />
             </div>
           </div>
-          <div class="training-field">
+          <div class="champ">
             <label for="admin-learners-domain">Domaine</label
-            ><select id="admin-learners-domain" name="domainId" disabled>
+            ><select id="admin-learners-domain" name="domaine">
               <option value="">Tous les domaines</option>
             </select>
           </div>
-          <button
-            class="button button--outline"
-            type="reset"
-            id="admin-learners-reset"
-            disabled
-          >
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i
-            >Réinitialiser
+          <button class="bouton bouton-contour" type="reset">
+            Réinitialiser
           </button>
         </form>
-        <p class="admin-trainers-demo">
-          Données de démonstration — consultation en lecture seule.
-        </p>
-        <section
-          class="trainer-list-results"
-          aria-labelledby="admin-learners-table-title"
-        >
-          <h2 class="sr-only" id="admin-learners-table-title">
-            Liste des apprenants
-          </h2>
+        <section class="liste-results">
           <div
-            class="dashboard-table-scroll"
-            id="admin-learners-table-scroll"
-            role="region"
-            aria-labelledby="admin-learners-table-title"
+            class="tableau-defilement"
             tabindex="0"
+            role="region"
+            aria-label="Apprenants"
           >
-            <table
-              class="dashboard-table trainer-list-table admin-learners-table"
-            >
-              <caption class="sr-only">
-                Apprenants et nombre de séances inscrites, calculé à partir de
-                leurs inscriptions
-              </caption>
+            <table class="tableau liste-table apprenants-admin-table">
               <thead>
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">Nom et prénom</th>
                   <th scope="col">Email</th>
                   <th scope="col">Téléphone</th>
-                  <th scope="col">Séances inscrites</th>
-                  <th scope="col" class="dashboard-table__actions-column">
-                    Actions
-                  </th>
+                  <th scope="col">Inscriptions</th>
+                  <th scope="col">Action</th>
                 </tr>
               </thead>
               <tbody id="admin-learners-list"></tbody>
             </table>
           </div>
-          <p
-            class="dashboard-empty"
-            id="admin-learners-empty"
-            role="status"
-            hidden
-          >
+          <p id="admin-learners-empty" class="message-vide" hidden>
             Aucun apprenant ne correspond à votre recherche.
           </p>
-          <div class="trainer-list-pagination-row">
-            <p
-              id="admin-learners-count"
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              Affichage de 0 à 0 sur 0 apprenants
-            </p>
-            <nav aria-label="Pagination des apprenants">
-              <ul
-                class="trainer-list-pagination"
-                id="admin-learners-pagination"
-              ></ul>
-            </nav>
+          <div class="pied-tableau">
+            <p id="admin-learners-count" role="status"></p>
           </div>
         </section>
-        <noscript
-          ><p class="dashboard-empty">
-            Activez JavaScript pour afficher et consulter les apprenants de
-            démonstration.
-          </p></noscript
-        >
       </main>
     </div>
     <dialog
-      class="admin-learner-dialog"
+      class="modal-apprenant"
       id="admin-learner-dialog"
       aria-labelledby="admin-learner-dialog-title"
     >
-      <header class="admin-learner-dialog-header">
-        <h2 id="admin-learner-dialog-title">
-          <i class="fa-regular fa-user" aria-hidden="true"></i>Détails de
-          l’apprenant
-        </h2>
+      <header class="apprenant-admin-dialog-header">
+        <h2 id="admin-learner-dialog-title">Détails de l’apprenant</h2>
         <button
-          class="dashboard-icon-action"
-          id="admin-learner-dialog-x"
+          class="bouton-icone"
           type="button"
-          aria-label="Fermer les détails"
-          title="Fermer les détails"
-          autofocus
+          data-fermer
+          aria-label="Fermer"
         >
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          ×
         </button>
       </header>
-      <div class="admin-learner-profile">
-        <div class="admin-learner-identity">
-          <span class="admin-learner-profile-icon" aria-hidden="true"
+      <div class="apprenant-admin-profile">
+        <div class="apprenant-admin-identity">
+          <span class="apprenant-admin-profile-icon" aria-hidden="true"
             ><i class="fa-regular fa-user"></i
           ></span>
           <h3 id="admin-learner-name"></h3>
         </div>
-        <dl class="admin-learner-personal" id="admin-learner-personal"></dl>
+        <dl class="apprenant-admin-personal" id="admin-learner-personal"></dl>
       </div>
-      <section aria-labelledby="admin-learner-enrollments-title">
-        <h3
-          class="admin-learner-enrollments-title"
-          id="admin-learner-enrollments-title"
-        >
-          Ses inscriptions
-        </h3>
-        <div
-          class="dashboard-table-scroll"
-          id="admin-learner-enrollments-scroll"
-          role="region"
-          aria-labelledby="admin-learner-enrollments-title"
-          tabindex="0"
-        >
-          <table class="dashboard-table admin-learner-enrollments-table">
-            <caption class="sr-only">
-              Inscriptions de l’apprenant aux séances et modes de participation
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Module</th>
-                <th scope="col">Séance</th>
-                <th scope="col">Formateur</th>
-                <th scope="col">Date de la séance</th>
-                <th scope="col">Mode de participation</th>
-              </tr>
-            </thead>
-            <tbody id="admin-learner-enrollments-list"></tbody>
-          </table>
-        </div>
-        <p class="dashboard-empty" id="admin-learner-enrollments-empty" hidden>
-          Cet apprenant n’est inscrit à aucune séance.
-        </p>
-      </section>
-      <div class="admin-learner-dialog-actions">
-        <button
-          class="button button--primary"
-          id="admin-learner-dialog-close"
-          type="button"
-        >
+      <h3>Ses inscriptions</h3>
+      <div class="tableau-defilement">
+        <table class="tableau">
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Séance</th>
+              <th>Formateur</th>
+              <th>Date</th>
+              <th>Mode</th>
+            </tr>
+          </thead>
+          <tbody id="admin-learner-enrollments-list"></tbody>
+        </table>
+      </div>
+      <p id="admin-learner-empty" hidden>
+        Aucune inscription pour cet apprenant.
+      </p>
+      <div class="apprenant-admin-dialog-actions">
+        <button class="bouton bouton-contour" type="button" data-fermer>
           Fermer
         </button>
       </div>

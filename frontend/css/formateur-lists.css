@@ -1,34 +1,34 @@
-/* Composants communs aux listes Formateur : filtres, actions, pagination et champs rectangulaires. */
-.trainer-list-page .dashboard-main {
+/* Styles formateur-lists : composants et adaptations de la page. */
+.liste-page .contenu {
   padding-top: 30px;
 }
-.trainer-list-heading {
+.liste-heading {
   align-items: flex-start;
 }
-.trainer-list-add-button {
+.liste-add-button {
   border-radius: 0;
   min-height: 42px;
   font-size: 0.875rem;
   padding-inline: 20px;
 }
-.trainer-list-filters {
+.filtres-liste {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
   align-items: end;
   gap: 22px;
   margin-top: 30px;
 }
-.trainer-list-filters .training-field input,
-.trainer-list-filters .training-field select {
+.filtres-liste .champ input,
+.filtres-liste .champ select {
   min-height: 40px;
   height: 40px;
   padding: 8px 12px;
   border-radius: 0;
 }
-.trainer-list-search {
+.recherche-liste {
   position: relative;
 }
-.trainer-list-search > i {
+.recherche-liste > i {
   position: absolute;
   top: 50%;
   left: 13px;
@@ -37,39 +37,36 @@
   font-size: 1rem;
   pointer-events: none;
 }
-.trainer-list-filters .trainer-list-search input {
+.filtres-liste .recherche-liste input {
   padding-left: 40px;
 }
-.trainer-list-results {
+.liste-results {
   margin-top: 24px;
   min-width: 0;
 }
-.trainer-list-table-description {
+.liste-table-description {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 8px;
 }
-.trainer-list-table-description .dashboard-demo {
-  padding: 0;
-}
-.trainer-list-table .dashboard-icon-action {
+.liste-table .bouton-icone {
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: none;
   width: 30px;
   height: 32px;
   font-size: 1rem;
 }
-.trainer-list-table button[data-action^="delete-"] {
+.liste-table button[data-action^="delete-"] {
   cursor: pointer;
 }
-.trainer-list-table button[data-action^="delete-"]:hover {
+.liste-table button[data-action^="delete-"]:hover {
   color: #a52c35;
 }
-.trainer-list-table .dashboard-status {
+.liste-table .statut {
   border-radius: 0;
 }
-.trainer-list-pagination-row {
+.pied-tableau {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -78,13 +75,13 @@
   font-size: 0.875rem;
   color: var(--color-muted);
 }
-.trainer-list-pagination {
+.pagination {
   display: flex;
   gap: 8px;
   align-items: center;
 }
-.trainer-list-pagination button,
-.trainer-list-pagination span {
+.pagination button,
+.pagination span {
   display: grid;
   place-items: center;
   width: 34px;
@@ -95,58 +92,52 @@
   color: var(--color-text);
   font-size: 0.875rem;
 }
-.trainer-list-pagination button:not(:disabled) {
+.pagination button:not(:disabled) {
   cursor: pointer;
 }
-.trainer-list-pagination button:not(:disabled):hover {
+.pagination button:not(:disabled):hover {
   color: var(--color-primary-dark);
   border-color: var(--color-primary-dark);
 }
-.trainer-list-pagination button:disabled {
+.pagination button:disabled {
   color: #a1a9b8;
   cursor: default;
 }
-.trainer-list-pagination [aria-current="page"] {
+.pagination [aria-current="page"] {
   color: white;
-  background: #0754dc;
-  border-color: #0754dc;
+  background: var(--color-action);
+  border-color: var(--color-action);
   font-weight: 600;
 }
-.trainer-list-action-feedback {
-  margin-top: 18px;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-.trainer-list-page .dashboard-empty .button {
+.liste-page .message-vide .bouton {
   border-radius: 0;
 }
 @media (max-width: 900px) {
-  .trainer-list-page .dashboard-main {
+  .liste-page .contenu {
     padding-top: 26px;
   }
 }
 @media (max-width: 600px) {
-  .trainer-list-heading {
+  .liste-heading {
     gap: 18px;
   }
-  .trainer-list-heading > .trainer-list-add-button {
+  .liste-heading > .liste-add-button {
     margin-top: 0;
   }
-  .trainer-list-filters {
+  .filtres-liste {
     grid-template-columns: minmax(0, 1fr);
     gap: 15px;
     margin-top: 24px;
   }
-  .trainer-list-results {
+  .liste-results {
     margin-top: 22px;
   }
-  .trainer-list-pagination-row {
+  .pied-tableau {
     flex-wrap: wrap;
     gap: 16px;
     margin-top: 22px;
   }
-  .trainer-list-pagination-row nav {
+  .pied-tableau nav {
     margin-left: auto;
   }
 }

@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Formation Développement Web au CFP : découvrez les objectifs, les six modules, les séances disponibles et le tarif de ce parcours de 40 heures."
+      content="Consultez le programme pédagogique et les séances disponibles d’une formation CFP."
     />
     <meta name="theme-color" content="#0868e9" />
-    <title>Développement Web — CFP</title>
+    <title>Détails de formation — CFP</title>
     <link
       rel="icon"
       href="../../assets/icons/favicon.svg"
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -25,47 +25,56 @@
     <link rel="stylesheet" href="../../css/base.css" />
     <link rel="stylesheet" href="../../css/components.css" />
     <link rel="stylesheet" href="../../css/detail-formation.css" />
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/interfaces.js" defer></script>
+    <script src="../../js/module-affichage.js" defer></script>
+    <script src="../../js/seance-commun.js" defer></script>
+    <script src="../../js/formations-commun.js" defer></script>
+    <script src="../../js/inscription-apprenant.js" defer></script>
+    <script src="../../js/detail-formation.js" defer></script>
   </head>
   <body class="formation-detail-page">
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-    <!-- Navigation commune, rubrique Formations active. -->
-    <header class="site-header">
-      <nav class="navbar container" aria-label="Navigation principale">
-        <a class="brand" href="../../index.html" aria-label="CFP — Accueil">
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+    <header class="entete-site">
+      <nav class="navbar conteneur" aria-label="Navigation principale">
+        <a class="logo" href="../../index.html" aria-label="CFP — Accueil">
           <i
-            class="fa-solid fa-graduation-cap brand__icon"
+            class="fa-solid fa-graduation-cap icone-logo"
             aria-hidden="true"
           ></i>
-          <span class="brand__text"
-            ><span class="brand__name">CFP</span
-            ><span class="brand__description"
+          <span class="texte-logo"
+            ><span class="nom-logo">CFP</span
+            ><span class="description-logo"
               >Centre de Formation<br />Professionnelle</span
             ></span
           >
         </a>
-        <ul class="navbar__links">
+        <ul class="liens-navbar">
           <li><a href="../../index.html">Accueil</a></li>
           <li><a href="formations.html" aria-current="page">Formations</a></li>
           <li><a href="../../index.html#formateurs">Formateurs</a></li>
           <li><a href="../../index.html#a-propos">À propos</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="navbar__actions">
-          <a class="button button--outline" href="login.html">Se connecter</a>
-          <a class="button button--primary" href="register.html">S’inscrire</a>
+        <div class="navbar-actions">
+          <a class="bouton bouton-contour" href="login.html">Se connecter</a>
+          <a class="bouton bouton-principal" href="register.html">S’inscrire</a>
         </div>
-        <details class="mobile-menu">
+        <details class="menu-mobile">
           <summary>
             <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
           </summary>
-          <div class="mobile-menu__panel">
+          <div class="panneau-menu">
             <a href="../../index.html">Accueil</a>
             <a href="formations.html" aria-current="page">Formations</a>
             <a href="../../index.html#formateurs">Formateurs</a>
             <a href="../../index.html#a-propos">À propos</a>
             <a href="#contact">Contact</a>
-            <a class="button button--outline" href="login.html">Se connecter</a>
-            <a class="button button--primary" href="register.html"
+            <a class="bouton bouton-contour" href="login.html">Se connecter</a>
+            <a class="bouton bouton-principal" href="register.html"
               >S’inscrire</a
             >
           </div>
@@ -73,8 +82,16 @@
       </nav>
     </header>
 
-    <main class="formation-detail container" id="contenu">
-      <!-- Fil d’Ariane et informations générales de la formation. -->
+    <main class="formation-detail conteneur" id="contenu">
+      <p
+        id="message-module"
+        class="message-public"
+        role="status"
+        aria-live="polite"
+      >
+        Chargement de la formation…
+      </p>
+
       <nav class="detail-breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li>
@@ -88,66 +105,72 @@
           </li>
           <li>
             <i class="fa-solid fa-chevron-right" aria-hidden="true"></i
-            ><span aria-current="page">Développement Web</span>
+            ><span aria-current="page" id="formation-breadcrumb"
+              >Détails de formation</span
+            >
           </li>
         </ol>
       </nav>
 
       <section
+        hidden
+        data-detail-public
         class="detail-overview"
         id="formation-presentation"
         aria-labelledby="formation-title"
       >
-        <div class="detail-overview__content">
+        <div class="detail-overview-content">
           <span class="badge" id="formation-category"
             >Formation Professionnelle</span
           >
-          <h1 id="formation-title">Développement <span>Web</span></h1>
-          <p class="detail-overview__description" id="formation-description">
-            Apprenez à concevoir, développer et déployer des applications web
-            modernes et performantes.
-          </p>
+          <h1 id="formation-title"></h1>
+          <p class="detail-overview-description" id="formation-description"></p>
           <dl class="formation-facts">
             <div>
               <i class="fa-regular fa-clock" aria-hidden="true"></i>
               <div>
                 <dt>Durée</dt>
-                <dd id="formation-duration">40 heures</dd>
+                <dd id="formation-duration"></dd>
               </div>
             </div>
             <div>
               <i class="fa-solid fa-laptop" aria-hidden="true"></i>
               <div>
                 <dt class="sr-only">Mode de formation</dt>
-                <dd id="formation-mode">Présentiel /<br />À distance</dd>
+                <dd id="formation-mode"></dd>
               </div>
             </div>
             <div>
               <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
               <div>
                 <dt class="sr-only">Niveau</dt>
-                <dd id="formation-level">Débutant –<br />Intermédiaire</dd>
+                <dd id="formation-level"></dd>
               </div>
             </div>
           </dl>
-          <a class="button button--primary detail-enroll" href="register.html">
+          <a
+            class="bouton bouton-principal detail-enroll"
+            href="#formation-sessions"
+            data-inscription
+          >
             <i class="fa-solid fa-pen" aria-hidden="true"></i> S’inscrire
             maintenant
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
         <img
-          class="detail-overview__image"
+          class="detail-overview-image"
           src="../../assets/images/web-development.jpg"
-          alt="Ordinateur portable affichant du code de développement web"
+          alt="Illustration d’un espace de formation"
           width="800"
           height="533"
           fetchpriority="high"
         />
       </section>
 
-      <!-- Liste d’objectifs, sans encadré ni fond coloré. -->
       <section
+        hidden
+        data-detail-public
         class="detail-objectives detail-section"
         id="formation-objectives"
         aria-labelledby="objectives-title"
@@ -155,26 +178,16 @@
         <div class="detail-section-heading">
           <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
           <h2 id="objectives-title">Objectifs de la formation</h2>
-          <span class="detail-section-heading__line" aria-hidden="true"></span>
+          <span class="detail-section-heading-line" aria-hidden="true"></span>
         </div>
         <ul class="objective-list" id="objective-list">
-          <li>
-            <i class="fa-solid fa-check" aria-hidden="true"></i>Maîtriser les
-            technologies web (HTML, CSS, JavaScript).
-          </li>
-          <li>
-            <i class="fa-solid fa-check" aria-hidden="true"></i>Développer des
-            applications web dynamiques avec Node.js.
-          </li>
-          <li>
-            <i class="fa-solid fa-check" aria-hidden="true"></i>Gérer les bases
-            de données avec MongoDB.
-          </li>
+          <li>Consultez le programme pédagogique détaillé ci-dessous.</li>
         </ul>
       </section>
 
-      <!-- Programme pleine largeur. Les durées des modules totalisent 40 heures. -->
       <section
+        hidden
+        data-detail-public
         class="detail-program detail-section"
         id="formation-program"
         aria-labelledby="program-title"
@@ -182,10 +195,10 @@
         <div class="detail-section-heading">
           <i class="fa-solid fa-book-open" aria-hidden="true"></i>
           <h2 id="program-title">Programme de la formation</h2>
-          <span class="detail-section-heading__line" aria-hidden="true"></span>
+          <span class="detail-section-heading-line" aria-hidden="true"></span>
           <p class="program-total">
             <i class="fa-regular fa-clock" aria-hidden="true"></i> Durée totale
-            : <strong>40 heures</strong>
+            : <strong id="programme-total"></strong>
           </p>
         </div>
         <div
@@ -196,68 +209,23 @@
         >
           <table class="detail-table program-table">
             <caption class="sr-only">
-              Les six modules du programme de Développement Web
+              Chapitres et éléments du programme
             </caption>
             <thead>
               <tr>
                 <th scope="col">
-                  <span aria-label="Numéro du module">#</span>
+                  <span aria-label="Numéro du chapitre">#</span>
                 </th>
-                <th scope="col">Module</th>
+                <th scope="col">Chapitre et éléments</th>
                 <th scope="col">Durée</th>
               </tr>
             </thead>
-            <tbody id="module-list">
-              <tr>
-                <td class="module-number">01</td>
-                <th scope="row">Introduction au Web</th>
-                <td>
-                  <i class="fa-regular fa-clock" aria-hidden="true"></i>6 heures
-                </td>
-              </tr>
-              <tr>
-                <td class="module-number">02</td>
-                <th scope="row">HTML &amp; CSS (Interface Web)</th>
-                <td>
-                  <i class="fa-regular fa-clock" aria-hidden="true"></i>10
-                  heures
-                </td>
-              </tr>
-              <tr>
-                <td class="module-number">03</td>
-                <th scope="row">JavaScript (Dynamiser le Web)</th>
-                <td>
-                  <i class="fa-regular fa-clock" aria-hidden="true"></i>8 heures
-                </td>
-              </tr>
-              <tr>
-                <td class="module-number">04</td>
-                <th scope="row">Node.js &amp; Express (Back-end)</th>
-                <td>
-                  <i class="fa-regular fa-clock" aria-hidden="true"></i>8 heures
-                </td>
-              </tr>
-              <tr>
-                <td class="module-number">05</td>
-                <th scope="row">MongoDB (Base de données)</th>
-                <td>
-                  <i class="fa-regular fa-clock" aria-hidden="true"></i>6 heures
-                </td>
-              </tr>
-              <tr>
-                <td class="module-number">06</td>
-                <th scope="row">Projet Final</th>
-                <td>
-                  <i class="fa-regular fa-clock" aria-hidden="true"></i>2 heures
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="module-list"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- Séances et formateur séparés par un simple trait vertical. -->
-      <div class="detail-sessions-trainer">
+      <div class="detail-sessions-trainer" hidden data-detail-public>
         <section
           class="detail-sessions"
           id="formation-sessions"
@@ -266,10 +234,7 @@
           <div class="detail-section-heading">
             <i class="fa-regular fa-calendar" aria-hidden="true"></i>
             <h2 id="sessions-title">Séances disponibles</h2>
-            <span
-              class="detail-section-heading__line"
-              aria-hidden="true"
-            ></span>
+            <span class="detail-section-heading-line" aria-hidden="true"></span>
           </div>
           <div
             class="detail-table-scroll"
@@ -284,57 +249,15 @@
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">Période</th>
-                  <th scope="col">Jours</th>
-                  <th scope="col">Horaires</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Horaires / Durée</th>
                   <th scope="col">Mode</th>
-                  <th scope="col">
-                    Places<span class="sr-only"> disponibles</span>
-                  </th>
+                  <th scope="col">Tarif</th>
+                  <th scope="col">Places restantes / total</th>
+                  <th scope="col">Séance</th>
                 </tr>
               </thead>
-              <tbody id="session-list">
-                <tr>
-                  <th scope="row">
-                    Du <time datetime="2027-02-10">10 févr.</time> au<br /><time
-                      datetime="2027-03-20"
-                      >20 mars 2027</time
-                    >
-                  </th>
-                  <td>Lun - Mer - Ven</td>
-                  <td>18:00 - 20:00</td>
-                  <td><span class="badge session-mode">Présentiel</span></td>
-                  <td>12</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    Du <time datetime="2027-02-15">15 févr.</time> au<br /><time
-                      datetime="2027-03-25"
-                      >25 mars 2027</time
-                    >
-                  </th>
-                  <td>Mar - Jeu</td>
-                  <td>14:00 - 16:00</td>
-                  <td>
-                    <span class="badge session-mode session-mode--remote"
-                      >À distance</span
-                    >
-                  </td>
-                  <td>20</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    Du <time datetime="2027-02-22">22 févr.</time> au<br /><time
-                      datetime="2027-04-02"
-                      >02 avr. 2027</time
-                    >
-                  </th>
-                  <td>Sam - Dim</td>
-                  <td>09:00 - 12:00</td>
-                  <td><span class="badge session-mode">Hybride</span></td>
-                  <td>15</td>
-                </tr>
-              </tbody>
+              <tbody id="session-list"></tbody>
             </table>
           </div>
         </section>
@@ -347,29 +270,29 @@
           <div class="detail-section-heading">
             <i class="fa-regular fa-user" aria-hidden="true"></i>
             <h2 id="trainer-title">Le Formateur</h2>
-            <span
-              class="detail-section-heading__line"
-              aria-hidden="true"
-            ></span>
+            <span class="detail-section-heading-line" aria-hidden="true"></span>
           </div>
           <div class="trainer-profile">
             <img
-              class="trainer-profile__photo"
-              src="../../assets/images/trainer-yassine.jpg"
-              alt="Portrait illustrant le profil du formateur Yassine Benali"
+              id="trainer-photo"
+              class="trainer-profile-photo"
+              alt=""
               width="360"
               height="360"
-              loading="lazy"
-            />
-            <div class="trainer-profile__information">
-              <h3 id="trainer-name">Yassine Benali</h3>
+              hidden
+            /><span
+              id="trainer-avatar"
+              class="trainer-profile-photo avatar-public"
+              aria-hidden="true"
+              hidden
+            ></span>
+            <div class="trainer-profile-information">
+              <h3 id="trainer-name"></h3>
               <p
-                class="badge trainer-profile__specialty"
+                class="badge trainer-profile-specialty"
                 id="trainer-specialty"
-              >
-                Développeur Full Stack
-              </p>
-              <ul class="trainer-profile__credentials">
+              ></p>
+              <ul class="trainer-profile-credentials">
                 <li>
                   <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i
                   ><span id="trainer-qualifications"
@@ -388,44 +311,103 @@
         </section>
       </div>
 
-      <!-- Tarif de démonstration. Le parcours d’inscription sera réalisé ultérieurement. -->
       <section
+        hidden
+        data-detail-public
         class="detail-offer"
         id="formation-enrollment"
         aria-labelledby="offer-title"
       >
-        <div class="detail-offer__message">
+        <div class="detail-offer-message">
           <i class="fa-solid fa-tag" aria-hidden="true"></i>
           <div>
             <h2 id="offer-title">Profitez de l’offre !</h2>
-            <p>Inscrivez-vous dès maintenant<br />et réservez votre place.</p>
+            <p>Choisissez une séance pour préparer votre inscription.</p>
           </div>
         </div>
-        <div class="detail-offer__price">
+        <div class="detail-offer-price">
           <h3>Tarif de la formation</h3>
-          <p id="formation-price">2 500 DH</p>
-          <a class="button button--primary detail-enroll" href="register.html">
+          <p id="formation-price"></p>
+          <a
+            class="bouton bouton-principal detail-enroll"
+            href="#formation-sessions"
+            data-inscription
+          >
             <i class="fa-solid fa-pen" aria-hidden="true"></i>S’inscrire
             maintenant<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </section>
     </main>
-    <!-- Pied de page commun aux pages publiques. -->
-    <footer class="site-footer" id="contact">
-      <div class="footer-grid container">
-        <div class="footer-brand">
+
+    <dialog
+      id="seance-publique"
+      class="modal-publique"
+      aria-labelledby="seance-publique-titre"
+    >
+      <header class="entete-seance-publique">
+        <h2 id="seance-publique-titre">Inscription à la séance</h2>
+        <button
+          class="bouton bouton-contour bouton-petit"
+          type="button"
+          data-fermer
+          aria-label="Fermer les détails"
+        >
+          ×
+        </button>
+      </header>
+      <p id="inscription-seance-resume"></p>
+      <p id="inscription-seance-durees"></p>
+      <p id="inscription-seance-places"></p>
+      <h3>Programme de la séance</h3>
+      <div id="inscription-seance-programme"></div>
+      <p id="inscription-identite"></p>
+      <div id="authentification-seance" hidden>
+        <a id="connexion-seance" class="bouton bouton-contour" href="login.html"
+          >Se connecter</a
+        >
+        <a
+          id="creation-compte-seance"
+          class="bouton bouton-principal"
+          href="register.html"
+          >Créer un compte</a
+        >
+      </div>
+      <div id="choix-participation" hidden>
+        <label for="mode-participation">Mode de participation</label>
+        <select id="mode-participation" name="modeParticipation"></select>
+      </div>
+      <p id="message-seance" role="status" aria-live="polite"></p>
+      <button
+        id="confirmer-inscription"
+        class="bouton bouton-principal"
+        type="button"
+        hidden
+        disabled
+      >
+        Confirmer mon inscription
+      </button>
+      <a id="mes-inscriptions-lien" class="bouton bouton-contour" hidden
+        >Mes inscriptions</a
+      >
+      <button class="bouton bouton-contour" type="button" data-fermer>
+        Fermer
+      </button>
+    </dialog>
+    <footer class="footer" id="contact">
+      <div class="grille-footer conteneur">
+        <div class="logo-footer">
           <a
-            class="brand"
+            class="logo"
             href="../../index.html"
             aria-label="CFP — Retour à l’accueil"
             ><i
-              class="fa-solid fa-graduation-cap brand__icon"
+              class="fa-solid fa-graduation-cap icone-logo"
               aria-hidden="true"
             ></i
-            ><span class="brand__text"
-              ><span class="brand__name">CFP</span
-              ><span class="brand__description"
+            ><span class="texte-logo"
+              ><span class="nom-logo">CFP</span
+              ><span class="description-logo"
                 >Centre de Formation<br />Professionnelle</span
               ></span
             ></a
@@ -435,25 +417,25 @@
             professionnelles.
           </p>
         </div>
-        <div class="footer-column">
+        <div class="colonne-footer">
           <h2>Liens utiles</h2>
-          <ul class="footer-links">
+          <ul class="liens-footer">
             <li><a href="../../index.html">Accueil</a></li>
             <li><a href="formations.html">Formations</a></li>
             <li><a href="../../index.html#formateurs">Formateurs</a></li>
             <li><a href="../../index.html#a-propos">À propos</a></li>
           </ul>
         </div>
-        <div class="footer-column">
+        <div class="colonne-footer">
           <h2>Support</h2>
-          <ul class="footer-links">
+          <ul class="liens-footer">
             <li><a href="#contact">Contact</a></li>
             <li><a aria-disabled="true">FAQ</a></li>
             <li><a aria-disabled="true">Conditions d’utilisation</a></li>
             <li><a aria-disabled="true">Politique de confidentialité</a></li>
           </ul>
         </div>
-        <div class="footer-column">
+        <div class="colonne-footer">
           <h2>Nous suivre</h2>
           <div class="social-links" aria-label="Réseaux sociaux">
             <a aria-label="Facebook — prochainement" aria-disabled="true"

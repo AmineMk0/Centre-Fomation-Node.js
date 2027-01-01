@@ -1,0 +1,37 @@
+.contenu [hidden],
+dialog [hidden] {
+  display: none !important;
+}
+.contenu td,
+.contenu th,
+.modal dd {
+  overflow-wrap: anywhere;
+}
+.page-inscriptions .inscriptions-table {
+  min-width: 900px;
+}
+.modal h3,
+.modal-apprenant > h3 {
+  margin: 20px 0 12px;
+  font-size: 1.05rem;
+}
+.modal #learner-session-program ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.modal #learner-session-program li {
+  margin: 6px 0;
+}
+.modal > .bouton {
+  margin-top: 20px;
+}
+.presence-modal {
+  width: min(520px, calc(100% - 32px));
+}
+.presence-modal p {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+#presence-erreur {
+  color: #a32b38;
+}

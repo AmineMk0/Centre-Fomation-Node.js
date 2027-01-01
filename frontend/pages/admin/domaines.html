@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-prive>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,9 +15,9 @@
       type="image/svg+xml"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/icons/fontawesome.min.css" />
@@ -26,41 +26,43 @@
     <link rel="stylesheet" href="../../css/components.css" />
     <link rel="stylesheet" href="../../css/dashboard.css" />
     <link rel="stylesheet" href="../../css/admin-dashboard.css" />
-    <script src="../../js/admin-navigation.js" defer></script>
-    <script src="../../js/dashboard.js" defer></script>
+
     <link rel="stylesheet" href="../../css/formateur-forms.css" />
     <link rel="stylesheet" href="../../css/formateur-lists.css" />
     <link rel="stylesheet" href="../../css/admin-formateurs.css" />
     <link rel="stylesheet" href="../../css/admin-domaines.css" />
-    <script src="../../js/admin-domaines-data.js" defer></script>
-    <script src="../../js/admin-domaines.js" defer></script>
+
+    <link rel="stylesheet" href="../../css/authentification.css" />
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/authentification.js" defer></script>
+    <script src="../../js/navigation.js" defer=""></script>
+    <script src="../../js/interfaces.js" defer=""></script>
+
+    <script src="../../js/domaines.js" defer=""></script>
   </head>
   <body
-    class="dashboard-page dashboard-page--dark admin-dashboard admin-trainers-page admin-domains-page"
+    class="page-espace sidebar-sombre admin-dashboard formateurs-admin-page domaines-admin-page"
+    data-espace="admin"
   >
-    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-    <div data-admin-navigation="navbar">
-      <noscript
-        ><p class="dashboard-empty">
-          Activez JavaScript pour afficher la navigation Administrateur.
-          <a href="../../index.html">Retour à l’accueil</a>
-        </p></noscript
-      >
-    </div>
-    <div data-admin-navigation="toolbar"></div>
-    <div class="dashboard-layout">
-      <div data-admin-navigation="sidebar"></div>
-      <main class="dashboard-main" id="contenu">
-        <header class="dashboard-heading">
+    <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+    <div data-navigation="navbar"></div>
+    <div data-navigation="toolbar"></div>
+    <div class="disposition-espace">
+      <div data-navigation="sidebar"></div>
+      <main class="contenu" id="contenu">
+        <!-- Les domaines sont chargés depuis le backend ; aucun exemple local. -->
+
+        <header class="entete-page">
           <div>
-            <h1 class="dashboard-title">Gestion des domaines</h1>
+            <h1 class="titre-page">Gestion des domaines</h1>
             <p>Gérez les domaines et les sous-domaines de formation.</p>
           </div>
           <button
-            class="button button--primary admin-domain-add"
+            class="bouton bouton-principal domaine-admin-add"
             id="admin-domain-add"
             type="button"
-            disabled
+            data-modal="admin-domain-editor"
           >
             <i class="fa-solid fa-plus" aria-hidden="true"></i>Ajouter un
             domaine
@@ -68,31 +70,35 @@
         </header>
         <form
           id="admin-domains-search-form"
-          class="admin-domains-search-form"
+          class="domaines-admin-search-form"
           role="search"
           aria-label="Rechercher un domaine ou sous-domaine"
+          novalidate=""
         >
-          <div class="training-field">
+          <div class="champ">
             <label for="admin-domains-search">Recherche</label>
-            <div class="admin-trainers-search">
+            <div class="formateurs-admin-search">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
               ><input
                 id="admin-domains-search"
-                name="q"
+                name="recherche"
                 type="search"
                 placeholder="Nom du domaine ou sous-domaine"
                 autocomplete="off"
-                disabled
+                value=""
               />
             </div>
           </div>
         </form>
-        <p id="admin-domains-demo" class="admin-trainers-demo">
-          Démonstration locale : les changements sont perdus au rechargement.
-          Aucun enregistrement en base de données.
-        </p>
+        <p
+          id="message-domaines"
+          class="message-domaines"
+          role="status"
+          hidden=""
+        ></p>
+
         <section
-          class="trainer-list-results"
+          class="liste-results"
           aria-labelledby="admin-domains-table-title"
         >
           <h2 id="admin-domains-table-title" class="sr-only">
@@ -100,117 +106,113 @@
           </h2>
           <div
             id="admin-domains-table-scroll"
-            class="dashboard-table-scroll"
+            class="tableau-defilement"
             role="region"
             aria-labelledby="admin-domains-table-title"
             tabindex="0"
           >
             <table
-              class="dashboard-table trainer-list-table admin-domains-table"
+              class="tableau liste-table domaines-admin-table tableau-domaines"
             >
               <caption class="sr-only">
-                Domaines et leurs sous-domaines — données de démonstration
+                Domaines et leurs sous-domaines
               </caption>
               <thead>
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">Domaine</th>
                   <th scope="col">Sous-domaines</th>
-                  <th scope="col" class="dashboard-table__actions-column">
-                    Actions
-                  </th>
+                  <th scope="col" class="colonne-actions">Actions</th>
                 </tr>
               </thead>
               <tbody id="admin-domains-list"></tbody>
             </table>
           </div>
-          <p
-            id="admin-domains-empty"
-            class="dashboard-empty"
-            role="status"
-            hidden
-          >
-            Aucun domaine trouvé
+
+          <p id="domaines-vides" class="message-vide" hidden="">
+            Aucun domaine enregistré.
           </p>
-          <div class="trainer-list-pagination-row">
+          <div class="pied-tableau">
             <p
               id="admin-domains-count"
               role="status"
               aria-live="polite"
               aria-atomic="true"
             >
-              Affichage de 0 à 0 sur 0 domaines
+              Chargement des domaines…
             </p>
-            <nav aria-label="Pagination des domaines">
-              <ul
-                class="trainer-list-pagination"
-                id="admin-domains-pagination"
-              ></ul>
+            <nav aria-label="Pagination des domaines" hidden="">
+              <ul class="pagination" id="admin-domains-pagination">
+                <li>
+                  <button
+                    type="button"
+                    aria-label="Page précédente"
+                    disabled=""
+                  >
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    aria-label="Page 1"
+                    aria-current="page"
+                    disabled=""
+                  >
+                    1
+                  </button>
+                </li>
+                <li>
+                  <button type="button" aria-label="Page suivante" disabled="">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                  </button>
+                </li>
+              </ul>
             </nav>
           </div>
         </section>
-        <p
-          id="admin-domains-feedback"
-          class="trainer-list-action-feedback"
-          role="status"
-          hidden
-        ></p>
-        <noscript
-          ><p class="dashboard-empty">
-            Activez JavaScript pour consulter et gérer les exemples de domaines.
-          </p></noscript
-        >
       </main>
     </div>
     <dialog
-      class="admin-domain-dialog"
+      class="modal-domaine"
       id="admin-domain-editor"
       aria-labelledby="admin-domain-editor-title"
-      aria-describedby="admin-domain-editor-note"
     >
-      <header class="admin-domain-dialog-header">
+      <header class="entete-modal-domaine">
         <h2 id="admin-domain-editor-title">
           <i class="fa-solid fa-layer-group" aria-hidden="true"></i
           ><span id="admin-domain-editor-heading">Ajouter un domaine</span>
         </h2>
         <button
-          class="dashboard-icon-action"
+          class="bouton-icone"
           type="button"
           id="admin-domain-editor-close"
           aria-label="Fermer le formulaire"
-          title="Fermer le formulaire"
+          data-fermer=""
         >
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </header>
-      <p class="admin-trainers-demo" id="admin-domain-editor-note">
-        Démonstration locale, sans enregistrement.
-      </p>
-      <form id="admin-domain-form" novalidate>
-        <div class="training-field">
+
+      <form id="admin-domain-form" novalidate="" class="formulaire-domaine">
+        <div class="champ">
           <label for="admin-domain-name"
             >Nom du domaine <span aria-hidden="true">*</span></label
           ><input
             id="admin-domain-name"
-            name="name"
+            name="nom"
             type="text"
             placeholder="Ex : Informatique"
-            required
-            aria-describedby="admin-domain-name-error"
-            autofocus
+            required=""
+            autofocus=""
           />
-          <p class="admin-domain-error" id="admin-domain-name-error" hidden></p>
         </div>
-        <fieldset class="admin-domain-subdomains">
+        <fieldset class="domaine-admin-subdomains">
           <legend>Sous-domaines</legend>
           <div id="admin-domain-subdomain-fields"></div>
-          <p
-            class="admin-domain-error"
-            id="admin-domain-subdomains-error"
-            hidden
-          ></p>
+
           <button
-            class="admin-domain-text-link"
+            class="domaine-admin-text-link"
             id="admin-domain-add-subdomain"
             type="button"
           >
@@ -218,15 +220,22 @@
             sous-domaine
           </button>
         </fieldset>
-        <div class="admin-domain-dialog-actions">
+        <p
+          id="erreur-domaine"
+          class="erreur-domaine"
+          role="alert"
+          hidden=""
+        ></p>
+        <div class="actions-modal-domaine">
           <button
-            class="button button--outline"
+            class="bouton bouton-contour"
             type="button"
             id="admin-domain-cancel"
+            data-fermer=""
           >
             Annuler</button
           ><button
-            class="button button--primary"
+            class="bouton bouton-principal"
             type="submit"
             id="admin-domain-save"
           >
@@ -242,61 +251,62 @@
       ></p>
     </dialog>
     <dialog
-      class="admin-domain-dialog"
+      class="modal-domaine"
       id="admin-domain-details"
       aria-labelledby="admin-domain-details-title"
     >
-      <header class="admin-domain-dialog-header">
+      <header class="entete-modal-domaine">
         <h2 id="admin-domain-details-title">Détails du domaine</h2>
         <button
-          class="dashboard-icon-action"
+          class="bouton-icone"
           type="button"
           id="admin-domain-details-x"
           aria-label="Fermer les détails"
-          title="Fermer les détails"
+          data-fermer=""
         >
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </header>
-      <dl class="admin-domain-details-summary">
+      <dl class="domaine-admin-details-summary">
         <div>
           <dt>Nom du domaine</dt>
           <dd id="admin-domain-details-name"></dd>
         </div>
         <div>
           <dt>Nombre de sous-domaines</dt>
-          <dd id="admin-domain-details-count"></dd>
+          <dd id="admin-domain-details-count">0</dd>
         </div>
       </dl>
       <ul
         id="admin-domain-details-subdomains"
-        class="admin-domain-details-list"
+        class="domaine-admin-details-list"
       ></ul>
-      <div class="admin-domain-dialog-actions">
+      <div class="actions-modal-domaine">
         <button
-          class="button button--outline"
+          class="bouton bouton-contour"
           id="admin-domain-details-close"
           type="button"
-          autofocus
+          autofocus=""
+          data-fermer=""
         >
           Fermer
         </button>
       </div>
     </dialog>
     <dialog
-      class="admin-domain-dialog admin-domain-delete-dialog"
+      class="modal-domaine domaine-admin-delete-dialog"
       id="admin-domain-delete"
       aria-labelledby="admin-domain-delete-title"
-      aria-describedby="admin-domain-delete-message admin-domain-delete-note"
+      aria-describedby="admin-domain-delete-message"
     >
-      <header class="admin-domain-dialog-header">
+      <header class="entete-modal-domaine">
         <h2 id="admin-domain-delete-title">Supprimer le domaine</h2>
         <button
-          class="dashboard-icon-action"
+          class="bouton-icone"
           id="admin-domain-delete-x"
           type="button"
           aria-label="Fermer la confirmation"
-          title="Fermer la confirmation"
+          data-fermer=""
         >
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
@@ -305,24 +315,88 @@
         Êtes-vous sûr de vouloir supprimer ce domaine ?
       </p>
       <p id="admin-domain-delete-name"></p>
-      <p class="admin-trainers-demo" id="admin-domain-delete-note"></p>
-      <div class="admin-domain-dialog-actions">
+
+      <div class="actions-modal-domaine">
         <button
-          class="button button--outline"
+          class="bouton bouton-contour"
           id="admin-domain-delete-cancel"
           type="button"
-          autofocus
+          autofocus=""
+          data-fermer=""
         >
           Annuler</button
         ><button
-          class="button admin-domain-danger-button"
+          class="bouton domaine-admin-danger-button"
           id="admin-domain-delete-confirm"
           type="button"
-          disabled
         >
           Supprimer
         </button>
       </div>
     </dialog>
+
+    <template id="ligne-domaine"
+      ><tr>
+        <td></td>
+        <th scope="row"></th>
+        <td></td>
+        <td>
+          <div class="actions-tableau">
+            <button
+              type="button"
+              class="bouton-icone"
+              title="Consulter"
+              aria-label="Consulter le domaine Informatique"
+              aria-haspopup="dialog"
+              aria-controls="admin-domain-details"
+              data-modal="admin-domain-details"
+              data-action="consulter"
+            >
+              <i class="fa-regular fa-eye" aria-hidden="true"></i></button
+            ><button
+              type="button"
+              class="bouton-icone"
+              title="Modifier"
+              aria-label="Modifier le domaine Informatique"
+              aria-haspopup="dialog"
+              aria-controls="admin-domain-editor"
+              data-modal="admin-domain-editor"
+              data-action="modifier"
+            >
+              <i class="fa-solid fa-pen" aria-hidden="true"></i></button
+            ><button
+              type="button"
+              class="bouton-icone domaine-admin-remove"
+              title="Supprimer"
+              aria-label="Supprimer le domaine Informatique"
+              aria-haspopup="dialog"
+              aria-controls="admin-domain-delete"
+              data-modal="admin-domain-delete"
+              data-action="supprimer"
+            >
+              <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+            </button>
+          </div>
+        </td></tr></template
+    ><template id="champ-sous-domaine"
+      ><div class="domaine-admin-subdomain">
+        <div class="domaine-admin-subdomain-line">
+          <label class="sr-only" for="admin-domain-sub-1">Sous-domaine 1</label
+          ><input
+            id="admin-domain-sub-1"
+            type="text"
+            required=""
+            placeholder="Nom du sous-domaine"
+            name="sousDomaines[]"
+          /><button
+            type="button"
+            class="bouton-icone"
+            title="Retirer ce champ"
+            aria-label="Retirer le sous-domaine 1"
+          >
+            <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+          </button>
+        </div></div
+    ></template>
   </body>
 </html>

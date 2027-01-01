@@ -1,27 +1,26 @@
-/* Page blanche : le formulaire est centré dans l’espace sous la navbar. */
+/* Styles login : composants et adaptations de la page. */
 .login-page {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
   min-height: 100svh;
   background: var(--color-surface);
 }
-.login-page .site-header {
+.login-page .entete-site {
   flex-shrink: 0;
   border-bottom: 1px solid #e8ebf1;
 }
-.login-page .button--primary {
+.login-page .bouton-principal {
   background: #0752d4;
 }
-.login-page .button:hover {
+.login-page .bouton:hover {
   box-shadow: none;
   transform: none;
 }
-.login-page .mobile-menu__panel {
+.login-page .panneau-menu {
   box-shadow: none;
 }
 .login-main {
-  flex: 1;
+  flex: 1 1 0%;
   display: grid;
   place-items: center;
   padding: 48px 18px;
@@ -29,16 +28,16 @@
 .login {
   width: min(100%, 400px);
 }
-.login__heading {
+.login-heading {
   text-align: center;
   margin-bottom: 30px;
 }
-.login__heading h1 {
+.login-heading h1 {
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.6px;
 }
-.login__heading h1::after {
+.login-heading h1::after {
   content: "";
   display: block;
   width: 62px;
@@ -47,11 +46,10 @@
   background: var(--color-primary-dark);
   border-radius: 1px;
 }
-.login__heading p {
+.login-heading p {
   font-size: 1rem;
   color: #5b6171;
 }
-/* Champs avec libellés accessibles et icônes Font Awesome locales. */
 .login-field {
   position: relative;
 }
@@ -77,7 +75,7 @@
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
-.login-field__icon {
+.login-field-icon {
   position: absolute;
   top: 50%;
   left: 17px;
@@ -86,10 +84,10 @@
   color: #333d50;
   pointer-events: none;
 }
-.login-field--password input {
+.login-field-password input {
   padding-right: 48px;
 }
-.password-toggle {
+.bouton-mot-de-passe {
   position: absolute;
   top: 2px;
   right: 3px;
@@ -100,18 +98,18 @@
   padding: 0;
   border: 0;
   border-radius: 7px;
-  background: transparent;
+  background: none;
   color: #465064;
   font-size: 1.1rem;
   cursor: pointer;
 }
-.password-toggle[hidden] {
+.bouton-mot-de-passe[hidden] {
   display: none;
 }
-.password-toggle:hover {
+.bouton-mot-de-passe:hover {
   color: var(--color-primary-dark);
 }
-.login-form__forgot {
+.login-form-forgot {
   text-align: right;
   margin-top: 10px;
   font-size: 0.875rem;
@@ -123,7 +121,7 @@
 .login-link[aria-disabled="true"] {
   cursor: default;
 }
-.login-form__submit {
+.login-form-submit {
   width: 100%;
   min-height: 48px;
   margin-top: 28px;
@@ -133,11 +131,11 @@
   font-size: 1rem;
   font-weight: 600;
 }
-.login__registration {
+.login-registration {
   text-align: center;
   margin-top: 30px;
 }
-.login__divider {
+.login-divider {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -145,14 +143,14 @@
   font-size: 0.875rem;
   color: #5b6171;
 }
-.login__divider::before,
-.login__divider::after {
+.login-divider::before,
+.login-divider::after {
   content: "";
-  flex: 1;
+  flex: 1 1 0%;
   height: 1px;
   background: #d6d9e0;
 }
-.login__signup {
+.login-signup {
   display: inline-block;
   margin-top: 12px;
   font-size: 0.9375rem;
@@ -161,10 +159,10 @@
   .login-main {
     padding-block: 36px;
   }
-  .login__heading h1 {
+  .login-heading h1 {
     font-size: 1.875rem;
   }
-  .login__divider {
+  .login-divider {
     gap: 10px;
     font-size: 0.8125rem;
   }

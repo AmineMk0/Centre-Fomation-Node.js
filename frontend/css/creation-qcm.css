@@ -1,4 +1,4 @@
-/* Composants de formulaire partagés ; disposition propre à l’éditeur de QCM. */
+/* Styles creation-qcm : composants et adaptations de la page. */
 .qcm-form input,
 .qcm-form select,
 .qcm-form textarea,
@@ -34,7 +34,7 @@
   display: grid;
   gap: 18px;
 }
-.qcm-question {
+.question-qcm {
   min-width: 0;
   border-bottom: 1px solid #d8deea;
 }
@@ -56,10 +56,6 @@
   align-items: center;
   gap: 5px 10px;
 }
-.qcm-points-error {
-  grid-column: 1 / -1;
-  max-width: 190px;
-}
 .qcm-points-field label {
   margin: 0;
 }
@@ -79,7 +75,18 @@
   min-height: 112px;
   padding: 9px 12px;
   border: 1px solid #aebbd0;
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.9375rem;
   background: white;
   color: var(--color-text);
@@ -102,7 +109,7 @@
 .qcm-radio-help {
   margin: 4px 0 10px;
 }
-.qcm-answers {
+.reponses-qcm {
   display: grid;
   gap: 7px;
 }
@@ -120,14 +127,25 @@
   border: 1px solid #aebbd0;
   background: white;
   color: var(--color-text);
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.875rem;
 }
 .qcm-correct {
   width: 17px;
   height: 17px;
   margin: 0;
-  accent-color: #0754dc;
+  accent-color: var(--color-action);
 }
 .qcm-add-answer {
   display: inline-flex;
@@ -136,16 +154,22 @@
   margin-top: 12px;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: none;
   color: var(--color-primary);
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.875rem;
   cursor: pointer;
-}
-.qcm-form .training-error {
-  margin-top: 5px;
-  color: #a52c35;
-  font-size: 0.8125rem;
 }
 .qcm-actions {
   display: flex;
@@ -153,7 +177,7 @@
   gap: 14px;
   margin-top: 22px;
 }
-.qcm-actions .button {
+.qcm-actions .bouton {
   min-height: 40px;
   padding: 9px 18px;
   font-size: 0.9375rem;

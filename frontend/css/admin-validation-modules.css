@@ -1,28 +1,46 @@
-/* La liste utilise les filtres, boutons et la pagination Administrateur existants. */
-.admin-modules-table {
+/* Styles admin-validation-modules : composants et adaptations de la page. */
+.modules-admin-page .formateurs-admin-filters {
+  grid-template-columns: minmax(160px, 1.4fr) repeat(4, minmax(120px, 1fr)) auto;
+}
+#admin-module-description {
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1250px) {
+  .modules-admin-page .formateurs-admin-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .modules-admin-page .formateurs-admin-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.modules-admin-table {
   min-width: 1140px;
 }
-.admin-modules-table th:first-child,
-.admin-modules-table td:first-child {
+.modules-admin-table th:first-child,
+.modules-admin-table td:first-child {
   width: 38px;
   text-align: center;
 }
-.admin-modules-table tbody th {
+.modules-admin-table tbody th {
   font-weight: 600;
 }
-.admin-modules-table td:nth-child(6) {
+.modules-admin-table td:nth-child(6) {
   white-space: nowrap;
 }
-.admin-module-trainer-line {
+.module-admin-trainer-line {
   display: flex;
   align-items: center;
   gap: 9px;
   min-width: 150px;
 }
-.admin-module-panel {
+.panneau-module {
   position: fixed;
   inset: 80px 0 0 auto;
-  width: min(480px, calc(100% - 32px));
+  width: min(480px, 100% - 32px);
   max-width: none;
   height: calc(100dvh - 80px);
   max-height: calc(100dvh - 80px);
@@ -36,10 +54,10 @@
   box-shadow: none;
   font-size: 0.9375rem;
 }
-.admin-module-panel::backdrop {
-  background: rgb(4 21 54 / 8%);
+.panneau-module::backdrop {
+  background: rgba(4, 21, 54, 0.08);
 }
-.admin-module-panel-header {
+.module-admin-panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -47,73 +65,73 @@
   padding-bottom: 14px;
   border-bottom: 1px solid #e2e7ef;
 }
-.admin-module-panel-header h2 {
+.module-admin-panel-header h2 {
   font-size: 1.125rem;
   font-weight: 600;
 }
-.admin-module-panel-header button {
+.module-admin-panel-header button {
   border-radius: 0;
   flex-shrink: 0;
 }
-.admin-module-heading {
+.module-admin-heading {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 22px 0;
 }
-.admin-module-heading > i {
-  color: #0754dc;
+.module-admin-heading > i {
+  color: var(--color-action);
   font-size: 1.5rem;
 }
-.admin-module-heading h3 {
-  flex: 1;
+.module-admin-heading h3 {
+  flex: 1 1 0%;
   min-width: 0;
   font-size: 1.25rem;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.admin-module-panel .dashboard-status {
+.panneau-module .statut {
   border-radius: 0;
 }
-.admin-module-trainer {
+.module-admin-trainer {
   margin-bottom: 16px;
 }
-.admin-module-summary {
+.module-admin-summary {
   display: grid;
   gap: 10px;
 }
-.admin-module-summary > div {
+.module-admin-summary > div {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr);
   gap: 8px;
 }
-.admin-module-summary dt {
+.module-admin-summary dt {
   color: var(--color-muted);
 }
-.admin-module-summary dd {
+.module-admin-summary dd {
   margin: 0;
   overflow-wrap: anywhere;
 }
-.admin-module-content,
+.module-admin-content,
 #admin-module-decision-form,
-.admin-module-refusal-section {
+.module-admin-refusal-section {
   margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid #d8deea;
 }
-.admin-module-panel h3 {
+.panneau-module h3 {
   font-weight: 600;
 }
-.admin-module-content > h3,
-.admin-module-refusal-section h3 {
+.module-admin-content > h3,
+.module-admin-refusal-section h3 {
   margin-bottom: 14px;
   font-size: 1rem;
 }
-.admin-module-chapter {
+.module-admin-chapter {
   margin-top: 12px;
   border: 1px solid #e2e7ef;
 }
-.admin-module-chapter summary {
+.module-admin-chapter summary {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -123,84 +141,90 @@
   cursor: pointer;
   font-weight: 500;
 }
-.admin-module-chapter summary::-webkit-details-marker {
+.module-admin-chapter summary::-webkit-details-marker {
   display: none;
 }
-.admin-module-chapter summary > i:first-child {
-  color: #0754dc;
+.module-admin-chapter summary > i:first-child {
+  color: var(--color-action);
 }
-.admin-module-chapter-title {
-  flex: 1;
+.module-admin-chapter-title {
+  flex: 1 1 0%;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.admin-module-chapter-duration {
+.module-admin-chapter-duration {
   font-size: 0.8125rem;
   white-space: nowrap;
 }
-.admin-module-chapter summary > i:last-child {
+.module-admin-chapter summary > i:last-child {
   font-size: 0.75rem;
 }
-.admin-module-chapter[open] summary > i:last-child {
+.module-admin-chapter[open] summary > i:last-child {
   transform: rotate(180deg);
 }
-.admin-module-elements {
+.module-admin-elements {
   padding: 0;
   margin: 0;
   list-style: none;
 }
-.admin-module-elements li {
+.module-admin-elements li {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
   border-top: 1px solid #e2e7ef;
 }
-.admin-module-elements li > span:first-of-type {
-  flex: 1;
+.module-admin-elements li > span:first-of-type {
+  flex: 1 1 0%;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.admin-module-elements li > span:last-child {
+.module-admin-elements li > span:last-child {
   white-space: nowrap;
   font-size: 0.875rem;
 }
-.admin-module-panel textarea {
+.panneau-module textarea {
   width: 100%;
   min-height: 90px;
   padding: 10px;
   border: 1px solid #aebbd0;
   border-radius: 0;
-  font: inherit;
+  font-style: inherit;
+  font-variant: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-language-override: inherit;
   font-size: 0.9375rem;
   color: var(--color-text);
   resize: vertical;
 }
-.admin-module-panel textarea[aria-invalid="true"] {
+.panneau-module textarea[aria-invalid="true"] {
   border-color: #a52c35;
 }
-.admin-module-panel label small {
+.panneau-module label small {
   font-weight: 400;
   font-size: 0.8125rem;
 }
-.admin-module-error {
-  margin-top: 6px;
-  color: #a52c35;
-  font-size: 0.8125rem;
-}
-.admin-module-refusal-section p {
+.module-admin-refusal-section p {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 @media (max-width: 600px) {
-  .admin-module-panel {
+  .panneau-module {
     inset: 0;
     width: 100%;
     height: 100dvh;
     max-height: 100dvh;
     padding: 16px;
   }
-  .admin-module-summary > div {
+  .module-admin-summary > div {
     grid-template-columns: 100px minmax(0, 1fr);
   }
 }

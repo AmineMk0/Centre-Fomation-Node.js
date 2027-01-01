@@ -1,4 +1,10 @@
-/* Champs et sections partagés avec l’éditeur de module, variantes rectangulaires. */
+/* Styles programmer-seance : composants et adaptations de la page. */
+.session-submit-row {
+  gap: 12px;
+}
+.session-form label {
+  overflow-wrap: anywhere;
+}
 .session-form {
   margin-top: 18px;
 }
@@ -8,14 +14,59 @@
 .session-form .training-section-heading {
   margin-bottom: 12px;
 }
-.session-form .training-field input,
-.session-form .training-field select {
+.session-form .champ input,
+.session-form .champ select {
   border-radius: 0;
   min-height: 38px;
   padding: 7px 10px;
 }
-.session-form .training-field input:read-only {
+.session-form .champ input:read-only {
   background: #eef1f6;
+}
+.session-form #session-start,
+.session-form #session-end {
+  cursor: pointer;
+  background: white;
+}
+.session-time-fields > .champ {
+  position: relative;
+}
+.horaire-panneau {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 210px;
+  max-width: calc(100vw - 40px);
+  padding: 10px;
+  border: 1px solid #aebbd0;
+  background: white;
+}
+.horaire-panneau[hidden] {
+  display: none !important;
+}
+.horaire-panneau > span {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+}
+.horaire-panneau label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+.session-form .horaire-panneau select {
+  width: 100%;
+  min-height: 32px;
+  padding: 4px;
+}
+.horaire-panneau > button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-height: 28px;
+  padding: 4px 12px;
 }
 .session-module-filters {
   margin-top: 0;
@@ -66,7 +117,7 @@
   flex-shrink: 0;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: none;
   color: #355783;
   font-size: 0.75rem;
   cursor: pointer;
@@ -104,14 +155,9 @@
   font-weight: 600;
 }
 .session-content-total output {
-  color: #0754dc;
+  color: var(--color-action);
   font-size: 1.125rem;
   white-space: nowrap;
-}
-.session-empty {
-  font-size: 0.9375rem;
-  color: var(--color-muted);
-  padding-block: 15px;
 }
 .session-time-fields {
   display: grid;
@@ -185,8 +231,7 @@
     gap: 16px 20px;
   }
   .session-mode-field {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    grid-area: 2 / 1 / auto / -1;
   }
 }
 @media (max-width: 600px) {
@@ -229,8 +274,7 @@
     gap: 15px;
   }
   .session-mode-field {
-    grid-row: auto;
-    grid-column: auto;
+    grid-area: auto;
   }
   .session-content-total {
     justify-content: flex-start;

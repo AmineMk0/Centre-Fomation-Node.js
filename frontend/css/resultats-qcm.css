@@ -1,5 +1,5 @@
-/* Filtres et pagination mutualisés dans formateur-lists.css. */
-.trainer-qcm-results-page .trainer-list-filters {
+/* Styles resultats-qcm : composants et adaptations de la page. */
+.trainer-qcm-results-page .filtres-liste {
   grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
 }
 .qcm-results-table {
@@ -44,7 +44,7 @@
   white-space: nowrap;
 }
 .qcm-result-dialog {
-  width: min(760px, calc(100% - 32px));
+  width: min(760px, 100% - 32px);
   max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 22px;
@@ -57,7 +57,7 @@
   font-size: 0.9375rem;
 }
 .qcm-result-dialog::backdrop {
-  background: rgb(4 21 54 / 35%);
+  background: rgba(4, 21, 54, 0.35);
 }
 .qcm-result-dialog-header {
   display: flex;
@@ -72,11 +72,6 @@
 .qcm-result-dialog button {
   flex-shrink: 0;
   border-radius: 0;
-}
-.qcm-result-help {
-  margin-top: 8px;
-  color: var(--color-muted);
-  font-size: 0.8125rem;
 }
 .qcm-result-summary {
   display: grid;
@@ -120,21 +115,21 @@
   color: var(--color-muted);
   font-size: 0.8125rem;
 }
-.qcm-answer-correction--correct {
+.qcm-answer-correction-correct {
   color: #21603e;
   background: #eef7f1;
 }
-.qcm-answer-correction--incorrect {
+.qcm-answer-correction-incorrect {
   color: #893e48;
   background: #fcf1f2;
 }
 @media (max-width: 1100px) {
-  .trainer-qcm-results-page .trainer-list-filters {
+  .trainer-qcm-results-page .filtres-liste {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 @media (max-width: 600px) {
-  .trainer-qcm-results-page .trainer-list-filters {
+  .trainer-qcm-results-page .filtres-liste {
     grid-template-columns: minmax(0, 1fr);
   }
   .qcm-result-dialog {
